@@ -1,0 +1,182 @@
+{
+ "task": {
+  "id": "e9fa72ee6997404f",
+  "kind": "agent",
+  "mode": "full",
+  "instruction": "请只依据《2024天津地理_试题及答案_备用》的答案页，逐题抄录：\n1) 第Ⅰ卷选择题 1-15 题的答案字母，按“1. C”这样的列表输出；\n2) 第Ⅱ卷 16-18 题各小问的答案要点，保留题号；\n3) 原文没有的题写“答案未在批次中提供”，不得推断或补全。\n开头写“题量：18道题”“总分：100分”；引用答案页时使用“（《2024天津地理_试题及答案_备用》第 N 页）”。",
+  "scope_json": "{\"document_ids\": [\"88dff5c994d249c8\"], \"source_ids\": [], \"inputs\": [{\"document_id\": \"88dff5c994d249c8\", \"version_id\": \"ae73ad1d39a14a08\", \"title\": \"2024天津地理_试题及答案_备用\", \"path\": \"<REPO_ROOT>\\\\test-data\\\\天津高考地理\\\\03_历年真题\\\\2024天津地理_试题及答案_备用.pdf\", \"format\": \"pdf\", \"page_count\": 14}], \"mode_reason\": \"\"}",
+  "status": "completed",
+  "progress": 100.0,
+  "stage": "completed",
+  "total_batches": 1,
+  "done_batches": 1,
+  "failed_batches": 0,
+  "error": null,
+  "result_path": "<REPO_ROOT>\\.p8data\\tasks\\e9fa72ee6997404f\\output\\draft.md",
+  "checkpoint_path": "<REPO_ROOT>\\.p8data\\tasks\\e9fa72ee6997404f\\checkpoint.json",
+  "budget_usd": 10.0,
+  "cost_estimate": null,
+  "created_at": "2026-11-28T11:14:55+00:00",
+  "started_at": "2026-11-28T11:14:55+00:00",
+  "finished_at": "2026-11-28T11:18:11+00:00",
+  "updated_at": "2026-11-28T11:18:11+00:00",
+  "scope": {
+   "document_ids": [
+    "88dff5c994d249c8"
+   ],
+   "source_ids": [],
+   "inputs": [
+    {
+     "document_id": "88dff5c994d249c8",
+     "version_id": "ae73ad1d39a14a08",
+     "title": "2024天津地理_试题及答案_备用",
+     "path": "<REPO_ROOT>\\test-data\\天津高考地理\\03_历年真题\\2024天津地理_试题及答案_备用.pdf",
+     "format": "pdf",
+     "page_count": 14
+    }
+   ],
+   "mode_reason": ""
+  }
+ },
+ "batches": [
+  {
+   "id": "a41b4cdf84fa4dfc",
+   "task_id": "e9fa72ee6997404f",
+   "batch_index": 0,
+   "document_id": "88dff5c994d249c8",
+   "label": "2024天津地理_试题及答案_备用 · 京考",
+   "segments": [
+    {
+     "section_index": 0,
+     "block_start": 0,
+     "block_end": 51
+    },
+    {
+     "section_index": 1,
+     "block_start": 0,
+     "block_end": 19
+    }
+   ],
+   "page_start": 1,
+   "page_end": 14,
+   "status": "completed",
+   "input_tokens": 0,
+   "note_path": "<REPO_ROOT>\\.p8data\\tasks\\e9fa72ee6997404f\\notes\\batch_0000.json",
+   "error": null,
+   "updated_at": "2026-11-28T11:17:23+00:00"
+  }
+ ],
+ "events": [
+  {
+   "id": 83,
+   "task_id": "e9fa72ee6997404f",
+   "type": "status",
+   "payload": {
+    "status": "queued",
+    "mode": "full",
+    "reason": ""
+   },
+   "created_at": "2026-11-28T11:14:55+00:00"
+  },
+  {
+   "id": 84,
+   "task_id": "e9fa72ee6997404f",
+   "type": "status",
+   "payload": {
+    "status": "running",
+    "stage": "preparing"
+   },
+   "created_at": "2026-11-28T11:14:55+00:00"
+  },
+  {
+   "id": 85,
+   "task_id": "e9fa72ee6997404f",
+   "type": "stage",
+   "payload": {
+    "stage": "reading",
+    "total_batches": 1
+   },
+   "created_at": "2026-11-28T11:14:55+00:00"
+  },
+  {
+   "id": 86,
+   "task_id": "e9fa72ee6997404f",
+   "type": "batch",
+   "payload": {
+    "batch_index": 0,
+    "total": 1,
+    "status": "running",
+    "label": "2024天津地理_试题及答案_备用 · 京考"
+   },
+   "created_at": "2026-11-28T11:14:55+00:00"
+  },
+  {
+   "id": 87,
+   "task_id": "e9fa72ee6997404f",
+   "type": "progress",
+   "payload": {
+    "done_batches": 1,
+    "failed_batches": 0,
+    "total_batches": 1,
+    "progress": 85.0,
+    "last_batch_ms": 147371
+   },
+   "created_at": "2026-11-28T11:17:23+00:00"
+  },
+  {
+   "id": 88,
+   "task_id": "e9fa72ee6997404f",
+   "type": "stage",
+   "payload": {
+    "stage": "synthesis"
+   },
+   "created_at": "2026-11-28T11:17:23+00:00"
+  },
+  {
+   "id": 89,
+   "task_id": "e9fa72ee6997404f",
+   "type": "artifact",
+   "payload": {
+    "path": "<REPO_ROOT>\\.p8data\\tasks\\e9fa72ee6997404f\\output\\draft.md",
+    "chars": 1595
+   },
+   "created_at": "2026-11-28T11:18:11+00:00"
+  },
+  {
+   "id": 90,
+   "task_id": "e9fa72ee6997404f",
+   "type": "artifact",
+   "payload": {
+    "artifact_id": "ffa47d599b804403",
+    "title": "成果文档",
+    "path": null
+   },
+   "created_at": "2026-11-28T11:18:11+00:00"
+  },
+  {
+   "id": 91,
+   "task_id": "e9fa72ee6997404f",
+   "type": "status",
+   "payload": {
+    "status": "completed",
+    "result_path": "<REPO_ROOT>\\.p8data\\tasks\\e9fa72ee6997404f\\output\\draft.md",
+    "message": null,
+    "failed_batches": 0,
+    "total_batches": 1,
+    "artifact_id": "ffa47d599b804403"
+   },
+   "created_at": "2026-11-28T11:18:11+00:00"
+  }
+ ],
+ "usage": [
+  {
+   "endpoint_id": "sf-deepseek-v32",
+   "endpoint_kind": "llm",
+   "model": "deepseek-ai/DeepSeek-V3.2",
+   "calls": 2,
+   "input_tokens": 10053,
+   "output_tokens": 2864,
+   "cost_estimate": 0.0086253271
+  }
+ ]
+}

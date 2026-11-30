@@ -61,11 +61,15 @@ class RetrievalService:
         source_ids: Sequence[str] | None = None,
         top_k: int | None = None,
         use_reranker: bool = True,
+        use_vector: bool = True,
+        use_bm25: bool = True,
     ) -> dict[str, Any]:
         started = time.perf_counter()
         text = (query or "").strip()
         if not text:
             raise ValueError("查询内容不能为空")
+        if not use_vector and not use_bm25:
+            raise ValueError("向量召回与关键词召回不能同时关闭")
 
         config = self.config_provider()
         settings = config.retrieval
@@ -81,6 +85,8 @@ class RetrievalService:
                 text,
                 "所选范围内没有已索引的文档",
                 timings_ms=_ms(started),
+                use_vector=use_vector,
+                use_bm25=use_bm25,
             )
         version_ids = [row["version_id"] for row in scoped]
         timings["scope"] = _ms(started)
@@ -88,11 +94,17 @@ class RetrievalService:
         # -- vector recall, one query per compatible space ------------------
         vector_started = time.perf_counter()
         by_profile: dict[str, list[str]] = defaultdict(list)
-        for row in scoped:
-            if row["vector_status"] == "ready" and row["embedding_profile_id"]:
-                by_profile[row["embedding_profile_id"]].append(row["version_id"])
-        if not by_profile:
-            degraded.append("范围内没有可用的向量索引，本次仅使用关键词检索")
+        if use_vector:
+            for row in scoped:
+                if row["vector_status"] == "ready" and row["embedding_profile_id"]:
+                    by_profile[row["embedding_profile_id"]].append(row["version_id"])
+        else:
+            degraded.append("评测模式：已关闭向量召回")
+        if not by_profile and use_vector:
+            if use_bm25:
+                degraded.append("范围内没有可用的向量索引，本次仅使用关键词检索")
+            else:
+                degraded.append("范围内没有可用的向量索引，且关键词召回已关闭，结果为空")
         vector_lists: list[list[str]] = []
         profile_debug: list[dict[str, Any]] = []
         vector_rank: dict[str, int] = {}
@@ -125,27 +137,30 @@ class RetrievalService:
 
         # -- BM25 recall ----------------------------------------------------
         bm25_started = time.perf_counter()
-        match_query = build_match_query(text)
         bm25_rows: list[dict[str, Any]] = []
         trigram_used = False
-        async with self._scope_lock:
-            if match_query:
-                bm25_rows = await asyncio.to_thread(
-                    self.index.search_fts_scoped,
-                    match_query,
-                    version_ids,
-                    settings.bm25_candidates,
-                )
-            if not bm25_rows:
-                trigram_rows = await asyncio.to_thread(
-                    self.index.search_trigram_scoped,
-                    text,
-                    version_ids,
-                    settings.bm25_candidates,
-                )
-                if trigram_rows:
-                    bm25_rows = trigram_rows
-                    trigram_used = True
+        if use_bm25:
+            match_query = build_match_query(text)
+            async with self._scope_lock:
+                if match_query:
+                    bm25_rows = await asyncio.to_thread(
+                        self.index.search_fts_scoped,
+                        match_query,
+                        version_ids,
+                        settings.bm25_candidates,
+                    )
+                if not bm25_rows:
+                    trigram_rows = await asyncio.to_thread(
+                        self.index.search_trigram_scoped,
+                        text,
+                        version_ids,
+                        settings.bm25_candidates,
+                    )
+                    if trigram_rows:
+                        bm25_rows = trigram_rows
+                        trigram_used = True
+        else:
+            degraded.append("评测模式：已关闭关键词召回")
         bm25_rank = {row["chunk_id"]: rank for rank, row in enumerate(bm25_rows, start=1)}
         bm25_list = [row["chunk_id"] for row in bm25_rows]
         timings["bm25"] = _ms(bm25_started)
@@ -230,6 +245,8 @@ class RetrievalService:
                 "trigram_used": trigram_used,
                 "fused_candidates": len(fused),
                 "reranked": reranked,
+                "vector_enabled": use_vector,
+                "bm25_enabled": use_bm25,
                 "degraded": degraded,
                 "timings_ms": timings,
             },
@@ -365,7 +382,15 @@ class RetrievalService:
             "bm25_rank": bm25_rank,
         }
 
-    def _empty_response(self, query: str, note: str, *, timings_ms: int) -> dict[str, Any]:
+    def _empty_response(
+        self,
+        query: str,
+        note: str,
+        *,
+        timings_ms: int,
+        use_vector: bool = True,
+        use_bm25: bool = True,
+    ) -> dict[str, Any]:
         return {
             "query": query,
             "hits": [],
@@ -378,6 +403,8 @@ class RetrievalService:
                 "trigram_used": False,
                 "fused_candidates": 0,
                 "reranked": False,
+                "vector_enabled": use_vector,
+                "bm25_enabled": use_bm25,
                 "degraded": [note],
                 "timings_ms": {"total": timings_ms},
             },

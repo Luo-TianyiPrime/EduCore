@@ -148,8 +148,11 @@ class TaskRunner:
         return inputs
 
     def _spawn(self, task_id: str) -> None:
-        if task_id in self._running:
-            return
+        existing = self._running.get(task_id)
+        if existing is not None:
+            if not existing.done():
+                return
+            self._running.pop(task_id, None)
         task = asyncio.create_task(self._run(task_id))
         self._running[task_id] = task
 
@@ -159,6 +162,24 @@ class TaskRunner:
             self._cancel_requested.discard(task_id)
 
         task.add_done_callback(_cleanup)
+
+    def _spawn_when_idle(self, task_id: str) -> None:
+        """Restart a task even if its previous coroutine is still unwinding.
+
+        ``_complete``/``_pause`` update the DB before ``_run`` returns, so a
+        user can hit retry/resume while the old coroutine is still registered.
+        Waiting for it to finish avoids leaving the task stuck in ``queued``.
+        """
+        current = self._running.get(task_id)
+        if current is not None and not current.done():
+            def _restart(_task: asyncio.Task) -> None:
+                self._running.pop(task_id, None)
+                self._spawn(task_id)
+
+            current.add_done_callback(_restart)
+            return
+        self._running.pop(task_id, None)
+        self._spawn(task_id)
 
     # -- execution ---------------------------------------------------------
     async def _run(self, task_id: str) -> None:
@@ -389,15 +410,32 @@ class TaskRunner:
     def _load_notes(self, task: dict[str, Any]) -> list[dict[str, Any]]:
         notes: list[dict[str, Any]] = []
         for batch in self.tasks.batches(task["id"]):
+            loaded = False
             if batch["status"] == "completed" and batch.get("note_path"):
                 path = Path(batch["note_path"])
                 if path.is_file():
                     try:
                         notes.append(json.loads(path.read_text(encoding="utf-8")))
-                        continue
+                        loaded = True
                     except ValueError:
                         pass
-            if batch["status"] == "failed":
+            if loaded:
+                continue
+            if batch["status"] == "completed":
+                notes.append(
+                    {
+                        "batch_index": batch["batch_index"],
+                        "label": batch["label"],
+                        "summary": "",
+                        "key_points": [],
+                        "evidence": [],
+                        "uncertainties": ["该批次已完成但笔记文件缺失，成果未覆盖此部分"],
+                        "document_title": batch.get("document_id"),
+                        "page_start": batch.get("page_start"),
+                        "page_end": batch.get("page_end"),
+                    }
+                )
+            elif batch["status"] == "failed":
                 notes.append(
                     {
                         "batch_index": batch["batch_index"],
@@ -544,6 +582,7 @@ class TaskRunner:
             stage="completed",
             progress=100,
             error=message,
+            clear_error=message is None,
             result_path=str(draft),
         )
         self._write_checkpoint(task, {"stage": "completed", "result": str(draft)})
@@ -617,9 +656,9 @@ class TaskRunner:
             if task["status"] not in {"paused", "interrupted"}:
                 raise ValueError("当前状态不能继续")
             self._pause_requested.discard(task_id)
-            self.tasks.set_status(task_id, "queued", stage="queued")
+            self.tasks.set_status(task_id, "queued", stage="queued", clear_error=True)
             self.events.publish(task_id, "status", {"status": "queued", "message": "从检查点继续"})
-            self._spawn(task_id)
+            self._spawn_when_idle(task_id)
         elif action == "cancel":
             if task["status"] in TERMINAL:
                 raise ValueError("任务已结束")
@@ -642,9 +681,9 @@ class TaskRunner:
                     self.tasks.update_batch(batch["id"], status="pending", error=None)
             self._pause_requested.discard(task_id)
             self._cancel_requested.discard(task_id)
-            self.tasks.set_status(task_id, "queued", stage="queued", error=None)
+            self.tasks.set_status(task_id, "queued", stage="queued", clear_error=True)
             self.events.publish(task_id, "status", {"status": "queued", "message": "任务重试"})
-            self._spawn(task_id)
+            self._spawn_when_idle(task_id)
         else:
             raise ValueError(f"未知操作: {action}")
         return self.tasks.get(task_id) or task

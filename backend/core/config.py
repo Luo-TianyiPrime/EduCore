@@ -96,6 +96,21 @@ class EndpointConfig(BaseModel):
             raise ValueError("timeout_s 必须大于 0")
         return self
 
+    def output_budget(self, default: int) -> int:
+        """Requested completion budget, allowing reasoning models extra headroom.
+
+        ``extra.max_output_tokens`` acts as a floor: callers may raise their own
+        default for long generations without the endpoint silently shrinking it.
+        """
+        raw = self.extra.get("max_output_tokens")
+        try:
+            configured = int(raw) if raw is not None else 0
+        except (TypeError, ValueError):
+            configured = 0
+        if configured <= 0:
+            return default
+        return max(default, min(configured, 128_000))
+
     @property
     def is_configured(self) -> bool:
         """Whether the endpoint has the minimum fields needed to be called."""

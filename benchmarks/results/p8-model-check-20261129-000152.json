@@ -1,0 +1,156 @@
+{
+  "generated_at": "2026-11-28T16:01:52+00:00",
+  "data_dir": "<REPO_ROOT>\\.p8data",
+  "frozen": false,
+  "endpoint_count": 6,
+  "elapsed_seconds": 21.53,
+  "results": [
+    {
+      "ok": true,
+      "kind": "llm",
+      "endpoint_id": "1e771f7d91d7",
+      "endpoint_name": "d1api",
+      "detail": "文本与工具调用均正常（tool=ping）",
+      "latency_ms": 9692,
+      "dimensions": null,
+      "tool_calling": true,
+      "warnings": [],
+      "provider": "openai_compat",
+      "base_url": "https://d1api.xin/v1",
+      "model": "glm-5.3-flash",
+      "has_api_key": true
+    },
+    {
+      "ok": true,
+      "kind": "embedding",
+      "endpoint_id": "5a0344abae27",
+      "endpoint_name": "siliconflow",
+      "detail": "Embedding 正常，维度 4096",
+      "latency_ms": 988,
+      "dimensions": 4096,
+      "tool_calling": null,
+      "warnings": [],
+      "provider": "openai_compat",
+      "base_url": "https://api.siliconflow.cn/v1",
+      "model": "Qwen/Qwen3-Embedding-8B",
+      "has_api_key": true
+    },
+    {
+      "ok": true,
+      "kind": "reranker",
+      "endpoint_id": "8cdc24d20eb5",
+      "endpoint_name": "siliconflow",
+      "detail": "Reranker 正常，返回 3 条，Top1=c",
+      "latency_ms": 878,
+      "dimensions": null,
+      "tool_calling": null,
+      "warnings": [],
+      "provider": "rerank_http",
+      "base_url": "https://api.siliconflow.cn/v1",
+      "model": "Qwen/Qwen3-Reranker-8B",
+      "has_api_key": true
+    },
+    {
+      "ok": true,
+      "kind": "llm",
+      "endpoint_id": "sf-deepseek-v32",
+      "endpoint_name": "SiliconFlow DeepSeek V3.2（非推理）",
+      "detail": "文本与工具调用均正常（tool=ping）",
+      "latency_ms": 9528,
+      "dimensions": null,
+      "tool_calling": true,
+      "warnings": [],
+      "provider": "openai_compat",
+      "base_url": "https://api.siliconflow.cn/v1",
+      "model": "deepseek-ai/DeepSeek-V3.2",
+      "has_api_key": true
+    },
+    {
+      "ok": true,
+      "kind": "embedding",
+      "endpoint_id": "sf-embed-06b",
+      "endpoint_name": "SiliconFlow Qwen3-Embedding-0.6B",
+      "detail": "Embedding 正常，维度 1024",
+      "latency_ms": 207,
+      "dimensions": 1024,
+      "tool_calling": null,
+      "warnings": [],
+      "provider": "openai_compat",
+      "base_url": "https://api.siliconflow.cn/v1",
+      "model": "Qwen/Qwen3-Embedding-0.6B",
+      "has_api_key": true
+    },
+    {
+      "ok": true,
+      "kind": "embedding",
+      "endpoint_id": "sf-bge-m3",
+      "endpoint_name": "SiliconFlow BAAI bge-m3",
+      "detail": "Embedding 正常，维度 1024",
+      "latency_ms": 235,
+      "dimensions": 1024,
+      "tool_calling": null,
+      "warnings": [],
+      "provider": "openai_compat",
+      "base_url": "https://api.siliconflow.cn/v1",
+      "model": "BAAI/bge-m3",
+      "has_api_key": true
+    }
+  ],
+  "usage_delta": [
+    {
+      "endpoint_id": "sf-deepseek-v32",
+      "kind": "llm",
+      "model": "deepseek-ai/DeepSeek-V3.2",
+      "calls": 1,
+      "input_tokens": 325,
+      "output_tokens": 52,
+      "cost_estimate": 0.1605158084
+    },
+    {
+      "endpoint_id": "8cdc24d20eb5",
+      "kind": "reranker",
+      "model": "Qwen/Qwen3-Reranker-8B",
+      "calls": 1,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_estimate": null
+    },
+    {
+      "endpoint_id": "1e771f7d91d7",
+      "kind": "llm",
+      "model": "glm-5.3-flash",
+      "calls": 1,
+      "input_tokens": 179,
+      "output_tokens": 44,
+      "cost_estimate": null
+    },
+    {
+      "endpoint_id": "5a0344abae27",
+      "kind": "embedding",
+      "model": "Qwen/Qwen3-Embedding-8B",
+      "calls": 1,
+      "input_tokens": 9,
+      "output_tokens": 0,
+      "cost_estimate": null
+    },
+    {
+      "endpoint_id": "sf-bge-m3",
+      "kind": "embedding",
+      "model": "BAAI/bge-m3",
+      "calls": 1,
+      "input_tokens": 13,
+      "output_tokens": 0,
+      "cost_estimate": 0.0
+    },
+    {
+      "endpoint_id": "sf-embed-06b",
+      "kind": "embedding",
+      "model": "Qwen/Qwen3-Embedding-0.6B",
+      "calls": 1,
+      "input_tokens": 9,
+      "output_tokens": 0,
+      "cost_estimate": null
+    }
+  ],
+  "note": "仅记录实际端点返回值；未配置的模型类型不会出现在结果中。费用按端点配置价格估算，未配置价格则为 null。"
+}

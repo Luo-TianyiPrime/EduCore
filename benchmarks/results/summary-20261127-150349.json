@@ -1,0 +1,40 @@
+[
+  {
+    "pages": 500,
+    "generation_seconds": 0.0,
+    "index_seconds": 6.05,
+    "index_pages_per_second": 82.6,
+    "documents": 1,
+    "chunks": 500,
+    "blocks": 1000,
+    "vector_status": "none",
+    "query_count": 25,
+    "latency_p50_ms": 3.8,
+    "latency_p95_ms": 15.5,
+    "marker_top1_accuracy": 1.0,
+    "marker_recall_at_5": 1.0,
+    "topic_hit_rate_at_5": 0.8,
+    "data_dir_mb": 23.7,
+    "pdf_size_mb": 0.6,
+    "mode": "BM25 only (no embedding configured)"
+  },
+  {
+    "pages": 5000,
+    "generation_seconds": 0.0,
+    "index_seconds": 44.85,
+    "index_pages_per_second": 111.5,
+    "documents": 1,
+    "chunks": 5000,
+    "blocks": 10000,
+    "vector_status": "none",
+    "query_count": 25,
+    "latency_p50_ms": 21.1,
+    "latency_p95_ms": 79.5,
+    "marker_top1_accuracy": 1.0,
+    "marker_recall_at_5": 1.0,
+    "topic_hit_rate_at_5": 0.8,
+    "data_dir_mb": 120.2,
+    "pdf_size_mb": 5.5,
+    "mode": "BM25 only (no embedding configured)"
+  }
+]

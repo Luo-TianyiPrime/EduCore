@@ -159,6 +159,19 @@ def test_pdf_pages_blocks_and_toc(tmp_path: Path) -> None:
     assert first_blocks[0].bbox is not None
 
 
+def test_pdf_filename_like_metadata_title_falls_back_to_stem(tmp_path: Path) -> None:
+    from reportlab.pdfgen import canvas
+
+    path = tmp_path / "地理必修第一册.pdf"
+    pdf = canvas.Canvas(str(path))
+    pdf.setTitle("必修一.indd")
+    pdf.drawString(72, 760, "Textbook body")
+    pdf.save()
+
+    doc = parse_pdf(path)
+    assert doc.title == "地理必修第一册"
+
+
 def test_chunking_respects_boundaries_and_merges_small() -> None:
     settings = ChunkingSettings(target_tokens=30, max_tokens=45, min_tokens=8)
     blocks = [

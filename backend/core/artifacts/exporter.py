@@ -42,6 +42,7 @@ class ArtifactExporter:
         format: str,
         output_dir: Path | None = None,
         include_citations: bool = True,
+        template_path: Path | None = None,
     ) -> Path:
         directory = self.output_dir(artifact_id, output_dir)
         stem = _ILLEGAL.sub("_", title).strip("_")[:80] or artifact_id
@@ -66,7 +67,10 @@ class ArtifactExporter:
         document = parse_artifact(effective_markdown, fallback_title=title)
 
         if format == "docx":
-            await _write_docx(document, path)
+            if template_path is not None:
+                await _write_docx_from_template(document, title, path, template_path)
+            else:
+                await _write_docx(document, path)
             return path
         if format == "pdf":
             await _write_pdf(effective_markdown, path)
@@ -78,6 +82,179 @@ async def _write_docx(document: ArtifactDocument, path: Path) -> None:
     import asyncio
 
     await asyncio.to_thread(_write_docx_sync, document, path)
+
+
+async def _write_docx_from_template(
+    document: ArtifactDocument, title: str, path: Path, template_path: Path
+) -> None:
+    import asyncio
+
+    await asyncio.to_thread(
+        _write_docx_from_template_sync, document, title, path, template_path
+    )
+
+
+_BODY_PLACEHOLDER = re.compile(r"\{\{\s*body\s*\}\}")
+_BODY_SENTINEL = "EDUCOREBODYMARKER9F3A"
+
+
+def _normalize_placeholder_text(text: str) -> str:
+    """Remove all whitespace so ``{{ title }}`` and ``{{title}}`` compare equal."""
+    return re.sub(r"\s+", "", text)
+
+
+def _iter_table_paragraphs(table):
+    for row in table.rows:
+        for cell in row.cells:
+            yield from cell.paragraphs
+            for nested in cell.tables:
+                yield from _iter_table_paragraphs(nested)
+
+
+def _iter_header_footer_containers(document):
+    for section in document.sections:
+        for attribute in (
+            "header",
+            "footer",
+            "first_page_header",
+            "first_page_footer",
+            "even_page_header",
+            "even_page_footer",
+        ):
+            container = getattr(section, attribute)
+            if container.is_linked_to_previous:
+                continue
+            yield container
+
+
+def _iter_template_paragraphs(document):
+    """Yield paragraphs from the body, table cells, headers and footers."""
+    yield from document.paragraphs
+    for table in document.tables:
+        yield from _iter_table_paragraphs(table)
+    for container in _iter_header_footer_containers(document):
+        yield from container.paragraphs
+        for table in container.tables:
+            yield from _iter_table_paragraphs(table)
+
+
+def _template_text(document) -> str:
+    return "\n".join(paragraph.text for paragraph in _iter_template_paragraphs(document))
+
+
+def _text_position(texts: list[str], position: int) -> tuple[int, int]:
+    offset = 0
+    for index, text in enumerate(texts):
+        if position <= offset + len(text):
+            return index, position - offset
+        offset += len(text)
+    return len(texts) - 1, len(texts[-1]) if texts else 0
+
+
+def _replace_regex_in_paragraph(paragraph, pattern: re.Pattern[str], replacement: str) -> bool:
+    """Replace a regex match even when it is split across multiple runs."""
+    from docx.oxml.ns import qn
+
+    text_nodes = list(paragraph._p.iter(qn("w:t")))
+    if not text_nodes:
+        return False
+
+    changed = False
+    while True:
+        texts = [node.text or "" for node in text_nodes]
+        match = pattern.search("".join(texts))
+        if match is None:
+            return changed
+        start, end = match.span()
+        start_index, start_offset = _text_position(texts, start)
+        end_index, end_offset = _text_position(texts, end)
+        if start_index == end_index:
+            node_text = texts[start_index]
+            text_nodes[start_index].text = (
+                node_text[:start_offset] + replacement + node_text[end_offset:]
+            )
+        else:
+            text_nodes[start_index].text = texts[start_index][:start_offset] + replacement
+            for index in range(start_index + 1, end_index):
+                text_nodes[index].text = ""
+            text_nodes[end_index].text = texts[end_index][end_offset:]
+        changed = True
+
+
+def _replace_body_placeholders(document) -> None:
+    for paragraph in _iter_template_paragraphs(document):
+        _replace_regex_in_paragraph(paragraph, _BODY_PLACEHOLDER, _BODY_SENTINEL)
+
+
+def _remove_body_marker_paragraphs(document) -> None:
+    from docx.oxml import OxmlElement
+    from docx.oxml.ns import qn
+
+    for paragraph in list(_iter_template_paragraphs(document)):
+        if _BODY_SENTINEL not in paragraph.text:
+            continue
+        element = paragraph._element
+        parent = element.getparent()
+        if parent is None:
+            continue
+        parent.remove(element)
+        # A table cell must keep at least one block-level element.
+        if parent.tag == qn("w:tc") and parent.find(qn("w:p")) is None:
+            parent.append(OxmlElement("w:p"))
+
+
+def _write_docx_from_template_sync(
+    document: ArtifactDocument, title: str, path: Path, template_path: Path
+) -> None:
+    """Render a user DOCX template, then append structured body content.
+
+    Template contract: the document must contain at least one Jinja placeholder
+    (``{{ title }}`` and/or ``{{ body }}``).  ``{{ body }}`` is replaced by a
+    sentinel before rendering and its paragraph is removed afterwards; generated
+    sections are appended after the template's existing content so covers and
+    headers/footers from the template are preserved.
+    """
+    from docx import Document
+    from docx.enum.text import WD_ALIGN_PARAGRAPH
+    from docx.oxml.ns import qn
+    from docxtpl import DocxTemplate
+
+    if not template_path.is_file():
+        raise ValueError(f"模板不存在: {template_path}")
+    if template_path.suffix.lower() != ".docx":
+        raise ValueError("模板必须是 .docx 文件")
+
+    rendered_tmp = path.with_suffix(".template-rendered.docx")
+    try:
+        try:
+            template = DocxTemplate(str(template_path))
+            template_doc = template.get_docx()
+            normalized_text = _normalize_placeholder_text(_template_text(template_doc))
+        except Exception as exc:
+            raise ValueError(f"模板渲染失败: {type(exc).__name__}: {exc}") from exc
+
+        if "{{" not in normalized_text:
+            raise ValueError("模板必须包含 {{ title }} 和/或 {{ body }} 占位符")
+
+        try:
+            _replace_body_placeholders(template_doc)
+            template.render({"title": title, "date": datetime.now().strftime("%Y-%m-%d")})
+            template.save(str(rendered_tmp))
+            doc = Document(str(rendered_tmp))
+            _remove_body_marker_paragraphs(doc)
+            if "{{title" not in normalized_text:
+                heading = doc.add_heading(title, level=0)
+                heading.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            for section in document.sections:
+                _add_section(doc, section, qn)
+            doc.save(str(path))
+        except Exception as exc:
+            raise ValueError(f"模板渲染失败: {type(exc).__name__}: {exc}") from exc
+    finally:
+        try:
+            rendered_tmp.unlink(missing_ok=True)
+        except OSError as exc:  # pragma: no cover - host dependent
+            logger.warning("清理模板临时文件失败 %s: %s", rendered_tmp, exc)
 
 
 def _write_docx_sync(document: ArtifactDocument, path: Path) -> None:
@@ -200,19 +377,32 @@ async def _write_pdf(markdown: str, path: Path) -> None:
     )
     html_text = _HTML_TEMPLATE.format(body=body)
 
+    playwright_error: Exception | None = None
     try:
         await _render_pdf_playwright(html_text, path)
         return
     except Exception as exc:  # pragma: no cover - host dependent
+        playwright_error = exc
         logger.warning("Playwright PDF 渲染不可用，尝试系统 Edge/Chrome: %s", exc)
 
     import asyncio
 
-    if not await asyncio.to_thread(_render_pdf_browser_cli, html_text, path):
-        raise RuntimeError(
-            "PDF 渲染失败：未找到可用的 Chromium/Edge/Chrome。"
+    fallback_error: Exception | None = None
+    try:
+        rendered = await asyncio.to_thread(_render_pdf_browser_cli, html_text, path)
+    except Exception as exc:  # pragma: no cover - host dependent
+        fallback_error = exc
+        rendered = False
+    if not rendered:
+        detail = (
+            "未找到可用的 Chromium/Edge/Chrome。"
             "请安装浏览器，或在开发环境中执行 playwright install chromium。"
         )
+        if playwright_error is not None:
+            detail += f"（Playwright: {type(playwright_error).__name__}: {playwright_error}）"
+        if fallback_error is not None:
+            detail += f"（系统浏览器: {type(fallback_error).__name__}: {fallback_error}）"
+        raise ValueError(f"PDF 渲染失败：{detail}")
 
 
 async def _render_pdf_playwright(html_text: str, path: Path) -> None:

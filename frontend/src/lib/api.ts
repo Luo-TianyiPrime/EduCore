@@ -79,7 +79,7 @@ export const api = {
   saveModels: (payload: unknown) =>
     request<ModelsResponse>("/api/models", { method: "PUT", body: JSON.stringify(payload) }),
 
-  testModel: (payload: { endpoint_id?: string; endpoint?: unknown }) =>
+  testModel: (payload: { endpoint_id?: string; endpoint?: unknown; key_endpoint_id?: string }) =>
     request<EndpointTestResult>("/api/models/test", {
       method: "POST",
       body: JSON.stringify(payload),
@@ -238,15 +238,29 @@ export const api = {
       body: JSON.stringify({ markdown }),
     }),
 
-  regenerateArtifact: (artifactId: string, heading: string, instruction: string) =>
+  regenerateArtifact: (
+    artifactId: string,
+    sectionId: string,
+    instruction: string,
+    expectedVersion?: number,
+  ) =>
     request<ArtifactDetail>(`/api/artifacts/${artifactId}/regenerate`, {
       method: "POST",
-      body: JSON.stringify({ heading, instruction }),
+      body: JSON.stringify({
+        section_id: sectionId,
+        instruction,
+        expected_version: expectedVersion,
+      }),
     }),
 
   exportArtifact: (
     artifactId: string,
-    payload: { format: "md" | "docx" | "json" | "pdf"; output_dir?: string; include_citations?: boolean },
+    payload: {
+      format: "md" | "docx" | "json" | "pdf";
+      output_dir?: string;
+      include_citations?: boolean;
+      template_path?: string;
+    },
   ) =>
     request<{ path: string; format: string; filename: string }>(
       `/api/artifacts/${artifactId}/export`,

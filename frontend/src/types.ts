@@ -241,6 +241,8 @@ export interface SearchResponse {
     trigram_used: boolean;
     fused_candidates: number;
     reranked: boolean;
+    vector_enabled?: boolean;
+    bm25_enabled?: boolean;
     degraded: string[];
     timings_ms: Record<string, number>;
   };
@@ -337,6 +339,7 @@ export interface ArtifactValidation {
 }
 
 export interface ArtifactSectionNode {
+  id?: string;
   title: string;
   level: number;
   blocks?: { kind: string; text?: string; items?: string[]; rows?: string[][] }[];

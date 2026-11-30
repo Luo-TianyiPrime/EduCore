@@ -22,6 +22,8 @@ async def search(payload: SearchRequest, runtime: RuntimeDep) -> dict:
             source_ids=payload.source_ids,
             top_k=payload.top_k,
             use_reranker=payload.use_reranker,
+            use_vector=payload.use_vector,
+            use_bm25=payload.use_bm25,
         )
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc

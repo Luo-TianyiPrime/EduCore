@@ -201,6 +201,29 @@ async def test_dimension_mismatch_is_reported(tmp_path: Path) -> None:
     await gateway.aclose()
 
 
+@pytest.mark.asyncio
+async def test_llm_sends_thinking_toggle_only_when_configured(tmp_path: Path) -> None:
+    endpoint = llm_endpoint()
+    endpoint.extra["enable_thinking"] = False
+    endpoint.extra["max_output_tokens"] = 16000
+    gateway = make_gateway(tmp_path, [endpoint], default_llm="llm")
+    payload = {
+        "choices": [{"message": {"content": "ok"}, "finish_reason": "stop"}],
+        "usage": {"prompt_tokens": 1, "completion_tokens": 1},
+    }
+    with respx.mock(assert_all_called=True) as mock:
+        route = mock.post("https://example.test/v1/chat/completions").mock(
+            return_value=httpx.Response(200, json=payload)
+        )
+        await gateway.llm([{"role": "user", "content": "hi"}])
+
+    body = json.loads(route.calls[0].request.content)
+    assert body["enable_thinking"] is False
+    assert endpoint.output_budget(8000) == 16000
+    assert endpoint.output_budget(32000) == 32000, "显式更大的调用预算不应被缩小"
+    await gateway.aclose()
+
+
 def test_estimate_cost_only_when_priced() -> None:
     endpoint = llm_endpoint()
     assert estimate_cost(endpoint, Usage(calls=1, input_tokens=1000, output_tokens=1000)) is None

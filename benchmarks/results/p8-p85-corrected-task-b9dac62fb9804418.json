@@ -1,0 +1,277 @@
+{
+ "task": {
+  "id": "b9dac62fb9804418",
+  "kind": "agent",
+  "mode": "full",
+  "instruction": "请对《2022天津地理》和《2024天津地理_试题及答案_备用》两套天津高考地理真题做考点分析：\n1) 只分析这两套真题，明确年份与来源文件；不要混入模拟题；\n2) 逐题提取：年份、题号、题型、题干/材料要点、答案要点、分值；原文没有分值就写“未标注”，不得编造；\n3) 选择题答案必须逐题抄录答案页中的字母，不得推断；答案页没有的题写“答案未在批次中提供”；\n4) 按知识点归类，统计各知识点出现次数、涉及年份、可核算分值合计；写清统计口径与去重规则；\n5) 单列“无法读取/缺答案/无分值”的限制；引用原文使用“（《文件名》第 N 页）”。",
+  "scope_json": "{\"document_ids\": [\"ddf82a106e6a40ed\", \"88dff5c994d249c8\"], \"source_ids\": [], \"inputs\": [{\"document_id\": \"ddf82a106e6a40ed\", \"version_id\": \"e93f5915287548f1\", \"title\": \"2022天津地理\", \"path\": \"<REPO_ROOT>\\\\test-data\\\\天津高考地理\\\\03_历年真题\\\\2022天津地理.pdf\", \"format\": \"pdf\", \"page_count\": 9}, {\"document_id\": \"88dff5c994d249c8\", \"version_id\": \"ae73ad1d39a14a08\", \"title\": \"2024天津地理_试题及答案_备用\", \"path\": \"<REPO_ROOT>\\\\test-data\\\\天津高考地理\\\\03_历年真题\\\\2024天津地理_试题及答案_备用.pdf\", \"format\": \"pdf\", \"page_count\": 14}], \"mode_reason\": \"\"}",
+  "status": "completed",
+  "progress": 100.0,
+  "stage": "completed",
+  "total_batches": 2,
+  "done_batches": 2,
+  "failed_batches": 0,
+  "error": null,
+  "result_path": "<REPO_ROOT>\\.p8data\\tasks\\b9dac62fb9804418\\output\\draft.md",
+  "checkpoint_path": "<REPO_ROOT>\\.p8data\\tasks\\b9dac62fb9804418\\checkpoint.json",
+  "budget_usd": 10.0,
+  "cost_estimate": null,
+  "created_at": "2026-11-28T11:18:36+00:00",
+  "started_at": "2026-11-28T11:18:36+00:00",
+  "finished_at": "2026-11-28T11:26:36+00:00",
+  "updated_at": "2026-11-28T11:26:36+00:00",
+  "scope": {
+   "document_ids": [
+    "ddf82a106e6a40ed",
+    "88dff5c994d249c8"
+   ],
+   "source_ids": [],
+   "inputs": [
+    {
+     "document_id": "ddf82a106e6a40ed",
+     "version_id": "e93f5915287548f1",
+     "title": "2022天津地理",
+     "path": "<REPO_ROOT>\\test-data\\天津高考地理\\03_历年真题\\2022天津地理.pdf",
+     "format": "pdf",
+     "page_count": 9
+    },
+    {
+     "document_id": "88dff5c994d249c8",
+     "version_id": "ae73ad1d39a14a08",
+     "title": "2024天津地理_试题及答案_备用",
+     "path": "<REPO_ROOT>\\test-data\\天津高考地理\\03_历年真题\\2024天津地理_试题及答案_备用.pdf",
+     "format": "pdf",
+     "page_count": 14
+    }
+   ],
+   "mode_reason": ""
+  }
+ },
+ "batches": [
+  {
+   "id": "f3d25905c5594d87",
+   "task_id": "b9dac62fb9804418",
+   "batch_index": 0,
+   "document_id": "ddf82a106e6a40ed",
+   "label": "2022天津地理 · 第 1 页",
+   "segments": [
+    {
+     "section_index": 0,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 1,
+     "block_start": 0,
+     "block_end": 4
+    },
+    {
+     "section_index": 2,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 3,
+     "block_start": 0,
+     "block_end": 4
+    },
+    {
+     "section_index": 4,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 5,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 6,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 7,
+     "block_start": 0,
+     "block_end": 2
+    },
+    {
+     "section_index": 8,
+     "block_start": 0,
+     "block_end": 1
+    }
+   ],
+   "page_start": 1,
+   "page_end": 9,
+   "status": "completed",
+   "input_tokens": 0,
+   "note_path": "<REPO_ROOT>\\.p8data\\tasks\\b9dac62fb9804418\\notes\\batch_0000.json",
+   "error": null,
+   "updated_at": "2026-11-28T11:20:46+00:00"
+  },
+  {
+   "id": "77182a9db6dc4d90",
+   "task_id": "b9dac62fb9804418",
+   "batch_index": 1,
+   "document_id": "88dff5c994d249c8",
+   "label": "2024天津地理_试题及答案_备用 · 京考",
+   "segments": [
+    {
+     "section_index": 0,
+     "block_start": 0,
+     "block_end": 51
+    },
+    {
+     "section_index": 1,
+     "block_start": 0,
+     "block_end": 19
+    }
+   ],
+   "page_start": 1,
+   "page_end": 14,
+   "status": "completed",
+   "input_tokens": 0,
+   "note_path": "<REPO_ROOT>\\.p8data\\tasks\\b9dac62fb9804418\\notes\\batch_0001.json",
+   "error": null,
+   "updated_at": "2026-11-28T11:22:06+00:00"
+  }
+ ],
+ "events": [
+  {
+   "id": 92,
+   "task_id": "b9dac62fb9804418",
+   "type": "status",
+   "payload": {
+    "status": "queued",
+    "mode": "full",
+    "reason": ""
+   },
+   "created_at": "2026-11-28T11:18:36+00:00"
+  },
+  {
+   "id": 93,
+   "task_id": "b9dac62fb9804418",
+   "type": "status",
+   "payload": {
+    "status": "running",
+    "stage": "preparing"
+   },
+   "created_at": "2026-11-28T11:18:36+00:00"
+  },
+  {
+   "id": 94,
+   "task_id": "b9dac62fb9804418",
+   "type": "stage",
+   "payload": {
+    "stage": "reading",
+    "total_batches": 2
+   },
+   "created_at": "2026-11-28T11:18:36+00:00"
+  },
+  {
+   "id": 95,
+   "task_id": "b9dac62fb9804418",
+   "type": "batch",
+   "payload": {
+    "batch_index": 0,
+    "total": 2,
+    "status": "running",
+    "label": "2022天津地理 · 第 1 页"
+   },
+   "created_at": "2026-11-28T11:18:36+00:00"
+  },
+  {
+   "id": 96,
+   "task_id": "b9dac62fb9804418",
+   "type": "progress",
+   "payload": {
+    "done_batches": 1,
+    "failed_batches": 0,
+    "total_batches": 2,
+    "progress": 45.0,
+    "last_batch_ms": 130372
+   },
+   "created_at": "2026-11-28T11:20:46+00:00"
+  },
+  {
+   "id": 97,
+   "task_id": "b9dac62fb9804418",
+   "type": "batch",
+   "payload": {
+    "batch_index": 1,
+    "total": 2,
+    "status": "running",
+    "label": "2024天津地理_试题及答案_备用 · 京考"
+   },
+   "created_at": "2026-11-28T11:20:46+00:00"
+  },
+  {
+   "id": 98,
+   "task_id": "b9dac62fb9804418",
+   "type": "progress",
+   "payload": {
+    "done_batches": 2,
+    "failed_batches": 0,
+    "total_batches": 2,
+    "progress": 85.0,
+    "last_batch_ms": 79685
+   },
+   "created_at": "2026-11-28T11:22:06+00:00"
+  },
+  {
+   "id": 99,
+   "task_id": "b9dac62fb9804418",
+   "type": "stage",
+   "payload": {
+    "stage": "synthesis"
+   },
+   "created_at": "2026-11-28T11:22:06+00:00"
+  },
+  {
+   "id": 100,
+   "task_id": "b9dac62fb9804418",
+   "type": "artifact",
+   "payload": {
+    "path": "<REPO_ROOT>\\.p8data\\tasks\\b9dac62fb9804418\\output\\draft.md",
+    "chars": 9361
+   },
+   "created_at": "2026-11-28T11:26:36+00:00"
+  },
+  {
+   "id": 101,
+   "task_id": "b9dac62fb9804418",
+   "type": "artifact",
+   "payload": {
+    "artifact_id": "301023b801b341ad",
+    "title": "2022年与2024年天津高考地理真题考点分析",
+    "path": null
+   },
+   "created_at": "2026-11-28T11:26:36+00:00"
+  },
+  {
+   "id": 102,
+   "task_id": "b9dac62fb9804418",
+   "type": "status",
+   "payload": {
+    "status": "completed",
+    "result_path": "<REPO_ROOT>\\.p8data\\tasks\\b9dac62fb9804418\\output\\draft.md",
+    "message": null,
+    "failed_batches": 0,
+    "total_batches": 2,
+    "artifact_id": "301023b801b341ad"
+   },
+   "created_at": "2026-11-28T11:26:36+00:00"
+  }
+ ],
+ "usage": [
+  {
+   "endpoint_id": "sf-deepseek-v32",
+   "endpoint_kind": "llm",
+   "model": "deepseek-ai/DeepSeek-V3.2",
+   "calls": 3,
+   "input_tokens": 16063,
+   "output_tokens": 9987,
+   "cost_estimate": 0.018660747199999998
+  }
+ ]
+}

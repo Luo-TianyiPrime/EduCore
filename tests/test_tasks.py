@@ -118,6 +118,7 @@ async def test_full_read_task_completes_with_checkpointed_batches(runtime, tmp_p
         final = await wait_task(runtime, task["id"])
 
     assert final["status"] == "completed", final
+    assert final["error"] is None
     counts = runtime.tasks_repo.batch_counts(task["id"])
     assert counts["total"] >= 2
     assert counts["done"] == counts["total"]
@@ -419,3 +420,196 @@ async def test_resume_after_process_restart(tmp_path: Path) -> None:
     assert final["status"] == "completed", final
     counts = {"done": final["done_batches"]}
     assert counts["done"] >= done_before
+
+
+@pytest.mark.asyncio
+async def test_synthesis_result_is_cached(runtime) -> None:
+    runtime.save_config(llm_config())
+    reading = runtime.reading
+    assert reading is not None
+    endpoint = runtime.gateway.resolve("llm")
+    notes = [
+        {
+            "batch_index": 0,
+            "label": "教材 · 第一章",
+            "summary": "本批次介绍秦统一。",
+            "key_points": [{"point": "郡县制", "page": 1}],
+            "evidence": [{"quote": "秦始皇统一六国", "page": 1}],
+            "uncertainties": [],
+        }
+    ]
+    scope = [
+        {
+            "document_id": "doc1",
+            "version_id": "v1",
+            "title": "历史教材",
+            "page_count": 10,
+            "path": "E:/materials/history.pdf",
+            "format": "pdf",
+        }
+    ]
+    calls = {"count": 0}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        calls["count"] += 1
+        return chat_response("fake-chat", "# 综合成果\n\n秦统一与郡县制。")
+
+    with respx.mock(assert_all_called=False) as mock:
+        mock.post("https://models.test/v1/chat/completions").mock(side_effect=handler)
+        first = await reading.synthesize(
+            task_id="task-cache",
+            instruction="生成教学大纲",
+            scope_inputs=scope,
+            notes=notes,
+            endpoint=endpoint,
+        )
+        second = await reading.synthesize(
+            task_id="task-cache",
+            instruction="生成教学大纲",
+            scope_inputs=scope,
+            notes=notes,
+            endpoint=endpoint,
+        )
+
+    assert first == second
+    assert calls["count"] == 1, "相同笔记与配置的综合阶段应复用缓存"
+
+    await runtime.aclose()
+
+
+@pytest.mark.asyncio
+async def test_synthesis_uses_reasoning_output_budget(runtime) -> None:
+    config = llm_config()
+    config.endpoints[0].extra["max_output_tokens"] = 12000
+    runtime.save_config(config)
+    reading = runtime.reading
+    assert reading is not None
+    endpoint = runtime.gateway.resolve("llm")
+    notes = [
+        {"batch_index": 0, "summary": "测试笔记", "key_points": [], "evidence": [], "uncertainties": []}
+    ]
+    scope = [{"title": "教材", "page_count": 1, "path": "E:/materials/a.pdf"}]
+    seen: dict[str, int] = {}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen["max_tokens"] = int(json.loads(request.content)["max_tokens"])
+        return chat_response("fake-chat", "# 成果\n\n内容")
+
+    with respx.mock(assert_all_called=False) as mock:
+        mock.post("https://models.test/v1/chat/completions").mock(side_effect=handler)
+        await reading.synthesize(
+            task_id="task-budget",
+            instruction="生成教学大纲",
+            scope_inputs=scope,
+            notes=notes,
+            endpoint=endpoint,
+        )
+
+    assert seen["max_tokens"] == 12000, "推理模型可通过 extra.max_output_tokens 获得额外思考预算"
+    await runtime.aclose()
+
+
+@pytest.mark.asyncio
+async def test_synthesis_reports_exhausted_budget(runtime) -> None:
+    config = llm_config()
+    config.endpoints[0].extra["max_output_tokens"] = 12000
+    runtime.save_config(config)
+    reading = runtime.reading
+    assert reading is not None
+    endpoint = runtime.gateway.resolve("llm")
+    notes = [
+        {"batch_index": 0, "summary": "测试笔记", "key_points": [], "evidence": [], "uncertainties": []}
+    ]
+    scope = [{"title": "教材", "page_count": 1, "path": "E:/materials/a.pdf"}]
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(
+            200,
+            json={
+                "choices": [
+                    {
+                        "index": 0,
+                        "message": {"role": "assistant", "content": ""},
+                        "finish_reason": "length",
+                    }
+                ],
+                "usage": {
+                    "prompt_tokens": 10,
+                    "completion_tokens": 12000,
+                    "completion_tokens_details": {"reasoning_tokens": 12000},
+                },
+            },
+        )
+
+    with respx.mock(assert_all_called=False) as mock:
+        mock.post("https://models.test/v1/chat/completions").mock(side_effect=handler)
+        with pytest.raises(ValueError, match="输出预算 12000 已耗尽"):
+            await reading.synthesize(
+                task_id="task-budget-empty",
+                instruction="生成教学大纲",
+                scope_inputs=scope,
+                notes=notes,
+                endpoint=endpoint,
+            )
+
+    await runtime.aclose()
+
+
+def test_interrupt_stale_resets_running_batches(runtime) -> None:
+    repo = runtime.tasks_repo
+    runner = runtime.task_runner
+    assert repo is not None and runner is not None
+    task = repo.create(mode="full", instruction="恢复测试", scope={"inputs": []})
+    repo.add_batches(
+        task["id"],
+        [
+            {
+                "batch_index": 0,
+                "document_id": "doc1",
+                "label": "第一章",
+                "segments": [],
+                "page_start": 1,
+                "page_end": 1,
+            }
+        ],
+    )
+    batch = repo.batches(task["id"])[0]
+    repo.update_batch(batch["id"], status="running")
+    repo.set_status(task["id"], "running", stage="reading")
+
+    interrupted = runner.interrupt_stale()
+
+    assert interrupted >= 1
+    assert repo.get(task["id"])["status"] == "interrupted"
+    recovered = repo.batches(task["id"])[0]
+    assert recovered["status"] == "pending"
+    assert "中断" in (recovered["error"] or "")
+
+
+def test_load_notes_reports_missing_note_file(runtime) -> None:
+    repo = runtime.tasks_repo
+    runner = runtime.task_runner
+    assert repo is not None and runner is not None
+    task = repo.create(mode="full", instruction="缺笔记测试", scope={"inputs": []})
+    repo.add_batches(
+        task["id"],
+        [
+            {
+                "batch_index": 0,
+                "document_id": "doc1",
+                "label": "第一章",
+                "segments": [],
+                "page_start": 1,
+                "page_end": 1,
+            }
+        ],
+    )
+    batch = repo.batches(task["id"])[0]
+    repo.update_batch(
+        batch["id"], status="completed", note_path=str(runtime.paths.root / "missing.json")
+    )
+
+    notes = runner._load_notes(repo.get(task["id"]))
+
+    assert len(notes) == 1
+    assert "笔记文件缺失" in " ".join(notes[0]["uncertainties"])

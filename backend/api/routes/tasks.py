@@ -61,7 +61,9 @@ def get_task(task_id: str, runtime: RuntimeDep) -> dict:
 
 
 @router.post("/{task_id}/action")
-def task_action(task_id: str, payload: TaskActionRequest, runtime: RuntimeDep) -> dict:
+async def task_action(task_id: str, payload: TaskActionRequest, runtime: RuntimeDep) -> dict:
+    # Must stay async: retry/resume create asyncio tasks in the runner, so this
+    # handler has to execute on the event loop rather than a worker thread.
     runner = _runner(runtime)
     actions = {
         "pause": runner.pause,

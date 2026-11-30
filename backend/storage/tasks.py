@@ -75,6 +75,7 @@ class TaskRepo:
         stage: str | None = None,
         progress: float | None = None,
         error: str | None = None,
+        clear_error: bool = False,
         result_path: str | None = None,
         checkpoint_path: str | None = None,
     ) -> None:
@@ -85,7 +86,7 @@ class TaskRepo:
                 SET status = ?,
                     stage = COALESCE(?, stage),
                     progress = COALESCE(?, progress),
-                    error = COALESCE(?, error),
+                    error = CASE WHEN ? = 1 THEN NULL ELSE COALESCE(?, error) END,
                     result_path = COALESCE(?, result_path),
                     checkpoint_path = COALESCE(?, checkpoint_path),
                     started_at = CASE WHEN ? = 'running' AND started_at IS NULL
@@ -100,6 +101,7 @@ class TaskRepo:
                     status,
                     stage,
                     progress,
+                    1 if clear_error else 0,
                     error,
                     result_path,
                     checkpoint_path,
@@ -150,6 +152,16 @@ class TaskRepo:
 
     def interrupt_stale(self) -> int:
         with self.db.transaction() as conn:
+            conn.execute(
+                """
+                UPDATE task_batches
+                SET status = 'pending',
+                    error = COALESCE(error, '服务重启时批次中断，将重新执行'),
+                    updated_at = ?
+                WHERE status = 'running'
+                """,
+                (utc_now(),),
+            )
             cursor = conn.execute(
                 """
                 UPDATE tasks

@@ -11,6 +11,11 @@ from markdown_it.token import Token
 
 _HEADING = {"h1": 1, "h2": 2, "h3": 3, "h4": 4, "h5": 5, "h6": 6}
 _CITATION = re.compile(r"（《([^》]{1,120})》(?:[^）]{0,80}?第\s*(\d+)(?:[–-]\d+)?\s*页)?[^）]*）")
+# Models often cite without the surrounding parentheses ("根据《教材》第 8 页").
+# Accept that form too, but deduplicate against the stricter match above.
+_CITATION_BARE = re.compile(
+    r"《([^》]{1,120})》(?:[：:][^。；\n]{0,40}?)?第\s*(\d+)(?:[–-]\d+)?\s*页"
+)
 _TOTAL = re.compile(r"总分\s*[:：]?\s*(\d{1,3})\s*分?")
 
 
@@ -28,6 +33,7 @@ class ArtifactBlock:
 class ArtifactSection:
     title: str
     level: int
+    id: str = ""
     blocks: list[ArtifactBlock] = field(default_factory=list)
     children: list[ArtifactSection] = field(default_factory=list)
 
@@ -73,6 +79,7 @@ def _walk(section: ArtifactSection):
 
 def _section_to_dict(section: ArtifactSection) -> dict[str, Any]:
     return {
+        "id": section.id,
         "title": section.title,
         "level": section.level,
         "blocks": [
@@ -97,11 +104,18 @@ def parse_artifact(markdown: str, *, fallback_title: str = "未命名成果") ->
     stack: list[ArtifactSection] = []
     title: str | None = None
     sources: list[dict[str, Any]] = []
+    section_counter = 0
+
+    def next_section_id() -> str:
+        nonlocal section_counter
+        section_id = f"s{section_counter}"
+        section_counter += 1
+        return section_id
 
     def ensure_section() -> ArtifactSection:
         nonlocal stack
         if not stack:
-            implicit = ArtifactSection(title="正文", level=1)
+            implicit = ArtifactSection(title="正文", level=1, id=next_section_id())
             roots.append(implicit)
             stack = [implicit]
         return stack[-1]
@@ -119,7 +133,7 @@ def parse_artifact(markdown: str, *, fallback_title: str = "未命名成果") ->
                 continue
             while stack and stack[-1].level >= level:
                 stack.pop()
-            section = ArtifactSection(title=text or "未命名章节", level=level)
+            section = ArtifactSection(title=text or "未命名章节", level=level, id=next_section_id())
             if stack:
                 stack[-1].children.append(section)
             else:
@@ -226,6 +240,7 @@ def parse_artifact(markdown: str, *, fallback_title: str = "未命名成果") ->
             ArtifactSection(
                 title="正文",
                 level=1,
+                id="s0",
                 blocks=[ArtifactBlock("paragraph", text=markdown.strip() or "（空成果）")],
             )
         ]
@@ -248,61 +263,224 @@ def _inline_text(token: Token | None) -> str:
 
 def citations(markdown: str) -> list[dict[str, Any]]:
     result = []
-    for match in _CITATION.finditer(markdown or ""):
-        result.append({"document": match.group(1), "page": int(match.group(2)) if match.group(2) else None})
+    seen: list[tuple[int, int]] = []
+    for pattern in (_CITATION, _CITATION_BARE):
+        for match in pattern.finditer(markdown or ""):
+            span = (match.start(), match.end())
+            if any(not (span[1] <= start or span[0] >= end) for start, end in seen):
+                continue
+            seen.append(span)
+            result.append(
+                {
+                    "document": match.group(1),
+                    "page": int(match.group(2)) if match.group(2) else None,
+                }
+            )
     return result
 
 
 def strip_citations(markdown: str) -> str:
-    return _CITATION.sub("", markdown or "")
+    text = _CITATION.sub("", markdown or "")
+    return _CITATION_BARE.sub("", text)
 
 
 def find_total_score(markdown: str) -> list[int]:
     return [int(match.group(1)) for match in _TOTAL.finditer(markdown or "")]
 
 
-def replace_section(markdown: str, heading: str, new_content: str) -> str:
+_CONTENT_BLOCK_TYPES = {
+    "paragraph_open",
+    "fence",
+    "code_block",
+    "table_open",
+    "blockquote_open",
+    "bullet_list_open",
+    "ordered_list_open",
+    "html_block",
+}
+
+
+def heading_sequence(markdown: str) -> list[tuple[int, str]]:
+    """Real Markdown headings as (level, title), ignoring fenced code blocks."""
+    md = MarkdownIt("commonmark", {"html": False}).enable(["table", "strikethrough"])
+    tokens = md.parse(markdown or "")
+    headings: list[tuple[int, str]] = []
+    for index, token in enumerate(tokens):
+        if token.type != "heading_open":
+            continue
+        inline = tokens[index + 1] if index + 1 < len(tokens) else None
+        headings.append((_HEADING.get(token.tag, 1), _inline_text(inline)))
+    return headings
+
+
+def _markdown_blocks(markdown: str) -> tuple[list[tuple[int, int, str]], list[tuple[int, int]]]:
+    """Return real headings with line numbers and content block spans."""
+    md = MarkdownIt("commonmark", {"html": False}).enable(["table", "strikethrough"])
+    tokens = md.parse(markdown or "")
+    headings: list[tuple[int, int, str]] = []
+    content_spans: list[tuple[int, int]] = []
+    for index, token in enumerate(tokens):
+        if token.type == "heading_open":
+            inline = tokens[index + 1] if index + 1 < len(tokens) else None
+            line = int(token.map[0]) if token.map else 0
+            title = _inline_text(inline) or "未命名章节"
+            headings.append((line, _HEADING.get(token.tag, 1), title))
+        elif token.type in _CONTENT_BLOCK_TYPES and token.map:
+            content_spans.append((int(token.map[0]), int(token.map[1])))
+    return headings, content_spans
+
+
+def section_locations(markdown: str) -> list[dict[str, Any]]:
+    """Map section IDs (as assigned by parse_artifact) to Markdown line ranges.
+
+    Headings are taken from markdown-it tokens, so ``#`` lines inside fenced
+    code blocks are not mistaken for sections.  The end of a section is the next
+    heading of *any* level, keeping child subsections when a parent is replaced.
+    """
     lines = (markdown or "").splitlines()
+    headings, content_spans = _markdown_blocks(markdown)
+
+    first_heading_line = headings[0][0] if headings else len(lines)
+    preamble = any(start < first_heading_line for start, _end in content_spans)
+    title_consumed = bool(not preamble and headings and headings[0][1] == 1)
+
+    entries: list[dict[str, Any]] = []
+    counter = 0
+    if preamble:
+        entries.append(
+            {
+                "id": f"s{counter}",
+                "title": "正文",
+                "level": 1,
+                "start": 0,
+                "end": first_heading_line,
+                "implicit": True,
+            }
+        )
+        counter += 1
+    elif title_consumed:
+        # parse_artifact consumes the first H1 as the document title; body text
+        # between that title and the next heading becomes an implicit section.
+        next_heading_line = headings[1][0] if len(headings) > 1 else len(lines)
+        region = [
+            start
+            for start, _end in content_spans
+            if first_heading_line < start < next_heading_line
+        ]
+        if region:
+            entries.append(
+                {
+                    "id": f"s{counter}",
+                    "title": "正文",
+                    "level": 1,
+                    "start": min(region),
+                    "end": next_heading_line,
+                    "implicit": True,
+                }
+            )
+            counter += 1
+
+    for position, (line_number, level, title) in enumerate(headings):
+        if position == 0 and title_consumed:
+            continue
+        end = headings[position + 1][0] if position + 1 < len(headings) else len(lines)
+        entries.append(
+            {
+                "id": f"s{counter}",
+                "title": title,
+                "level": level,
+                "start": line_number,
+                "end": end,
+                "implicit": False,
+            }
+        )
+        counter += 1
+
+    if not entries:
+        # parse_artifact falls back to a single "正文" section for empty
+        # documents and title-only documents; mirror that ID.
+        start = first_heading_line + 1 if title_consumed else 0
+        entries.append(
+            {
+                "id": "s0",
+                "title": "正文",
+                "level": 1,
+                "start": start,
+                "end": len(lines),
+                "implicit": True,
+            }
+        )
+    return entries
+
+
+def _entry_by_id(markdown: str, section_id: str) -> dict[str, Any]:
+    for entry in section_locations(markdown):
+        if entry["id"] == section_id:
+            return entry
+    raise ValueError(f"未找到章节 ID：{section_id}")
+
+
+def _entry_by_heading(markdown: str, heading: str) -> dict[str, Any]:
     target = heading.strip()
-    start = None
-    level = 0
-    for index, line in enumerate(lines):
-        match = re.match(r"^(#{1,6})\s+(.*)$", line.strip())
-        if match and match.group(2).strip() == target:
-            start = index
-            level = len(match.group(1))
-            break
-    if start is None:
-        raise ValueError(f"未找到章节：{heading}")
-    end = len(lines)
-    for index in range(start + 1, len(lines)):
-        if re.match(r"^(#{1,6})\s+", lines[index].strip()):
-            end = index
-            break
+    for entry in section_locations(markdown):
+        if not entry["implicit"] and entry["title"] == target:
+            return entry
+    raise ValueError(f"未找到章节：{heading}")
+
+
+def extract_section_by_id(markdown: str, section_id: str) -> tuple[int, list[str]]:
+    entry = _entry_by_id(markdown, section_id)
+    lines = (markdown or "").splitlines()
+    return int(entry["level"]), lines[int(entry["start"]) : int(entry["end"])]
+
+
+def replace_section_by_id(markdown: str, section_id: str, new_content: str) -> str:
+    entry = _entry_by_id(markdown, section_id)
+    lines = (markdown or "").splitlines()
     replacement = new_content.strip("\n")
-    if not re.match(r"^#{1,6}\s+" + re.escape(target), replacement.splitlines()[0] if replacement else ""):
-        replacement = f"{'#' * level} {target}\n\n{replacement}"
-    new_lines = lines[:start] + replacement.splitlines() + [""] + lines[end:]
+    replacement_lines = replacement.splitlines() if replacement else []
+
+    if not entry["implicit"]:
+        title = entry["title"]
+        level = int(entry["level"])
+        expected_heading = f"{'#' * level} {title}"
+        if replacement_lines:
+            match = re.match(r"^(#{1,6})\s+(.*)$", replacement_lines[0].strip())
+            if match:
+                heading_level = len(match.group(1))
+                heading_title = match.group(2).strip()
+                if heading_level == level and heading_title == title:
+                    pass
+                elif heading_level > level:
+                    # Keep a deeper subheading as content; prepend the target.
+                    replacement_lines = [expected_heading, ""] + replacement_lines
+                else:
+                    replacement_lines = [expected_heading, ""] + replacement_lines[1:]
+            else:
+                replacement_lines = [expected_heading, ""] + replacement_lines
+        else:
+            replacement_lines = [expected_heading]
+
+    new_lines = (
+        lines[: int(entry["start"])]
+        + replacement_lines
+        + ([""] if replacement_lines else [])
+        + lines[int(entry["end"]) :]
+    )
     return "\n".join(new_lines).strip() + "\n"
+
+
+def replace_section(markdown: str, heading: str, new_content: str) -> str:
+    """Backward-compatible heading-based replacement (first match only).
+
+    New code should use stable section IDs via replace_section_by_id; duplicate
+    titles cannot be disambiguated with this helper.
+    """
+    entry = _entry_by_heading(markdown, heading)
+    return replace_section_by_id(markdown, entry["id"], new_content)
+
 
 def extract_section(markdown: str, heading: str) -> tuple[int, list[str]]:
     """Return the heading level and lines of one section (heading included)."""
-    lines = (markdown or "").splitlines()
-    target = heading.strip()
-    start = None
-    level = 0
-    for index, line in enumerate(lines):
-        match = re.match(r"^(#{1,6})\s+(.*)$", line.strip())
-        if match and match.group(2).strip() == target:
-            start = index
-            level = len(match.group(1))
-            break
-    if start is None:
-        raise ValueError(f"未找到章节：{heading}")
-    end = len(lines)
-    for index in range(start + 1, len(lines)):
-        match = re.match(r"^(#{1,6})\s+", lines[index].strip())
-        if match and len(match.group(1)) <= level:
-            end = index
-            break
-    return level, lines[start:end]
+    entry = _entry_by_heading(markdown, heading)
+    return extract_section_by_id(markdown, entry["id"])

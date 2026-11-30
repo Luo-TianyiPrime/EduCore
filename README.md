@@ -43,21 +43,22 @@ uv run pyinstaller packaging/educore.spec --noconfirm --clean --distpath dist --
 dist/EduCore/EduCore.exe
 ```
 
-安装包脚本：`packaging/windows/educore.iss`（需要 Inno Setup 6）。macOS 构建见 `.github/workflows/release.yml`。
+安装包脚本：`packaging/windows/educore.iss`（要求 Inno Setup 6）。本机已用 Inno Setup 6.7.3 构建 `dist/installer/EduCore_Setup_0.1.0.exe`（约 144 MB；安装包与安装目录为本地验证证据，不随源码提交）。macOS 构建见 `.github/workflows/release.yml`。
 
 ## 文档
 
 - [使用指南](docs/USER_GUIDE.md)
 - [实现状态与 AC01–AC21 验收表](docs/IMPLEMENTATION_STATUS.md)
 - [性能基准（合成数据）](docs/PERFORMANCE.md)
+- [P8 真实业务验收记录](docs/P8_ACCEPTANCE.md)
 
 ## 当前验证状态（摘要）
 
-- 自动化测试：44 项通过；ruff 通过；前端构建通过。
-- 合成数据基准：500 页索引 4.8 s、检索 P50 3.9 ms；5,000 页索引 43.2 s、P50 21.4 ms（仅 BM25，无向量/精排）。
-- Windows portable 打包版已实机启动、扫描、检索、退出。
-- **未验证**：真实模型（无授权凭据）、真实 OCR 服务、macOS 真机、干净 Windows 安装包、L/XL 规模。
-  详细清单与原因见 `docs/IMPLEMENTATION_STATUS.md`，不以 Mock 或自检结果冒充通过。
+- 自动化测试：`uv run pytest --collect-only -q` 当前收集 79 项；`pytest -q` 为 79 passed；ruff 通过；前端构建通过。
+- 合成数据基准（2026-11-27 重跑）：500 页索引 5.3 s、检索 P50 3.8 ms、数据目录 5.0 MB；5,000 页索引 48.5 s、P50 15.3 ms、数据目录 68.0 MB（仅 BM25，无向量/精排）。
+- 真实模型/真实教材（2026-11-28）：真实 LLM/Embedding/Reranker 已接通；P8.2 三真实向量空间检索、P8.4 134 页教材全书总结、P8.7 四格式导出与局部重生成、P8.9 真实暂停/退出/重启/继续均已实测。P8.1/P8.5/P8.6/P8.10 部分通过；P8.3、P8.8 仍阻塞。
+- Windows 安装包装机、启动、健康检查、单实例、真实任务与导出已验证；最终包 SHA256 `326c10b8…b19ae`。
+- **仍未验证**：云 OCR/VLM、30 条人工检索 qrels、五套扫描真题、教师逐题内容审阅、完整鼠标 UI 点击流程、macOS 真机、干净 Windows VM。详细证据与缺口见 `docs/P8_ACCEPTANCE.md`，不把自动校验或模型自评冒充人工验收。
 
 ## 许可证
 

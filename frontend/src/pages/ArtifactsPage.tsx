@@ -51,11 +51,14 @@ const STATUS_META: Record<string, { label: string; tone: "ok" | "warn" | "danger
   fail: { label: "未通过", tone: "danger" },
 };
 
-function flattenSections(nodes: ArtifactSectionNode[] | undefined, depth = 0): { title: string; level: number; depth: number }[] {
+function flattenSections(
+  nodes: ArtifactSectionNode[] | undefined,
+  depth = 0,
+): { id: string; title: string; level: number; depth: number }[] {
   if (!nodes) return [];
-  const result: { title: string; level: number; depth: number }[] = [];
+  const result: { id: string; title: string; level: number; depth: number }[] = [];
   for (const node of nodes) {
-    result.push({ title: node.title, level: node.level, depth });
+    result.push({ id: node.id ?? node.title, title: node.title, level: node.level, depth });
     result.push(...flattenSections(node.children, depth + 1));
   }
   return result;
@@ -78,8 +81,9 @@ export function ArtifactsPage() {
   const [lastExport, setLastExport] = useState<{ format: string; filename: string } | null>(null);
   const [includeCitations, setIncludeCitations] = useState(true);
   const [outputDir, setOutputDir] = useState("");
+  const [docxTemplate, setDocxTemplate] = useState("");
   const [regenOpen, setRegenOpen] = useState(false);
-  const [regenHeading, setRegenHeading] = useState("");
+  const [regenSectionId, setRegenSectionId] = useState("");
   const [regenInstruction, setRegenInstruction] = useState("");
 
   useEffect(() => {
@@ -116,7 +120,7 @@ export function ArtifactsPage() {
         setEditing(false);
         setLastExport(null);
         const headings = flattenSections(data.structure.sections);
-        setRegenHeading(headings[0]?.title ?? "");
+        setRegenSectionId(headings[0]?.id ?? "");
       } catch (err) {
         if (!cancelled) setError(err instanceof ApiError ? err.message : "读取成果失败");
       }
@@ -172,6 +176,8 @@ export function ArtifactsPage() {
         format,
         include_citations: includeCitations,
         output_dir: outputDir.trim() || undefined,
+        template_path:
+          format === "docx" && docxTemplate.trim() ? docxTemplate.trim() : undefined,
       });
       setMessage(`已导出 ${result.filename}`);
       setLastExport({ format: result.format, filename: result.filename });
@@ -190,14 +196,20 @@ export function ArtifactsPage() {
     try {
       const updated = await api.regenerateArtifact(
         detail.artifact.id,
-        regenHeading,
+        regenSectionId,
         regenInstruction,
+        detail.version.version,
+      );
+      const target = flattenSections(updated.structure.sections).find(
+        (item) => item.id === regenSectionId,
       );
       setDetail(updated);
       setDraft(updated.version.markdown);
       setRegenOpen(false);
       setRegenInstruction("");
-      setMessage(`已局部重生成「${regenHeading}」，其他章节保持不变。`);
+      setMessage(
+        `已局部重生成「${target?.title ?? regenSectionId}」，其他章节保持不变。`,
+      );
     } catch (err) {
       setError(err instanceof ApiError ? err.message : "重新生成失败");
     } finally {
@@ -385,6 +397,36 @@ export function ArtifactsPage() {
                       />
                     </div>
                   </div>
+                  <div className="flex flex-wrap items-center gap-2 border-t border-line bg-surface-muted px-5 pt-2 pb-3">
+                    <span className="text-[11.5px] text-muted">DOCX 模板（可选）：</span>
+                    <div className="min-w-[240px] flex-1">
+                      <Input
+                        className="h-8 text-[11px]"
+                        value={docxTemplate}
+                        placeholder="选择含 {{ title }} / {{ body }} 占位符的 .docx"
+                        onChange={(event) => setDocxTemplate(event.target.value)}
+                      />
+                    </div>
+                    <Button
+                      size="sm"
+                      variant="secondary"
+                      onClick={async () => {
+                        try {
+                          const picked = await api.pickPath("file");
+                          if (picked.path) setDocxTemplate(picked.path);
+                        } catch (err) {
+                          setError(
+                            err instanceof ApiError ? err.message : "无法打开系统文件选择器",
+                          );
+                        }
+                      }}
+                    >
+                      选择模板
+                    </Button>
+                    <span className="text-[10.5px] text-muted">
+                      仅用于 DOCX；模板至少含一个 Jinja 占位符
+                    </span>
+                  </div>
                 </Card>
 
                 <Card className="p-5">
@@ -468,7 +510,7 @@ export function ArtifactsPage() {
             </Button>
             <Button
               variant="primary"
-              disabled={busy || !regenHeading || !regenInstruction.trim()}
+              disabled={busy || !regenSectionId || !regenInstruction.trim()}
               onClick={() => void regenerate()}
             >
               {busy ? <Spinner className="size-4 animate-spin" /> : <RefreshIcon className="size-4" />}
@@ -480,9 +522,9 @@ export function ArtifactsPage() {
         <div className="space-y-4">
           <Field label="选择章节">
             <div className="w-full">
-              <Select value={regenHeading} onChange={(event) => setRegenHeading(event.target.value)}>
+              <Select value={regenSectionId} onChange={(event) => setRegenSectionId(event.target.value)}>
                 {headings.map((heading) => (
-                  <option key={`${heading.depth}-${heading.title}`} value={heading.title}>
+                  <option key={heading.id} value={heading.id}>
                     {"　".repeat(heading.depth)}
                     {heading.title}
                   </option>

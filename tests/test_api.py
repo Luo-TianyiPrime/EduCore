@@ -3,6 +3,8 @@ from __future__ import annotations
 import uuid
 from pathlib import Path
 
+import httpx
+import respx
 from fastapi.testclient import TestClient
 
 
@@ -130,3 +132,73 @@ def test_usage_endpoint(client: TestClient) -> None:
     response = client.get("/api/system/usage")
     assert response.status_code == 200
     assert response.json()["items"] == []
+
+
+def test_inline_test_reuses_stored_key(client: TestClient) -> None:
+    fake_key = f"test-{uuid.uuid4().hex}"
+    saved = {
+        "id": "stored-llm",
+        "kind": "llm",
+        "provider": "openai_compat",
+        "base_url": "https://models.test/v1",
+        "model": "fake-chat",
+        "api_key": fake_key,
+        "timeout_s": 10,
+    }
+    assert client.put("/api/models", json={"endpoints": [saved]}).status_code == 200
+
+    inline = {
+        "id": "unsaved-probe",
+        "kind": "llm",
+        "provider": "openai_compat",
+        "base_url": "https://models.test/v1",
+        "model": "fake-chat",
+        "timeout_s": 10,
+    }
+    payload = {
+        "choices": [
+            {
+                "message": {
+                    "content": "",
+                    "tool_calls": [
+                        {
+                            "id": "call_1",
+                            "type": "function",
+                            "function": {"name": "ping", "arguments": '{"reason": "connectivity test"}'},
+                        }
+                    ],
+                },
+                "finish_reason": "tool_calls",
+            }
+        ],
+        "usage": {"prompt_tokens": 10, "completion_tokens": 5},
+    }
+    with respx.mock(assert_all_called=True) as mock:
+        mock.post("https://models.test/v1/chat/completions").mock(
+            return_value=httpx.Response(200, json=payload)
+        )
+        response = client.post(
+            "/api/models/test",
+            json={"endpoint": inline, "key_endpoint_id": "stored-llm"},
+        )
+
+    assert response.status_code == 200, response.text
+    body = response.json()
+    assert body["ok"] is True
+    assert body["tool_calling"] is True
+
+
+def test_task_retry_action_has_running_event_loop(client: TestClient) -> None:
+    runtime = client.app.state.runtime  # type: ignore[attr-defined]
+    task = runtime.tasks_repo.create(
+        mode="precise", instruction="重试动作测试", scope={"inputs": []}
+    )
+    runtime.tasks_repo.set_status(task["id"], "failed", stage="failed", error="synthetic")
+
+    response = client.post(f"/api/tasks/{task['id']}/action", json={"action": "retry"})
+
+    assert response.status_code == 200, response.text
+    body = response.json()["task"]
+    assert body["id"] == task["id"]
+    assert body["status"] == "queued"
+    assert body["error"] is None, "重试必须清掉上一次失败的错误信息"

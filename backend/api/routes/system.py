@@ -96,6 +96,7 @@ def diagnostics() -> dict:
         "pypdfium2",
         "pdfplumber",
         "docx",
+        "docxtpl",
         "markdown_it",
         "pydantic_ai",
         "playwright",

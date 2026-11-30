@@ -1,0 +1,1123 @@
+{
+ "captured_at": "2026-11-28T18:03:49",
+ "app_version": "0.1.0",
+ "profiles": [
+  {
+   "id": "a6ecdfb61082c3f4",
+   "model": "Qwen/Qwen3-Embedding-8B",
+   "dimensions": 4096,
+   "table_name": "p_a6ecdfb61082c3f4",
+   "version_count": 2,
+   "table_vectors": 15
+  },
+  {
+   "id": "2b84ab34b7ddfc67",
+   "model": "Qwen/Qwen3-Embedding-0.6B",
+   "dimensions": 1024,
+   "table_name": "p_2b84ab34b7ddfc67",
+   "version_count": 1,
+   "table_vectors": 5
+  },
+  {
+   "id": "71769909c1516b40",
+   "model": "BAAI/bge-m3",
+   "dimensions": 1024,
+   "table_name": "p_71769909c1516b40",
+   "version_count": 1,
+   "table_vectors": 4
+  }
+ ],
+ "query": "地理 历史 先秦 自然地理 复习",
+ "normal": {
+  "query": "地理 历史 先秦 自然地理 复习",
+  "hits": [
+   {
+    "chunk_id": "eba803d7611c49cd",
+    "document_id": "47891f9066a64937",
+    "document_title": "历史真题汇编（合成）",
+    "document_path": "<REPO_ROOT>\\.samples\\历史真题汇编（合成）.pdf",
+    "document_format": "pdf",
+    "heading": "第一章 先秦时期",
+    "text": "第一章先秦时期\n\n· 中华文明的起源\n· 早期国家的政治制度\n· 春秋战国的社会变革\n\n本页内容为 EduCore 合成测试资料，不是真实试题。\n\n第 1 页示例段落 1：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n第 1 页示例段落 2：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n第 1 页示例段落 3：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。",
+    "page_start": 1,
+    "page_end": 1,
+    "section_id": "e472232253c84c34",
+    "section_path": [
+     "第一章 先秦时期"
+    ],
+    "context": "第一章先秦时期\n\n· 中华文明的起源\n· 早期国家的政治制度\n· 春秋战国的社会变革\n\n本页内容为 EduCore 合成测试资料，不是真实试题。\n\n第 1 页示例段落 1：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n第 1 页示例段落 2：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n第 1 页示例段落 3：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n\n[相邻]第二章 秦汉时期\n第二章秦汉时期\n\n· 秦的统一与中央集权\n· 汉代的政治与经济\n· 丝绸之路与中外交流\n\n本页内容为 EduCore 合成测试资料，不是真实试题。\n\n第 2 页示例段落 1：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n第 2 页示例段落 2：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n第 2 页示例段落 3：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。",
+    "score": 0.7402726411819458,
+    "rrf_score": 0.03252247488101534,
+    "rerank_score": 0.7402726411819458,
+    "vector_rank": 1,
+    "bm25_rank": 2
+   },
+   {
+    "chunk_id": "a551bf08a0fb4040",
+    "document_id": "4e2e2844ae6f45f6",
+    "document_title": "自然地理复习提纲",
+    "document_path": "<REPO_ROOT>\\.samples\\地理复习提纲.md",
+    "document_format": "markdown",
+    "heading": "自然地理复习提纲",
+    "text": "合成示例资料，仅用于功能验证。\n\n合成示例资料，仅用于功能验证。",
+    "page_start": null,
+    "page_end": null,
+    "section_id": "72cd73d41be640fa",
+    "section_path": [
+     "自然地理复习提纲"
+    ],
+    "context": "合成示例资料，仅用于功能验证。\n\n合成示例资料，仅用于功能验证。\n\n[相邻]1. 地球自转\n地球自转方向为自西向东，产生昼夜交替现象。自转线速度由赤道向两极递减。",
+    "score": 0.2275306135416031,
+    "rrf_score": 0.03278688524590164,
+    "rerank_score": 0.2275306135416031,
+    "vector_rank": 1,
+    "bm25_rank": 1
+   },
+   {
+    "chunk_id": "055410ad13684719",
+    "document_id": "b57d295e27d04c03",
+    "document_title": "第一单元 中华文明的起源与早期国家",
+    "document_path": "<REPO_ROOT>\\.samples\\中国历史示例教材.md",
+    "document_format": "markdown",
+    "heading": "第一单元 中华文明的起源与早期国家",
+    "text": "合成示例资料，仅用于 EduCore 功能验证，不是真实教材内容。\n\n合成示例资料，仅用于 EduCore 功能验证，不是真实教材内容。",
+    "page_start": null,
+    "page_end": null,
+    "section_id": "83e8176c27d4445d",
+    "section_path": [
+     "第一单元 中华文明的起源与早期国家"
+    ],
+    "context": "合成示例资料，仅用于 EduCore 功能验证，不是真实教材内容。\n\n合成示例资料，仅用于 EduCore 功能验证，不是真实教材内容。\n\n[相邻]第 1 课 中华文明的起源\n中华文明在多个区域起源，形成了各具特色的早期文化。农业的发展使定居生活成为可能。\n\n旧石器时代以打制石器为主\n\n新石器时代出现磨制石器与陶器\n\n长江流域与黄河流域是重要的文明发源地",
+    "score": 0.042779285460710526,
+    "rrf_score": 0.01639344262295082,
+    "rerank_score": 0.042779285460710526,
+    "vector_rank": 1,
+    "bm25_rank": null
+   },
+   {
+    "chunk_id": "41241b3739cf451e",
+    "document_id": "47891f9066a64937",
+    "document_title": "历史真题汇编（合成）",
+    "document_path": "<REPO_ROOT>\\.samples\\历史真题汇编（合成）.pdf",
+    "document_format": "pdf",
+    "heading": "第二章 秦汉时期",
+    "text": "第二章秦汉时期\n\n· 秦的统一与中央集权\n· 汉代的政治与经济\n· 丝绸之路与中外交流\n\n本页内容为 EduCore 合成测试资料，不是真实试题。\n\n第 2 页示例段落 1：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n第 2 页示例段落 2：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n第 2 页示例段落 3：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。",
+    "page_start": 2,
+    "page_end": 2,
+    "section_id": "a0b191a119574675",
+    "section_path": [
+     "第二章 秦汉时期"
+    ],
+    "context": "第二章秦汉时期\n\n· 秦的统一与中央集权\n· 汉代的政治与经济\n· 丝绸之路与中外交流\n\n本页内容为 EduCore 合成测试资料，不是真实试题。\n\n第 2 页示例段落 1：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n第 2 页示例段落 2：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n第 2 页示例段落 3：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n\n[相邻]第一章 先秦时期\n第一章先秦时期\n\n· 中华文明的起源\n· 早期国家的政治制度\n· 春秋战国的社会变革\n\n本页内容为 EduCore 合成测试资料，不是真实试题。\n\n第 1 页示例段落 1：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n第 1 页示例段落 2：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n第 1 页示例段落 3：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n\n[相邻]第三章 隋唐时期\n第三章隋唐时期\n\n· 科举制度的形成\n· 唐代的民族关系\n· 繁荣的对外贸易\n\n本页内容为 EduCore 合成测试资料，不是真实试题。\n\n第 3 页示例段落 1：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n第 3 页示例段落 2：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n第 3 页示例段落 3：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。",
+    "score": 0.013293706811964512,
+    "rrf_score": 0.016129032258064516,
+    "rerank_score": 0.013293706811964512,
+    "vector_rank": 2,
+    "bm25_rank": null
+   },
+   {
+    "chunk_id": "c69151497220414f",
+    "document_id": "b57d295e27d04c03",
+    "document_title": "第一单元 中华文明的起源与早期国家",
+    "document_path": "<REPO_ROOT>\\.samples\\中国历史示例教材.md",
+    "document_format": "markdown",
+    "heading": "第 1 课 中华文明的起源",
+    "text": "中华文明在多个区域起源，形成了各具特色的早期文化。农业的发展使定居生活成为可能。\n\n旧石器时代以打制石器为主\n\n新石器时代出现磨制石器与陶器\n\n长江流域与黄河流域是重要的文明发源地",
+    "page_start": null,
+    "page_end": null,
+    "section_id": "bd803168508f45cd",
+    "section_path": [
+     "第一单元 中华文明的起源与早期国家",
+     "第 1 课 中华文明的起源"
+    ],
+    "context": "中华文明在多个区域起源，形成了各具特色的早期文化。农业的发展使定居生活成为可能。\n\n旧石器时代以打制石器为主\n\n新石器时代出现磨制石器与陶器\n\n长江流域与黄河流域是重要的文明发源地\n\n[相邻]第一单元 中华文明的起源与早期国家\n合成示例资料，仅用于 EduCore 功能验证，不是真实教材内容。\n\n合成示例资料，仅用于 EduCore 功能验证，不是真实教材内容。\n\n[相邻]第 2 课 早期国家的建立\n夏商周时期，王权与礼制逐步形成。西周实行分封制与宗法制，对后世影响深远。\n\n时期 | 制度 | 主要特点 | 夏 | 王位世袭 | 家天下取代公天下 | 商 | 内外服制 | 王畿与方国并存 | 西周 | 分封制 | 以血缘为纽带",
+    "score": 0.010974152013659477,
+    "rrf_score": 0.015873015873015872,
+    "rerank_score": 0.010974152013659477,
+    "vector_rank": 3,
+    "bm25_rank": null
+   },
+   {
+    "chunk_id": "b13d86c0eefd478e",
+    "document_id": "b57d295e27d04c03",
+    "document_title": "第一单元 中华文明的起源与早期国家",
+    "document_path": "<REPO_ROOT>\\.samples\\中国历史示例教材.md",
+    "document_format": "markdown",
+    "heading": "第 3 课 春秋战国的社会变革",
+    "text": "铁犁牛耕推动生产力发展，各国变法图强。百家争鸣是这一时期思想文化繁荣的体现。\n\n经济：井田制瓦解，土地私有出现\n\n政治：分封制崩溃，中央集权萌芽\n\n思想：儒家、道家、法家等著述流传",
+    "page_start": null,
+    "page_end": null,
+    "section_id": "8a15f41886ac44c6",
+    "section_path": [
+     "第一单元 中华文明的起源与早期国家",
+     "第 3 课 春秋战国的社会变革"
+    ],
+    "context": "铁犁牛耕推动生产力发展，各国变法图强。百家争鸣是这一时期思想文化繁荣的体现。\n\n经济：井田制瓦解，土地私有出现\n\n政治：分封制崩溃，中央集权萌芽\n\n思想：儒家、道家、法家等著述流传\n\n[相邻]第 2 课 早期国家的建立\n夏商周时期，王权与礼制逐步形成。西周实行分封制与宗法制，对后世影响深远。\n\n时期 | 制度 | 主要特点 | 夏 | 王位世袭 | 家天下取代公天下 | 商 | 内外服制 | 王畿与方国并存 | 西周 | 分封制 | 以血缘为纽带",
+    "score": 0.0025868224911391735,
+    "rrf_score": 0.015625,
+    "rerank_score": 0.0025868224911391735,
+    "vector_rank": 4,
+    "bm25_rank": null
+   },
+   {
+    "chunk_id": "2956e91e47e94f47",
+    "document_id": "b57d295e27d04c03",
+    "document_title": "第一单元 中华文明的起源与早期国家",
+    "document_path": "<REPO_ROOT>\\.samples\\中国历史示例教材.md",
+    "document_format": "markdown",
+    "heading": "第 2 课 早期国家的建立",
+    "text": "夏商周时期，王权与礼制逐步形成。西周实行分封制与宗法制，对后世影响深远。\n\n时期 | 制度 | 主要特点 | 夏 | 王位世袭 | 家天下取代公天下 | 商 | 内外服制 | 王畿与方国并存 | 西周 | 分封制 | 以血缘为纽带",
+    "page_start": null,
+    "page_end": null,
+    "section_id": "b35cae0fd8ea44e5",
+    "section_path": [
+     "第一单元 中华文明的起源与早期国家",
+     "第 2 课 早期国家的建立"
+    ],
+    "context": "夏商周时期，王权与礼制逐步形成。西周实行分封制与宗法制，对后世影响深远。\n\n时期 | 制度 | 主要特点 | 夏 | 王位世袭 | 家天下取代公天下 | 商 | 内外服制 | 王畿与方国并存 | 西周 | 分封制 | 以血缘为纽带\n\n[相邻]第 1 课 中华文明的起源\n中华文明在多个区域起源，形成了各具特色的早期文化。农业的发展使定居生活成为可能。\n\n旧石器时代以打制石器为主\n\n新石器时代出现磨制石器与陶器\n\n长江流域与黄河流域是重要的文明发源地\n\n[相邻]第 3 课 春秋战国的社会变革\n铁犁牛耕推动生产力发展，各国变法图强。百家争鸣是这一时期思想文化繁荣的体现。\n\n经济：井田制瓦解，土地私有出现\n\n政治：分封制崩溃，中央集权萌芽\n\n思想：儒家、道家、法家等著述流传",
+    "score": 0.002325570909306407,
+    "rrf_score": 0.015384615384615385,
+    "rerank_score": 0.002325570909306407,
+    "vector_rank": 5,
+    "bm25_rank": null
+   },
+   {
+    "chunk_id": "be82ac2a7a4045fd",
+    "document_id": "2507273d35b047d7",
+    "document_title": "扫描历史试卷（合成 OCR 示例）",
+    "document_path": "<REPO_ROOT>\\.samples\\扫描试卷示例.ocr.json",
+    "document_format": "ocr_json",
+    "heading": "第 1 页",
+    "text": "一、选择题\n\n1. 秦朝统一六国后推行的制度是（ ）\n\nA. 分封制 B. 郡县制 C. 行省制 D. 内阁制",
+    "page_start": 1,
+    "page_end": 1,
+    "section_id": "88e173378c954427",
+    "section_path": [
+     "第 1 页"
+    ],
+    "context": "一、选择题\n\n1. 秦朝统一六国后推行的制度是（ ）\n\nA. 分封制 B. 郡县制 C. 行省制 D. 内阁制\n\n[相邻]第 2 页\n二、材料分析题\n\n阅读材料，回答问题。",
+    "score": 0.0019442654447630048,
+    "rrf_score": 0.016129032258064516,
+    "rerank_score": 0.0019442654447630048,
+    "vector_rank": 2,
+    "bm25_rank": null
+   },
+   {
+    "chunk_id": "07d8d9ea8acb42d2",
+    "document_id": "4e2e2844ae6f45f6",
+    "document_title": "自然地理复习提纲",
+    "document_path": "<REPO_ROOT>\\.samples\\地理复习提纲.md",
+    "document_format": "markdown",
+    "heading": "二、大气运动",
+    "text": "热力环流是大气运动最简单的形式。近地面受热地区空气上升，冷却地区空气下沉。\n\n海陆风\n\n山谷风\n\n城市热岛环流",
+    "page_start": null,
+    "page_end": null,
+    "section_id": "754aa0c5117e4c91",
+    "section_path": [
+     "自然地理复习提纲",
+     "二、大气运动"
+    ],
+    "context": "热力环流是大气运动最简单的形式。近地面受热地区空气上升，冷却地区空气下沉。\n\n海陆风\n\n山谷风\n\n城市热岛环流\n\n[相邻]2. 地球公转\n地球公转导致太阳直射点回归运动，形成四季更替与五带划分。\n\n[相邻]三、水循环\n水循环联系海洋、陆地与大气，促进能量交换和物质迁移。",
+    "score": 0.0007877248572185636,
+    "rrf_score": 0.015384615384615385,
+    "rerank_score": 0.0007877248572185636,
+    "vector_rank": 5,
+    "bm25_rank": null
+   },
+   {
+    "chunk_id": "b561f21466ae411a",
+    "document_id": "2507273d35b047d7",
+    "document_title": "扫描历史试卷（合成 OCR 示例）",
+    "document_path": "<REPO_ROOT>\\.samples\\扫描试卷示例.ocr.json",
+    "document_format": "ocr_json",
+    "heading": "第 2 页",
+    "text": "二、材料分析题\n\n阅读材料，回答问题。",
+    "page_start": 2,
+    "page_end": 2,
+    "section_id": "8d81e1eb2df745f5",
+    "section_path": [
+     "第 2 页"
+    ],
+    "context": "二、材料分析题\n\n阅读材料，回答问题。\n\n[相邻]第 1 页\n一、选择题\n\n1. 秦朝统一六国后推行的制度是（ ）\n\nA. 分封制 B. 郡县制 C. 行省制 D. 内阁制",
+    "score": 0.0007404135540127754,
+    "rrf_score": 0.015151515151515152,
+    "rerank_score": 0.0007404135540127754,
+    "vector_rank": 6,
+    "bm25_rank": null
+   },
+   {
+    "chunk_id": "7972a64e02c946ff",
+    "document_id": "47891f9066a64937",
+    "document_title": "历史真题汇编（合成）",
+    "document_path": "<REPO_ROOT>\\.samples\\历史真题汇编（合成）.pdf",
+    "document_format": "pdf",
+    "heading": "第三章 隋唐时期",
+    "text": "第三章隋唐时期\n\n· 科举制度的形成\n· 唐代的民族关系\n· 繁荣的对外贸易\n\n本页内容为 EduCore 合成测试资料，不是真实试题。\n\n第 3 页示例段落 1：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n第 3 页示例段落 2：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n第 3 页示例段落 3：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。",
+    "page_start": 3,
+    "page_end": 3,
+    "section_id": "2d906b1955214ef5",
+    "section_path": [
+     "第三章 隋唐时期"
+    ],
+    "context": "第三章隋唐时期\n\n· 科举制度的形成\n· 唐代的民族关系\n· 繁荣的对外贸易\n\n本页内容为 EduCore 合成测试资料，不是真实试题。\n\n第 3 页示例段落 1：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n第 3 页示例段落 2：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n第 3 页示例段落 3：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n\n[相邻]第二章 秦汉时期\n第二章秦汉时期\n\n· 秦的统一与中央集权\n· 汉代的政治与经济\n· 丝绸之路与中外交流\n\n本页内容为 EduCore 合成测试资料，不是真实试题。\n\n第 2 页示例段落 1：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n第 2 页示例段落 2：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n第 2 页示例段落 3：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n\n[相邻]第四章 宋元时期\n第四章宋元时期\n\n· 宋代商业的发展\n· 元朝的行省制度\n· 宋元科技与文化\n\n本页内容为 EduCore 合成测试资料，不是真实试题。\n\n第 4 页示例段落 1：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n第 4 页示例段落 2：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n第 4 页示例段落 3：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。",
+    "score": 0.000648618908599019,
+    "rrf_score": 0.015873015873015872,
+    "rerank_score": 0.000648618908599019,
+    "vector_rank": 3,
+    "bm25_rank": null
+   },
+   {
+    "chunk_id": "74a696fc565b41cd",
+    "document_id": "4e2e2844ae6f45f6",
+    "document_title": "自然地理复习提纲",
+    "document_path": "<REPO_ROOT>\\.samples\\地理复习提纲.md",
+    "document_format": "markdown",
+    "heading": "三、水循环",
+    "text": "水循环联系海洋、陆地与大气，促进能量交换和物质迁移。",
+    "page_start": null,
+    "page_end": null,
+    "section_id": "ead59c9ffc6d457e",
+    "section_path": [
+     "自然地理复习提纲",
+     "三、水循环"
+    ],
+    "context": "水循环联系海洋、陆地与大气，促进能量交换和物质迁移。\n\n[相邻]二、大气运动\n热力环流是大气运动最简单的形式。近地面受热地区空气上升，冷却地区空气下沉。\n\n海陆风\n\n山谷风\n\n城市热岛环流",
+    "score": 0.0004349570954218507,
+    "rrf_score": 0.015873015873015872,
+    "rerank_score": 0.0004349570954218507,
+    "vector_rank": 3,
+    "bm25_rank": null
+   },
+   {
+    "chunk_id": "27c849edd80d4286",
+    "document_id": "4e2e2844ae6f45f6",
+    "document_title": "自然地理复习提纲",
+    "document_path": "<REPO_ROOT>\\.samples\\地理复习提纲.md",
+    "document_format": "markdown",
+    "heading": "1. 地球自转",
+    "text": "地球自转方向为自西向东，产生昼夜交替现象。自转线速度由赤道向两极递减。",
+    "page_start": null,
+    "page_end": null,
+    "section_id": "3bc567d8d815422b",
+    "section_path": [
+     "自然地理复习提纲",
+     "一、地球运动",
+     "1. 地球自转"
+    ],
+    "context": "地球自转方向为自西向东，产生昼夜交替现象。自转线速度由赤道向两极递减。\n\n[相邻]自然地理复习提纲\n合成示例资料，仅用于功能验证。\n\n合成示例资料，仅用于功能验证。\n\n[相邻]2. 地球公转\n地球公转导致太阳直射点回归运动，形成四季更替与五带划分。",
+    "score": 0.0003509902744553983,
+    "rrf_score": 0.015625,
+    "rerank_score": 0.0003509902744553983,
+    "vector_rank": 4,
+    "bm25_rank": null
+   },
+   {
+    "chunk_id": "848f8f781efa4d60",
+    "document_id": "4e2e2844ae6f45f6",
+    "document_title": "自然地理复习提纲",
+    "document_path": "<REPO_ROOT>\\.samples\\地理复习提纲.md",
+    "document_format": "markdown",
+    "heading": "2. 地球公转",
+    "text": "地球公转导致太阳直射点回归运动，形成四季更替与五带划分。",
+    "page_start": null,
+    "page_end": null,
+    "section_id": "4747a096ef564871",
+    "section_path": [
+     "自然地理复习提纲",
+     "一、地球运动",
+     "2. 地球公转"
+    ],
+    "context": "地球公转导致太阳直射点回归运动，形成四季更替与五带划分。\n\n[相邻]1. 地球自转\n地球自转方向为自西向东，产生昼夜交替现象。自转线速度由赤道向两极递减。\n\n[相邻]二、大气运动\n热力环流是大气运动最简单的形式。近地面受热地区空气上升，冷却地区空气下沉。\n\n海陆风\n\n山谷风\n\n城市热岛环流",
+    "score": 0.00032035354524850845,
+    "rrf_score": 0.016129032258064516,
+    "rerank_score": 0.00032035354524850845,
+    "vector_rank": 2,
+    "bm25_rank": null
+   },
+   {
+    "chunk_id": "13d553e812034d5c",
+    "document_id": "47891f9066a64937",
+    "document_title": "历史真题汇编（合成）",
+    "document_path": "<REPO_ROOT>\\.samples\\历史真题汇编（合成）.pdf",
+    "document_format": "pdf",
+    "heading": "第四章 宋元时期",
+    "text": "第四章宋元时期\n\n· 宋代商业的发展\n· 元朝的行省制度\n· 宋元科技与文化\n\n本页内容为 EduCore 合成测试资料，不是真实试题。\n\n第 4 页示例段落 1：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n第 4 页示例段落 2：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n第 4 页示例段落 3：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。",
+    "page_start": 4,
+    "page_end": 4,
+    "section_id": "6672505b67d447d5",
+    "section_path": [
+     "第四章 宋元时期"
+    ],
+    "context": "第四章宋元时期\n\n· 宋代商业的发展\n· 元朝的行省制度\n· 宋元科技与文化\n\n本页内容为 EduCore 合成测试资料，不是真实试题。\n\n第 4 页示例段落 1：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n第 4 页示例段落 2：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n第 4 页示例段落 3：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n\n[相邻]第三章 隋唐时期\n第三章隋唐时期\n\n· 科举制度的形成\n· 唐代的民族关系\n· 繁荣的对外贸易\n\n本页内容为 EduCore 合成测试资料，不是真实试题。\n\n第 3 页示例段落 1：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n第 3 页示例段落 2：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n第 3 页示例段落 3：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。",
+    "score": 0.00030337978387251496,
+    "rrf_score": 0.015625,
+    "rerank_score": 0.00030337978387251496,
+    "vector_rank": 4,
+    "bm25_rank": null
+   }
+  ],
+  "debug": {
+   "scope_documents": 5,
+   "scope_versions": 5,
+   "profiles": [
+    {
+     "profile_id": "a6ecdfb61082c3f4",
+     "endpoint_id": "5a0344abae27",
+     "model": "Qwen/Qwen3-Embedding-8B",
+     "dimensions": 4096,
+     "versions": 2,
+     "candidates": 6,
+     "note": null
+    },
+    {
+     "profile_id": "71769909c1516b40",
+     "endpoint_id": "sf-bge-m3",
+     "model": "BAAI/bge-m3",
+     "dimensions": 1024,
+     "versions": 1,
+     "candidates": 4,
+     "note": null
+    },
+    {
+     "profile_id": "2b84ab34b7ddfc67",
+     "endpoint_id": "sf-embed-06b",
+     "model": "Qwen/Qwen3-Embedding-0.6B",
+     "dimensions": 1024,
+     "versions": 1,
+     "candidates": 5,
+     "note": null
+    }
+   ],
+   "vector_candidates": 15,
+   "bm25_candidates": 2,
+   "trigram_used": false,
+   "fused_candidates": 15,
+   "reranked": true,
+   "vector_enabled": true,
+   "bm25_enabled": true,
+   "degraded": [],
+   "timings_ms": {
+    "scope": 0,
+    "vector": 927,
+    "bm25": 0,
+    "fusion": 0,
+    "rerank": 979,
+    "expand": 15,
+    "total": 1924
+   }
+  },
+  "elapsed_ms": 1949
+ },
+ "bge_disabled": {
+  "query": "地理 历史 先秦 自然地理 复习",
+  "hits": [
+   {
+    "chunk_id": "eba803d7611c49cd",
+    "document_id": "47891f9066a64937",
+    "document_title": "历史真题汇编（合成）",
+    "document_path": "<REPO_ROOT>\\.samples\\历史真题汇编（合成）.pdf",
+    "document_format": "pdf",
+    "heading": "第一章 先秦时期",
+    "text": "第一章先秦时期\n\n· 中华文明的起源\n· 早期国家的政治制度\n· 春秋战国的社会变革\n\n本页内容为 EduCore 合成测试资料，不是真实试题。\n\n第 1 页示例段落 1：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n第 1 页示例段落 2：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n第 1 页示例段落 3：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。",
+    "page_start": 1,
+    "page_end": 1,
+    "section_id": "e472232253c84c34",
+    "section_path": [
+     "第一章 先秦时期"
+    ],
+    "context": "第一章先秦时期\n\n· 中华文明的起源\n· 早期国家的政治制度\n· 春秋战国的社会变革\n\n本页内容为 EduCore 合成测试资料，不是真实试题。\n\n第 1 页示例段落 1：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n第 1 页示例段落 2：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n第 1 页示例段落 3：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n\n[相邻]第二章 秦汉时期\n第二章秦汉时期\n\n· 秦的统一与中央集权\n· 汉代的政治与经济\n· 丝绸之路与中外交流\n\n本页内容为 EduCore 合成测试资料，不是真实试题。\n\n第 2 页示例段落 1：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n第 2 页示例段落 2：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n第 2 页示例段落 3：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。",
+    "score": 0.7344962358474731,
+    "rrf_score": 0.016129032258064516,
+    "rerank_score": 0.7344962358474731,
+    "vector_rank": null,
+    "bm25_rank": 2
+   },
+   {
+    "chunk_id": "a551bf08a0fb4040",
+    "document_id": "4e2e2844ae6f45f6",
+    "document_title": "自然地理复习提纲",
+    "document_path": "<REPO_ROOT>\\.samples\\地理复习提纲.md",
+    "document_format": "markdown",
+    "heading": "自然地理复习提纲",
+    "text": "合成示例资料，仅用于功能验证。\n\n合成示例资料，仅用于功能验证。",
+    "page_start": null,
+    "page_end": null,
+    "section_id": "72cd73d41be640fa",
+    "section_path": [
+     "自然地理复习提纲"
+    ],
+    "context": "合成示例资料，仅用于功能验证。\n\n合成示例资料，仅用于功能验证。\n\n[相邻]1. 地球自转\n地球自转方向为自西向东，产生昼夜交替现象。自转线速度由赤道向两极递减。",
+    "score": 0.21835607290267944,
+    "rrf_score": 0.03278688524590164,
+    "rerank_score": 0.21835607290267944,
+    "vector_rank": 1,
+    "bm25_rank": 1
+   },
+   {
+    "chunk_id": "055410ad13684719",
+    "document_id": "b57d295e27d04c03",
+    "document_title": "第一单元 中华文明的起源与早期国家",
+    "document_path": "<REPO_ROOT>\\.samples\\中国历史示例教材.md",
+    "document_format": "markdown",
+    "heading": "第一单元 中华文明的起源与早期国家",
+    "text": "合成示例资料，仅用于 EduCore 功能验证，不是真实教材内容。\n\n合成示例资料，仅用于 EduCore 功能验证，不是真实教材内容。",
+    "page_start": null,
+    "page_end": null,
+    "section_id": "83e8176c27d4445d",
+    "section_path": [
+     "第一单元 中华文明的起源与早期国家"
+    ],
+    "context": "合成示例资料，仅用于 EduCore 功能验证，不是真实教材内容。\n\n合成示例资料，仅用于 EduCore 功能验证，不是真实教材内容。\n\n[相邻]第 1 课 中华文明的起源\n中华文明在多个区域起源，形成了各具特色的早期文化。农业的发展使定居生活成为可能。\n\n旧石器时代以打制石器为主\n\n新石器时代出现磨制石器与陶器\n\n长江流域与黄河流域是重要的文明发源地",
+    "score": 0.04436212033033371,
+    "rrf_score": 0.01639344262295082,
+    "rerank_score": 0.04436212033033371,
+    "vector_rank": 1,
+    "bm25_rank": null
+   },
+   {
+    "chunk_id": "c69151497220414f",
+    "document_id": "b57d295e27d04c03",
+    "document_title": "第一单元 中华文明的起源与早期国家",
+    "document_path": "<REPO_ROOT>\\.samples\\中国历史示例教材.md",
+    "document_format": "markdown",
+    "heading": "第 1 课 中华文明的起源",
+    "text": "中华文明在多个区域起源，形成了各具特色的早期文化。农业的发展使定居生活成为可能。\n\n旧石器时代以打制石器为主\n\n新石器时代出现磨制石器与陶器\n\n长江流域与黄河流域是重要的文明发源地",
+    "page_start": null,
+    "page_end": null,
+    "section_id": "bd803168508f45cd",
+    "section_path": [
+     "第一单元 中华文明的起源与早期国家",
+     "第 1 课 中华文明的起源"
+    ],
+    "context": "中华文明在多个区域起源，形成了各具特色的早期文化。农业的发展使定居生活成为可能。\n\n旧石器时代以打制石器为主\n\n新石器时代出现磨制石器与陶器\n\n长江流域与黄河流域是重要的文明发源地\n\n[相邻]第一单元 中华文明的起源与早期国家\n合成示例资料，仅用于 EduCore 功能验证，不是真实教材内容。\n\n合成示例资料，仅用于 EduCore 功能验证，不是真实教材内容。\n\n[相邻]第 2 课 早期国家的建立\n夏商周时期，王权与礼制逐步形成。西周实行分封制与宗法制，对后世影响深远。\n\n时期 | 制度 | 主要特点 | 夏 | 王位世袭 | 家天下取代公天下 | 商 | 内外服制 | 王畿与方国并存 | 西周 | 分封制 | 以血缘为纽带",
+    "score": 0.0110207200050354,
+    "rrf_score": 0.015873015873015872,
+    "rerank_score": 0.0110207200050354,
+    "vector_rank": 3,
+    "bm25_rank": null
+   },
+   {
+    "chunk_id": "b13d86c0eefd478e",
+    "document_id": "b57d295e27d04c03",
+    "document_title": "第一单元 中华文明的起源与早期国家",
+    "document_path": "<REPO_ROOT>\\.samples\\中国历史示例教材.md",
+    "document_format": "markdown",
+    "heading": "第 3 课 春秋战国的社会变革",
+    "text": "铁犁牛耕推动生产力发展，各国变法图强。百家争鸣是这一时期思想文化繁荣的体现。\n\n经济：井田制瓦解，土地私有出现\n\n政治：分封制崩溃，中央集权萌芽\n\n思想：儒家、道家、法家等著述流传",
+    "page_start": null,
+    "page_end": null,
+    "section_id": "8a15f41886ac44c6",
+    "section_path": [
+     "第一单元 中华文明的起源与早期国家",
+     "第 3 课 春秋战国的社会变革"
+    ],
+    "context": "铁犁牛耕推动生产力发展，各国变法图强。百家争鸣是这一时期思想文化繁荣的体现。\n\n经济：井田制瓦解，土地私有出现\n\n政治：分封制崩溃，中央集权萌芽\n\n思想：儒家、道家、法家等著述流传\n\n[相邻]第 2 课 早期国家的建立\n夏商周时期，王权与礼制逐步形成。西周实行分封制与宗法制，对后世影响深远。\n\n时期 | 制度 | 主要特点 | 夏 | 王位世袭 | 家天下取代公天下 | 商 | 内外服制 | 王畿与方国并存 | 西周 | 分封制 | 以血缘为纽带",
+    "score": 0.002562195062637329,
+    "rrf_score": 0.015625,
+    "rerank_score": 0.002562195062637329,
+    "vector_rank": 4,
+    "bm25_rank": null
+   },
+   {
+    "chunk_id": "2956e91e47e94f47",
+    "document_id": "b57d295e27d04c03",
+    "document_title": "第一单元 中华文明的起源与早期国家",
+    "document_path": "<REPO_ROOT>\\.samples\\中国历史示例教材.md",
+    "document_format": "markdown",
+    "heading": "第 2 课 早期国家的建立",
+    "text": "夏商周时期，王权与礼制逐步形成。西周实行分封制与宗法制，对后世影响深远。\n\n时期 | 制度 | 主要特点 | 夏 | 王位世袭 | 家天下取代公天下 | 商 | 内外服制 | 王畿与方国并存 | 西周 | 分封制 | 以血缘为纽带",
+    "page_start": null,
+    "page_end": null,
+    "section_id": "b35cae0fd8ea44e5",
+    "section_path": [
+     "第一单元 中华文明的起源与早期国家",
+     "第 2 课 早期国家的建立"
+    ],
+    "context": "夏商周时期，王权与礼制逐步形成。西周实行分封制与宗法制，对后世影响深远。\n\n时期 | 制度 | 主要特点 | 夏 | 王位世袭 | 家天下取代公天下 | 商 | 内外服制 | 王畿与方国并存 | 西周 | 分封制 | 以血缘为纽带\n\n[相邻]第 1 课 中华文明的起源\n中华文明在多个区域起源，形成了各具特色的早期文化。农业的发展使定居生活成为可能。\n\n旧石器时代以打制石器为主\n\n新石器时代出现磨制石器与陶器\n\n长江流域与黄河流域是重要的文明发源地\n\n[相邻]第 3 课 春秋战国的社会变革\n铁犁牛耕推动生产力发展，各国变法图强。百家争鸣是这一时期思想文化繁荣的体现。\n\n经济：井田制瓦解，土地私有出现\n\n政治：分封制崩溃，中央集权萌芽\n\n思想：儒家、道家、法家等著述流传",
+    "score": 0.0024303556419909,
+    "rrf_score": 0.015384615384615385,
+    "rerank_score": 0.0024303556419909,
+    "vector_rank": 5,
+    "bm25_rank": null
+   },
+   {
+    "chunk_id": "be82ac2a7a4045fd",
+    "document_id": "2507273d35b047d7",
+    "document_title": "扫描历史试卷（合成 OCR 示例）",
+    "document_path": "<REPO_ROOT>\\.samples\\扫描试卷示例.ocr.json",
+    "document_format": "ocr_json",
+    "heading": "第 1 页",
+    "text": "一、选择题\n\n1. 秦朝统一六国后推行的制度是（ ）\n\nA. 分封制 B. 郡县制 C. 行省制 D. 内阁制",
+    "page_start": 1,
+    "page_end": 1,
+    "section_id": "88e173378c954427",
+    "section_path": [
+     "第 1 页"
+    ],
+    "context": "一、选择题\n\n1. 秦朝统一六国后推行的制度是（ ）\n\nA. 分封制 B. 郡县制 C. 行省制 D. 内阁制\n\n[相邻]第 2 页\n二、材料分析题\n\n阅读材料，回答问题。",
+    "score": 0.001777496188879013,
+    "rrf_score": 0.016129032258064516,
+    "rerank_score": 0.001777496188879013,
+    "vector_rank": 2,
+    "bm25_rank": null
+   },
+   {
+    "chunk_id": "07d8d9ea8acb42d2",
+    "document_id": "4e2e2844ae6f45f6",
+    "document_title": "自然地理复习提纲",
+    "document_path": "<REPO_ROOT>\\.samples\\地理复习提纲.md",
+    "document_format": "markdown",
+    "heading": "二、大气运动",
+    "text": "热力环流是大气运动最简单的形式。近地面受热地区空气上升，冷却地区空气下沉。\n\n海陆风\n\n山谷风\n\n城市热岛环流",
+    "page_start": null,
+    "page_end": null,
+    "section_id": "754aa0c5117e4c91",
+    "section_path": [
+     "自然地理复习提纲",
+     "二、大气运动"
+    ],
+    "context": "热力环流是大气运动最简单的形式。近地面受热地区空气上升，冷却地区空气下沉。\n\n海陆风\n\n山谷风\n\n城市热岛环流\n\n[相邻]2. 地球公转\n地球公转导致太阳直射点回归运动，形成四季更替与五带划分。\n\n[相邻]三、水循环\n水循环联系海洋、陆地与大气，促进能量交换和物质迁移。",
+    "score": 0.000778774730861187,
+    "rrf_score": 0.015384615384615385,
+    "rerank_score": 0.000778774730861187,
+    "vector_rank": 5,
+    "bm25_rank": null
+   },
+   {
+    "chunk_id": "b561f21466ae411a",
+    "document_id": "2507273d35b047d7",
+    "document_title": "扫描历史试卷（合成 OCR 示例）",
+    "document_path": "<REPO_ROOT>\\.samples\\扫描试卷示例.ocr.json",
+    "document_format": "ocr_json",
+    "heading": "第 2 页",
+    "text": "二、材料分析题\n\n阅读材料，回答问题。",
+    "page_start": 2,
+    "page_end": 2,
+    "section_id": "8d81e1eb2df745f5",
+    "section_path": [
+     "第 2 页"
+    ],
+    "context": "二、材料分析题\n\n阅读材料，回答问题。\n\n[相邻]第 1 页\n一、选择题\n\n1. 秦朝统一六国后推行的制度是（ ）\n\nA. 分封制 B. 郡县制 C. 行省制 D. 内阁制",
+    "score": 0.0006982915801927447,
+    "rrf_score": 0.015151515151515152,
+    "rerank_score": 0.0006982915801927447,
+    "vector_rank": 6,
+    "bm25_rank": null
+   },
+   {
+    "chunk_id": "74a696fc565b41cd",
+    "document_id": "4e2e2844ae6f45f6",
+    "document_title": "自然地理复习提纲",
+    "document_path": "<REPO_ROOT>\\.samples\\地理复习提纲.md",
+    "document_format": "markdown",
+    "heading": "三、水循环",
+    "text": "水循环联系海洋、陆地与大气，促进能量交换和物质迁移。",
+    "page_start": null,
+    "page_end": null,
+    "section_id": "ead59c9ffc6d457e",
+    "section_path": [
+     "自然地理复习提纲",
+     "三、水循环"
+    ],
+    "context": "水循环联系海洋、陆地与大气，促进能量交换和物质迁移。\n\n[相邻]二、大气运动\n热力环流是大气运动最简单的形式。近地面受热地区空气上升，冷却地区空气下沉。\n\n海陆风\n\n山谷风\n\n城市热岛环流",
+    "score": 0.00043358642142266035,
+    "rrf_score": 0.015873015873015872,
+    "rerank_score": 0.00043358642142266035,
+    "vector_rank": 3,
+    "bm25_rank": null
+   },
+   {
+    "chunk_id": "27c849edd80d4286",
+    "document_id": "4e2e2844ae6f45f6",
+    "document_title": "自然地理复习提纲",
+    "document_path": "<REPO_ROOT>\\.samples\\地理复习提纲.md",
+    "document_format": "markdown",
+    "heading": "1. 地球自转",
+    "text": "地球自转方向为自西向东，产生昼夜交替现象。自转线速度由赤道向两极递减。",
+    "page_start": null,
+    "page_end": null,
+    "section_id": "3bc567d8d815422b",
+    "section_path": [
+     "自然地理复习提纲",
+     "一、地球运动",
+     "1. 地球自转"
+    ],
+    "context": "地球自转方向为自西向东，产生昼夜交替现象。自转线速度由赤道向两极递减。\n\n[相邻]自然地理复习提纲\n合成示例资料，仅用于功能验证。\n\n合成示例资料，仅用于功能验证。\n\n[相邻]2. 地球公转\n地球公转导致太阳直射点回归运动，形成四季更替与五带划分。",
+    "score": 0.00033825807622633874,
+    "rrf_score": 0.015625,
+    "rerank_score": 0.00033825807622633874,
+    "vector_rank": 4,
+    "bm25_rank": null
+   },
+   {
+    "chunk_id": "848f8f781efa4d60",
+    "document_id": "4e2e2844ae6f45f6",
+    "document_title": "自然地理复习提纲",
+    "document_path": "<REPO_ROOT>\\.samples\\地理复习提纲.md",
+    "document_format": "markdown",
+    "heading": "2. 地球公转",
+    "text": "地球公转导致太阳直射点回归运动，形成四季更替与五带划分。",
+    "page_start": null,
+    "page_end": null,
+    "section_id": "4747a096ef564871",
+    "section_path": [
+     "自然地理复习提纲",
+     "一、地球运动",
+     "2. 地球公转"
+    ],
+    "context": "地球公转导致太阳直射点回归运动，形成四季更替与五带划分。\n\n[相邻]1. 地球自转\n地球自转方向为自西向东，产生昼夜交替现象。自转线速度由赤道向两极递减。\n\n[相邻]二、大气运动\n热力环流是大气运动最简单的形式。近地面受热地区空气上升，冷却地区空气下沉。\n\n海陆风\n\n山谷风\n\n城市热岛环流",
+    "score": 0.00029076955979689956,
+    "rrf_score": 0.016129032258064516,
+    "rerank_score": 0.00029076955979689956,
+    "vector_rank": 2,
+    "bm25_rank": null
+   }
+  ],
+  "debug": {
+   "scope_documents": 5,
+   "scope_versions": 5,
+   "profiles": [
+    {
+     "profile_id": "a6ecdfb61082c3f4",
+     "endpoint_id": "5a0344abae27",
+     "model": "Qwen/Qwen3-Embedding-8B",
+     "dimensions": 4096,
+     "versions": 2,
+     "candidates": 6,
+     "note": null
+    },
+    {
+     "profile_id": "71769909c1516b40",
+     "endpoint_id": "sf-bge-m3",
+     "model": "BAAI/bge-m3",
+     "dimensions": 1024,
+     "versions": 1,
+     "candidates": 0,
+     "note": "向量空间 BAAI/bge-m3 的端点已停用，该索引暂不可用"
+    },
+    {
+     "profile_id": "2b84ab34b7ddfc67",
+     "endpoint_id": "sf-embed-06b",
+     "model": "Qwen/Qwen3-Embedding-0.6B",
+     "dimensions": 1024,
+     "versions": 1,
+     "candidates": 5,
+     "note": null
+    }
+   ],
+   "vector_candidates": 11,
+   "bm25_candidates": 2,
+   "trigram_used": false,
+   "fused_candidates": 12,
+   "reranked": true,
+   "vector_enabled": true,
+   "bm25_enabled": true,
+   "degraded": [
+    "向量空间 BAAI/bge-m3 的端点已停用，该索引暂不可用"
+   ],
+   "timings_ms": {
+    "scope": 0,
+    "vector": 1950,
+    "bm25": 0,
+    "fusion": 0,
+    "rerank": 353,
+    "expand": 19,
+    "total": 2325
+   }
+  },
+  "elapsed_ms": 2355
+ },
+ "restored": {
+  "query": "地理 历史 先秦 自然地理 复习",
+  "hits": [
+   {
+    "chunk_id": "eba803d7611c49cd",
+    "document_id": "47891f9066a64937",
+    "document_title": "历史真题汇编（合成）",
+    "document_path": "<REPO_ROOT>\\.samples\\历史真题汇编（合成）.pdf",
+    "document_format": "pdf",
+    "heading": "第一章 先秦时期",
+    "text": "第一章先秦时期\n\n· 中华文明的起源\n· 早期国家的政治制度\n· 春秋战国的社会变革\n\n本页内容为 EduCore 合成测试资料，不是真实试题。\n\n第 1 页示例段落 1：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n第 1 页示例段落 2：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n第 1 页示例段落 3：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。",
+    "page_start": 1,
+    "page_end": 1,
+    "section_id": "e472232253c84c34",
+    "section_path": [
+     "第一章 先秦时期"
+    ],
+    "context": "第一章先秦时期\n\n· 中华文明的起源\n· 早期国家的政治制度\n· 春秋战国的社会变革\n\n本页内容为 EduCore 合成测试资料，不是真实试题。\n\n第 1 页示例段落 1：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n第 1 页示例段落 2：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n第 1 页示例段落 3：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n\n[相邻]第二章 秦汉时期\n第二章秦汉时期\n\n· 秦的统一与中央集权\n· 汉代的政治与经济\n· 丝绸之路与中外交流\n\n本页内容为 EduCore 合成测试资料，不是真实试题。\n\n第 2 页示例段落 1：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n第 2 页示例段落 2：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n第 2 页示例段落 3：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。",
+    "score": 0.7402339577674866,
+    "rrf_score": 0.03252247488101534,
+    "rerank_score": 0.7402339577674866,
+    "vector_rank": 1,
+    "bm25_rank": 2
+   },
+   {
+    "chunk_id": "a551bf08a0fb4040",
+    "document_id": "4e2e2844ae6f45f6",
+    "document_title": "自然地理复习提纲",
+    "document_path": "<REPO_ROOT>\\.samples\\地理复习提纲.md",
+    "document_format": "markdown",
+    "heading": "自然地理复习提纲",
+    "text": "合成示例资料，仅用于功能验证。\n\n合成示例资料，仅用于功能验证。",
+    "page_start": null,
+    "page_end": null,
+    "section_id": "72cd73d41be640fa",
+    "section_path": [
+     "自然地理复习提纲"
+    ],
+    "context": "合成示例资料，仅用于功能验证。\n\n合成示例资料，仅用于功能验证。\n\n[相邻]1. 地球自转\n地球自转方向为自西向东，产生昼夜交替现象。自转线速度由赤道向两极递减。",
+    "score": 0.22738896310329437,
+    "rrf_score": 0.03278688524590164,
+    "rerank_score": 0.22738896310329437,
+    "vector_rank": 1,
+    "bm25_rank": 1
+   },
+   {
+    "chunk_id": "055410ad13684719",
+    "document_id": "b57d295e27d04c03",
+    "document_title": "第一单元 中华文明的起源与早期国家",
+    "document_path": "<REPO_ROOT>\\.samples\\中国历史示例教材.md",
+    "document_format": "markdown",
+    "heading": "第一单元 中华文明的起源与早期国家",
+    "text": "合成示例资料，仅用于 EduCore 功能验证，不是真实教材内容。\n\n合成示例资料，仅用于 EduCore 功能验证，不是真实教材内容。",
+    "page_start": null,
+    "page_end": null,
+    "section_id": "83e8176c27d4445d",
+    "section_path": [
+     "第一单元 中华文明的起源与早期国家"
+    ],
+    "context": "合成示例资料，仅用于 EduCore 功能验证，不是真实教材内容。\n\n合成示例资料，仅用于 EduCore 功能验证，不是真实教材内容。\n\n[相邻]第 1 课 中华文明的起源\n中华文明在多个区域起源，形成了各具特色的早期文化。农业的发展使定居生活成为可能。\n\n旧石器时代以打制石器为主\n\n新石器时代出现磨制石器与陶器\n\n长江流域与黄河流域是重要的文明发源地",
+    "score": 0.04216129332780838,
+    "rrf_score": 0.01639344262295082,
+    "rerank_score": 0.04216129332780838,
+    "vector_rank": 1,
+    "bm25_rank": null
+   },
+   {
+    "chunk_id": "41241b3739cf451e",
+    "document_id": "47891f9066a64937",
+    "document_title": "历史真题汇编（合成）",
+    "document_path": "<REPO_ROOT>\\.samples\\历史真题汇编（合成）.pdf",
+    "document_format": "pdf",
+    "heading": "第二章 秦汉时期",
+    "text": "第二章秦汉时期\n\n· 秦的统一与中央集权\n· 汉代的政治与经济\n· 丝绸之路与中外交流\n\n本页内容为 EduCore 合成测试资料，不是真实试题。\n\n第 2 页示例段落 1：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n第 2 页示例段落 2：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n第 2 页示例段落 3：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。",
+    "page_start": 2,
+    "page_end": 2,
+    "section_id": "a0b191a119574675",
+    "section_path": [
+     "第二章 秦汉时期"
+    ],
+    "context": "第二章秦汉时期\n\n· 秦的统一与中央集权\n· 汉代的政治与经济\n· 丝绸之路与中外交流\n\n本页内容为 EduCore 合成测试资料，不是真实试题。\n\n第 2 页示例段落 1：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n第 2 页示例段落 2：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n第 2 页示例段落 3：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n\n[相邻]第一章 先秦时期\n第一章先秦时期\n\n· 中华文明的起源\n· 早期国家的政治制度\n· 春秋战国的社会变革\n\n本页内容为 EduCore 合成测试资料，不是真实试题。\n\n第 1 页示例段落 1：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n第 1 页示例段落 2：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n第 1 页示例段落 3：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n\n[相邻]第三章 隋唐时期\n第三章隋唐时期\n\n· 科举制度的形成\n· 唐代的民族关系\n· 繁荣的对外贸易\n\n本页内容为 EduCore 合成测试资料，不是真实试题。\n\n第 3 页示例段落 1：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n第 3 页示例段落 2：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n第 3 页示例段落 3：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。",
+    "score": 0.012959359213709831,
+    "rrf_score": 0.016129032258064516,
+    "rerank_score": 0.012959359213709831,
+    "vector_rank": 2,
+    "bm25_rank": null
+   },
+   {
+    "chunk_id": "c69151497220414f",
+    "document_id": "b57d295e27d04c03",
+    "document_title": "第一单元 中华文明的起源与早期国家",
+    "document_path": "<REPO_ROOT>\\.samples\\中国历史示例教材.md",
+    "document_format": "markdown",
+    "heading": "第 1 课 中华文明的起源",
+    "text": "中华文明在多个区域起源，形成了各具特色的早期文化。农业的发展使定居生活成为可能。\n\n旧石器时代以打制石器为主\n\n新石器时代出现磨制石器与陶器\n\n长江流域与黄河流域是重要的文明发源地",
+    "page_start": null,
+    "page_end": null,
+    "section_id": "bd803168508f45cd",
+    "section_path": [
+     "第一单元 中华文明的起源与早期国家",
+     "第 1 课 中华文明的起源"
+    ],
+    "context": "中华文明在多个区域起源，形成了各具特色的早期文化。农业的发展使定居生活成为可能。\n\n旧石器时代以打制石器为主\n\n新石器时代出现磨制石器与陶器\n\n长江流域与黄河流域是重要的文明发源地\n\n[相邻]第一单元 中华文明的起源与早期国家\n合成示例资料，仅用于 EduCore 功能验证，不是真实教材内容。\n\n合成示例资料，仅用于 EduCore 功能验证，不是真实教材内容。\n\n[相邻]第 2 课 早期国家的建立\n夏商周时期，王权与礼制逐步形成。西周实行分封制与宗法制，对后世影响深远。\n\n时期 | 制度 | 主要特点 | 夏 | 王位世袭 | 家天下取代公天下 | 商 | 内外服制 | 王畿与方国并存 | 西周 | 分封制 | 以血缘为纽带",
+    "score": 0.011175226420164108,
+    "rrf_score": 0.015873015873015872,
+    "rerank_score": 0.011175226420164108,
+    "vector_rank": 3,
+    "bm25_rank": null
+   },
+   {
+    "chunk_id": "b13d86c0eefd478e",
+    "document_id": "b57d295e27d04c03",
+    "document_title": "第一单元 中华文明的起源与早期国家",
+    "document_path": "<REPO_ROOT>\\.samples\\中国历史示例教材.md",
+    "document_format": "markdown",
+    "heading": "第 3 课 春秋战国的社会变革",
+    "text": "铁犁牛耕推动生产力发展，各国变法图强。百家争鸣是这一时期思想文化繁荣的体现。\n\n经济：井田制瓦解，土地私有出现\n\n政治：分封制崩溃，中央集权萌芽\n\n思想：儒家、道家、法家等著述流传",
+    "page_start": null,
+    "page_end": null,
+    "section_id": "8a15f41886ac44c6",
+    "section_path": [
+     "第一单元 中华文明的起源与早期国家",
+     "第 3 课 春秋战国的社会变革"
+    ],
+    "context": "铁犁牛耕推动生产力发展，各国变法图强。百家争鸣是这一时期思想文化繁荣的体现。\n\n经济：井田制瓦解，土地私有出现\n\n政治：分封制崩溃，中央集权萌芽\n\n思想：儒家、道家、法家等著述流传\n\n[相邻]第 2 课 早期国家的建立\n夏商周时期，王权与礼制逐步形成。西周实行分封制与宗法制，对后世影响深远。\n\n时期 | 制度 | 主要特点 | 夏 | 王位世袭 | 家天下取代公天下 | 商 | 内外服制 | 王畿与方国并存 | 西周 | 分封制 | 以血缘为纽带",
+    "score": 0.0024812757037580013,
+    "rrf_score": 0.015625,
+    "rerank_score": 0.0024812757037580013,
+    "vector_rank": 4,
+    "bm25_rank": null
+   },
+   {
+    "chunk_id": "2956e91e47e94f47",
+    "document_id": "b57d295e27d04c03",
+    "document_title": "第一单元 中华文明的起源与早期国家",
+    "document_path": "<REPO_ROOT>\\.samples\\中国历史示例教材.md",
+    "document_format": "markdown",
+    "heading": "第 2 课 早期国家的建立",
+    "text": "夏商周时期，王权与礼制逐步形成。西周实行分封制与宗法制，对后世影响深远。\n\n时期 | 制度 | 主要特点 | 夏 | 王位世袭 | 家天下取代公天下 | 商 | 内外服制 | 王畿与方国并存 | 西周 | 分封制 | 以血缘为纽带",
+    "page_start": null,
+    "page_end": null,
+    "section_id": "b35cae0fd8ea44e5",
+    "section_path": [
+     "第一单元 中华文明的起源与早期国家",
+     "第 2 课 早期国家的建立"
+    ],
+    "context": "夏商周时期，王权与礼制逐步形成。西周实行分封制与宗法制，对后世影响深远。\n\n时期 | 制度 | 主要特点 | 夏 | 王位世袭 | 家天下取代公天下 | 商 | 内外服制 | 王畿与方国并存 | 西周 | 分封制 | 以血缘为纽带\n\n[相邻]第 1 课 中华文明的起源\n中华文明在多个区域起源，形成了各具特色的早期文化。农业的发展使定居生活成为可能。\n\n旧石器时代以打制石器为主\n\n新石器时代出现磨制石器与陶器\n\n长江流域与黄河流域是重要的文明发源地\n\n[相邻]第 3 课 春秋战国的社会变革\n铁犁牛耕推动生产力发展，各国变法图强。百家争鸣是这一时期思想文化繁荣的体现。\n\n经济：井田制瓦解，土地私有出现\n\n政治：分封制崩溃，中央集权萌芽\n\n思想：儒家、道家、法家等著述流传",
+    "score": 0.0022964354138821363,
+    "rrf_score": 0.015384615384615385,
+    "rerank_score": 0.0022964354138821363,
+    "vector_rank": 5,
+    "bm25_rank": null
+   },
+   {
+    "chunk_id": "be82ac2a7a4045fd",
+    "document_id": "2507273d35b047d7",
+    "document_title": "扫描历史试卷（合成 OCR 示例）",
+    "document_path": "<REPO_ROOT>\\.samples\\扫描试卷示例.ocr.json",
+    "document_format": "ocr_json",
+    "heading": "第 1 页",
+    "text": "一、选择题\n\n1. 秦朝统一六国后推行的制度是（ ）\n\nA. 分封制 B. 郡县制 C. 行省制 D. 内阁制",
+    "page_start": 1,
+    "page_end": 1,
+    "section_id": "88e173378c954427",
+    "section_path": [
+     "第 1 页"
+    ],
+    "context": "一、选择题\n\n1. 秦朝统一六国后推行的制度是（ ）\n\nA. 分封制 B. 郡县制 C. 行省制 D. 内阁制\n\n[相邻]第 2 页\n二、材料分析题\n\n阅读材料，回答问题。",
+    "score": 0.0017764812801033258,
+    "rrf_score": 0.016129032258064516,
+    "rerank_score": 0.0017764812801033258,
+    "vector_rank": 2,
+    "bm25_rank": null
+   },
+   {
+    "chunk_id": "b561f21466ae411a",
+    "document_id": "2507273d35b047d7",
+    "document_title": "扫描历史试卷（合成 OCR 示例）",
+    "document_path": "<REPO_ROOT>\\.samples\\扫描试卷示例.ocr.json",
+    "document_format": "ocr_json",
+    "heading": "第 2 页",
+    "text": "二、材料分析题\n\n阅读材料，回答问题。",
+    "page_start": 2,
+    "page_end": 2,
+    "section_id": "8d81e1eb2df745f5",
+    "section_path": [
+     "第 2 页"
+    ],
+    "context": "二、材料分析题\n\n阅读材料，回答问题。\n\n[相邻]第 1 页\n一、选择题\n\n1. 秦朝统一六国后推行的制度是（ ）\n\nA. 分封制 B. 郡县制 C. 行省制 D. 内阁制",
+    "score": 0.0007686129538342357,
+    "rrf_score": 0.015151515151515152,
+    "rerank_score": 0.0007686129538342357,
+    "vector_rank": 6,
+    "bm25_rank": null
+   },
+   {
+    "chunk_id": "07d8d9ea8acb42d2",
+    "document_id": "4e2e2844ae6f45f6",
+    "document_title": "自然地理复习提纲",
+    "document_path": "<REPO_ROOT>\\.samples\\地理复习提纲.md",
+    "document_format": "markdown",
+    "heading": "二、大气运动",
+    "text": "热力环流是大气运动最简单的形式。近地面受热地区空气上升，冷却地区空气下沉。\n\n海陆风\n\n山谷风\n\n城市热岛环流",
+    "page_start": null,
+    "page_end": null,
+    "section_id": "754aa0c5117e4c91",
+    "section_path": [
+     "自然地理复习提纲",
+     "二、大气运动"
+    ],
+    "context": "热力环流是大气运动最简单的形式。近地面受热地区空气上升，冷却地区空气下沉。\n\n海陆风\n\n山谷风\n\n城市热岛环流\n\n[相邻]2. 地球公转\n地球公转导致太阳直射点回归运动，形成四季更替与五带划分。\n\n[相邻]三、水循环\n水循环联系海洋、陆地与大气，促进能量交换和物质迁移。",
+    "score": 0.0007417705492116511,
+    "rrf_score": 0.015384615384615385,
+    "rerank_score": 0.0007417705492116511,
+    "vector_rank": 5,
+    "bm25_rank": null
+   },
+   {
+    "chunk_id": "7972a64e02c946ff",
+    "document_id": "47891f9066a64937",
+    "document_title": "历史真题汇编（合成）",
+    "document_path": "<REPO_ROOT>\\.samples\\历史真题汇编（合成）.pdf",
+    "document_format": "pdf",
+    "heading": "第三章 隋唐时期",
+    "text": "第三章隋唐时期\n\n· 科举制度的形成\n· 唐代的民族关系\n· 繁荣的对外贸易\n\n本页内容为 EduCore 合成测试资料，不是真实试题。\n\n第 3 页示例段落 1：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n第 3 页示例段落 2：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n第 3 页示例段落 3：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。",
+    "page_start": 3,
+    "page_end": 3,
+    "section_id": "2d906b1955214ef5",
+    "section_path": [
+     "第三章 隋唐时期"
+    ],
+    "context": "第三章隋唐时期\n\n· 科举制度的形成\n· 唐代的民族关系\n· 繁荣的对外贸易\n\n本页内容为 EduCore 合成测试资料，不是真实试题。\n\n第 3 页示例段落 1：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n第 3 页示例段落 2：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n第 3 页示例段落 3：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n\n[相邻]第二章 秦汉时期\n第二章秦汉时期\n\n· 秦的统一与中央集权\n· 汉代的政治与经济\n· 丝绸之路与中外交流\n\n本页内容为 EduCore 合成测试资料，不是真实试题。\n\n第 2 页示例段落 1：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n第 2 页示例段落 2：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n第 2 页示例段落 3：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n\n[相邻]第四章 宋元时期\n第四章宋元时期\n\n· 宋代商业的发展\n· 元朝的行省制度\n· 宋元科技与文化\n\n本页内容为 EduCore 合成测试资料，不是真实试题。\n\n第 4 页示例段落 1：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n第 4 页示例段落 2：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n第 4 页示例段落 3：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。",
+    "score": 0.0006225365796126425,
+    "rrf_score": 0.015873015873015872,
+    "rerank_score": 0.0006225365796126425,
+    "vector_rank": 3,
+    "bm25_rank": null
+   },
+   {
+    "chunk_id": "74a696fc565b41cd",
+    "document_id": "4e2e2844ae6f45f6",
+    "document_title": "自然地理复习提纲",
+    "document_path": "<REPO_ROOT>\\.samples\\地理复习提纲.md",
+    "document_format": "markdown",
+    "heading": "三、水循环",
+    "text": "水循环联系海洋、陆地与大气，促进能量交换和物质迁移。",
+    "page_start": null,
+    "page_end": null,
+    "section_id": "ead59c9ffc6d457e",
+    "section_path": [
+     "自然地理复习提纲",
+     "三、水循环"
+    ],
+    "context": "水循环联系海洋、陆地与大气，促进能量交换和物质迁移。\n\n[相邻]二、大气运动\n热力环流是大气运动最简单的形式。近地面受热地区空气上升，冷却地区空气下沉。\n\n海陆风\n\n山谷风\n\n城市热岛环流",
+    "score": 0.0004327275964897126,
+    "rrf_score": 0.015873015873015872,
+    "rerank_score": 0.0004327275964897126,
+    "vector_rank": 3,
+    "bm25_rank": null
+   },
+   {
+    "chunk_id": "27c849edd80d4286",
+    "document_id": "4e2e2844ae6f45f6",
+    "document_title": "自然地理复习提纲",
+    "document_path": "<REPO_ROOT>\\.samples\\地理复习提纲.md",
+    "document_format": "markdown",
+    "heading": "1. 地球自转",
+    "text": "地球自转方向为自西向东，产生昼夜交替现象。自转线速度由赤道向两极递减。",
+    "page_start": null,
+    "page_end": null,
+    "section_id": "3bc567d8d815422b",
+    "section_path": [
+     "自然地理复习提纲",
+     "一、地球运动",
+     "1. 地球自转"
+    ],
+    "context": "地球自转方向为自西向东，产生昼夜交替现象。自转线速度由赤道向两极递减。\n\n[相邻]自然地理复习提纲\n合成示例资料，仅用于功能验证。\n\n合成示例资料，仅用于功能验证。\n\n[相邻]2. 地球公转\n地球公转导致太阳直射点回归运动，形成四季更替与五带划分。",
+    "score": 0.00034629221772775054,
+    "rrf_score": 0.015625,
+    "rerank_score": 0.00034629221772775054,
+    "vector_rank": 4,
+    "bm25_rank": null
+   },
+   {
+    "chunk_id": "848f8f781efa4d60",
+    "document_id": "4e2e2844ae6f45f6",
+    "document_title": "自然地理复习提纲",
+    "document_path": "<REPO_ROOT>\\.samples\\地理复习提纲.md",
+    "document_format": "markdown",
+    "heading": "2. 地球公转",
+    "text": "地球公转导致太阳直射点回归运动，形成四季更替与五带划分。",
+    "page_start": null,
+    "page_end": null,
+    "section_id": "4747a096ef564871",
+    "section_path": [
+     "自然地理复习提纲",
+     "一、地球运动",
+     "2. 地球公转"
+    ],
+    "context": "地球公转导致太阳直射点回归运动，形成四季更替与五带划分。\n\n[相邻]1. 地球自转\n地球自转方向为自西向东，产生昼夜交替现象。自转线速度由赤道向两极递减。\n\n[相邻]二、大气运动\n热力环流是大气运动最简单的形式。近地面受热地区空气上升，冷却地区空气下沉。\n\n海陆风\n\n山谷风\n\n城市热岛环流",
+    "score": 0.0003076198627240956,
+    "rrf_score": 0.016129032258064516,
+    "rerank_score": 0.0003076198627240956,
+    "vector_rank": 2,
+    "bm25_rank": null
+   },
+   {
+    "chunk_id": "13d553e812034d5c",
+    "document_id": "47891f9066a64937",
+    "document_title": "历史真题汇编（合成）",
+    "document_path": "<REPO_ROOT>\\.samples\\历史真题汇编（合成）.pdf",
+    "document_format": "pdf",
+    "heading": "第四章 宋元时期",
+    "text": "第四章宋元时期\n\n· 宋代商业的发展\n· 元朝的行省制度\n· 宋元科技与文化\n\n本页内容为 EduCore 合成测试资料，不是真实试题。\n\n第 4 页示例段落 1：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n第 4 页示例段落 2：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n第 4 页示例段落 3：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。",
+    "page_start": 4,
+    "page_end": 4,
+    "section_id": "6672505b67d447d5",
+    "section_path": [
+     "第四章 宋元时期"
+    ],
+    "context": "第四章宋元时期\n\n· 宋代商业的发展\n· 元朝的行省制度\n· 宋元科技与文化\n\n本页内容为 EduCore 合成测试资料，不是真实试题。\n\n第 4 页示例段落 1：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n第 4 页示例段落 2：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n第 4 页示例段落 3：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n\n[相邻]第三章 隋唐时期\n第三章隋唐时期\n\n· 科举制度的形成\n· 唐代的民族关系\n· 繁荣的对外贸易\n\n本页内容为 EduCore 合成测试资料，不是真实试题。\n\n第 3 页示例段落 1：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n第 3 页示例段落 2：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。\n第 3 页示例段落 3：本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不\n代表任何真实教材表述。",
+    "score": 0.00030397213413380086,
+    "rrf_score": 0.015625,
+    "rerank_score": 0.00030397213413380086,
+    "vector_rank": 4,
+    "bm25_rank": null
+   }
+  ],
+  "debug": {
+   "scope_documents": 5,
+   "scope_versions": 5,
+   "profiles": [
+    {
+     "profile_id": "a6ecdfb61082c3f4",
+     "endpoint_id": "5a0344abae27",
+     "model": "Qwen/Qwen3-Embedding-8B",
+     "dimensions": 4096,
+     "versions": 2,
+     "candidates": 6,
+     "note": null
+    },
+    {
+     "profile_id": "71769909c1516b40",
+     "endpoint_id": "sf-bge-m3",
+     "model": "BAAI/bge-m3",
+     "dimensions": 1024,
+     "versions": 1,
+     "candidates": 4,
+     "note": null
+    },
+    {
+     "profile_id": "2b84ab34b7ddfc67",
+     "endpoint_id": "sf-embed-06b",
+     "model": "Qwen/Qwen3-Embedding-0.6B",
+     "dimensions": 1024,
+     "versions": 1,
+     "candidates": 5,
+     "note": null
+    }
+   ],
+   "vector_candidates": 15,
+   "bm25_candidates": 2,
+   "trigram_used": false,
+   "fused_candidates": 15,
+   "reranked": true,
+   "vector_enabled": true,
+   "bm25_enabled": true,
+   "degraded": [],
+   "timings_ms": {
+    "scope": 0,
+    "vector": 1975,
+    "bm25": 1,
+    "fusion": 0,
+    "rerank": 431,
+    "expand": 18,
+    "total": 2428
+   }
+  },
+  "elapsed_ms": 2434
+ },
+ "assertions": {
+  "three_real_profiles": true,
+  "different_dimensions": [
+   4096,
+   1024
+  ],
+  "same_dimension_models_isolated": true,
+  "both_same_dim_profiles_queried": true,
+  "reranker_used": true,
+  "disabled_endpoint_degrades_explicitly": true,
+  "other_profile_still_queried": true,
+  "default_embedding_restored": "5a0344abae27"
+ }
+}

@@ -9,7 +9,6 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
-import statistics
 import sys
 import time
 from pathlib import Path
@@ -103,20 +102,14 @@ async def run_benchmark(pages: int, output_dir: Path) -> dict:
     source_dir = work / "source"
     source_dir.mkdir(parents=True, exist_ok=True)
     pdf_path = source_dir / "synthetic-textbook.pdf"
-    if not pdf_path.is_file():
-        generation_seconds = build_pdf(pdf_path, pages)
-    else:
-        generation_seconds = 0.0
+    generation_seconds = build_pdf(pdf_path, pages) if not pdf_path.is_file() else 0.0
 
     runtime = AppRuntime.create(data_dir)
     try:
         index = runtime.index
         assert index is not None
         existing = index.sources.list()
-        if existing:
-            source = existing[0]
-        else:
-            source = index.add_source(str(source_dir))
+        source = existing[0] if existing else index.add_source(str(source_dir))
 
         started = time.perf_counter()
         jobs = index.start_scan(source_id=source["id"], force=True)
@@ -129,7 +122,7 @@ async def run_benchmark(pages: int, output_dir: Path) -> dict:
         index_seconds = time.perf_counter() - started
 
         documents = index.documents.list(limit=10)
-        document = documents[0]
+        documents[0]
         versions = index.documents.current_versions()
         version = versions[0]
 
@@ -144,7 +137,8 @@ async def run_benchmark(pages: int, output_dir: Path) -> dict:
         retrieval = runtime.retrieval
         assert retrieval is not None
         latencies: list[float] = []
-        marker_hits = 0
+        marker_top1 = 0
+        marker_found = 0
         marker_total = 0
         topic_hits = 0
         topic_total = 0
@@ -156,7 +150,9 @@ async def run_benchmark(pages: int, output_dir: Path) -> dict:
             if kind == "marker":
                 marker_total += 1
                 if hits and hits[0]["page_start"] == value:
-                    marker_hits += 1
+                    marker_top1 += 1
+                if any(hit["page_start"] == value for hit in hits):
+                    marker_found += 1
             else:
                 topic_total += 1
                 pages_for_topic = {
@@ -185,8 +181,13 @@ async def run_benchmark(pages: int, output_dir: Path) -> dict:
             "query_count": len(queries),
             "latency_p50_ms": round(p50, 1),
             "latency_p95_ms": round(p95, 1),
-            "marker_top1_accuracy": round(marker_hits / marker_total, 3) if marker_total else None,
-            "topic_recall_at_5": round(topic_hits / topic_total, 3) if topic_total else None,
+            "marker_top1_accuracy": round(marker_top1 / marker_total, 3) if marker_total else None,
+            # Each marker query has exactly one relevant page, so page-level
+            # Recall@5 equals "found in Top-5 / 1" here.  The topic metric below
+            # is query-level Hit Rate: it does NOT measure how many relevant
+            # pages were retrieved.
+            "marker_recall_at_5": round(marker_found / marker_total, 3) if marker_total else None,
+            "topic_hit_rate_at_5": round(topic_hits / topic_total, 3) if topic_total else None,
             "data_dir_mb": round(disk_bytes / 1024 / 1024, 1),
             "pdf_size_mb": round(pdf_path.stat().st_size / 1024 / 1024, 1),
             "mode": "BM25 only (no embedding configured)",

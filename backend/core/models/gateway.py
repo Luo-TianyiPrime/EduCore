@@ -270,6 +270,7 @@ class ModelGateway:
         schema: dict[str, Any] | None = None,
         temperature: float | None = None,
         max_tokens: int | None = None,
+        timeout_s: float | None = None,
     ) -> LLMResponse:
         endpoint = self.resolve("llm", endpoint_id)
         response = await self._invoke(
@@ -280,6 +281,7 @@ class ModelGateway:
                 schema=schema,
                 temperature=temperature,
                 max_tokens=max_tokens,
+                timeout_s=timeout_s,
             ),
         )
         self._record(endpoint, response.usage)

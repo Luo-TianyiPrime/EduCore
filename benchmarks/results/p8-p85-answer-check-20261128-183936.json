@@ -1,0 +1,199 @@
+{
+ "captured_at": "2026-11-28T18:39:36",
+ "task_id": "bac8ece8df554dd5",
+ "artifact_id": "9d0628a69f374b22",
+ "source": "2022天津地理 answer page 7; 2024天津地理_试题及答案_备用 answer pages 8-10",
+ "explanation": "选择题答案逐题对照源文件答案页；2022 全部一致，2024 存在不一致，因此 P8.5 不能判定通过。",
+ "y2022": {
+  "matches": 15,
+  "total": 15,
+  "items": [
+   {
+    "q": 1,
+    "draft": "D",
+    "source": "D",
+    "match": true
+   },
+   {
+    "q": 2,
+    "draft": "C",
+    "source": "C",
+    "match": true
+   },
+   {
+    "q": 3,
+    "draft": "A",
+    "source": "A",
+    "match": true
+   },
+   {
+    "q": 4,
+    "draft": "B",
+    "source": "B",
+    "match": true
+   },
+   {
+    "q": 5,
+    "draft": "B",
+    "source": "B",
+    "match": true
+   },
+   {
+    "q": 6,
+    "draft": "A",
+    "source": "A",
+    "match": true
+   },
+   {
+    "q": 7,
+    "draft": "C",
+    "source": "C",
+    "match": true
+   },
+   {
+    "q": 8,
+    "draft": "B",
+    "source": "B",
+    "match": true
+   },
+   {
+    "q": 9,
+    "draft": "D",
+    "source": "D",
+    "match": true
+   },
+   {
+    "q": 10,
+    "draft": "A",
+    "source": "A",
+    "match": true
+   },
+   {
+    "q": 11,
+    "draft": "B",
+    "source": "B",
+    "match": true
+   },
+   {
+    "q": 12,
+    "draft": "D",
+    "source": "D",
+    "match": true
+   },
+   {
+    "q": 13,
+    "draft": "C",
+    "source": "C",
+    "match": true
+   },
+   {
+    "q": 14,
+    "draft": "C",
+    "source": "C",
+    "match": true
+   },
+   {
+    "q": 15,
+    "draft": "D",
+    "source": "D",
+    "match": true
+   }
+  ]
+ },
+ "y2024": {
+  "matches": 8,
+  "total": 15,
+  "items": [
+   {
+    "q": 1,
+    "draft": "C",
+    "source": "C",
+    "match": true
+   },
+   {
+    "q": 2,
+    "draft": "D",
+    "source": "D",
+    "match": true
+   },
+   {
+    "q": 3,
+    "draft": "A",
+    "source": "C",
+    "match": false
+   },
+   {
+    "q": 4,
+    "draft": "B",
+    "source": "D",
+    "match": false
+   },
+   {
+    "q": 5,
+    "draft": "B",
+    "source": "B",
+    "match": true
+   },
+   {
+    "q": 6,
+    "draft": "D",
+    "source": "B",
+    "match": false
+   },
+   {
+    "q": 7,
+    "draft": "C",
+    "source": "C",
+    "match": true
+   },
+   {
+    "q": 8,
+    "draft": "A",
+    "source": "A",
+    "match": true
+   },
+   {
+    "q": 9,
+    "draft": "B",
+    "source": "B",
+    "match": true
+   },
+   {
+    "q": 10,
+    "draft": "D",
+    "source": "A",
+    "match": false
+   },
+   {
+    "q": 11,
+    "draft": "A",
+    "source": "B",
+    "match": false
+   },
+   {
+    "q": 12,
+    "draft": "C",
+    "source": "B",
+    "match": false
+   },
+   {
+    "q": 13,
+    "draft": "B",
+    "source": "A",
+    "match": false
+   },
+   {
+    "q": 14,
+    "draft": "D",
+    "source": "D",
+    "match": true
+   },
+   {
+    "q": 15,
+    "draft": "A",
+    "source": "A",
+    "match": true
+   }
+  ]
+ }
+}

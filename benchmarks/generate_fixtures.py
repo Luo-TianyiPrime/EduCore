@@ -156,10 +156,9 @@ def write_pdf(target: Path, pages: int = 4) -> Path | None:
         ("第三章 隋唐时期", ["科举制度的形成", "唐代的民族关系", "繁荣的对外贸易"]),
         ("第四章 宋元时期", ["宋代商业的发展", "元朝的行省制度", "宋元科技与文化"]),
     ]
-    page_no = 0
-    for chapter_index, (title, topics) in enumerate(chapters):
-        pdf.bookmarkPage(f"ch{chapter_index + 1}")
-        pdf.addOutlineEntry(title, f"ch{chapter_index + 1}", level=0)
+    for page_index, (title, topics) in enumerate(chapters):
+        pdf.bookmarkPage(f"ch{page_index + 1}")
+        pdf.addOutlineEntry(title, f"ch{page_index + 1}", level=0)
         pdf.setFont(font_name, 16)
         pdf.drawString(72, height - 80, title)
         pdf.setFont(font_name, 10.5)
@@ -170,13 +169,12 @@ def write_pdf(target: Path, pages: int = 4) -> Path | None:
         pdf.drawString(72, y - 10, "本页内容为 EduCore 合成测试资料，不是真实试题。")
         for paragraph in range(3):
             text = (
-                f"第 {page_no + 1} 页示例段落 {paragraph + 1}："
+                f"第 {page_index + 1} 页示例段落 {paragraph + 1}："
                 "本段用于验证 PDF 文本层、段落切分与检索定位，内容由程序生成，不代表任何真实教材表述。"
             )
             pdf.drawString(72, y - 50 - paragraph * 40, text[:46])
             pdf.drawString(72, y - 66 - paragraph * 40, text[46:96])
         pdf.showPage()
-        page_no += 1
 
     extra = max(0, pages - len(chapters))
     for index in range(extra):

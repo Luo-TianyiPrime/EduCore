@@ -143,6 +143,15 @@ async def test_model(payload: TestRequest, runtime: RuntimeDep) -> dict:
                 temp_ref = f"{endpoint.id}:api_key"
                 runtime.secrets.set(temp_ref, payload.endpoint.api_key)
                 endpoint.api_key_ref = temp_ref
+            elif payload.key_endpoint_id:
+                # Test unsaved form edits with the key already stored for the
+                # saved endpoint instead of sending an unauthenticated probe.
+                saved = runtime.config.endpoint(payload.key_endpoint_id)
+                if saved is None or saved.kind != endpoint.kind:
+                    raise HTTPException(
+                        status_code=400, detail="引用的已保存端点不存在或类型不一致"
+                    )
+                endpoint.api_key_ref = saved.api_key_ref
         else:
             raise HTTPException(status_code=400, detail="需要 endpoint_id 或 endpoint")
 

@@ -17,9 +17,11 @@ def setup_logging(logs_dir: Path | None = None, level: int = logging.INFO) -> No
     root.setLevel(level)
     formatter = logging.Formatter(_FORMAT)
 
-    stream = logging.StreamHandler(sys.stderr)
-    stream.setFormatter(formatter)
-    root.addHandler(stream)
+    # Windowed/packaged builds have no console: sys.stderr is None.
+    if sys.stderr is not None:
+        stream = logging.StreamHandler(sys.stderr)
+        stream.setFormatter(formatter)
+        root.addHandler(stream)
 
     if logs_dir is not None:
         try:
@@ -34,6 +36,10 @@ def setup_logging(logs_dir: Path | None = None, level: int = logging.INFO) -> No
             root.addHandler(file_handler)
         except OSError as exc:  # pragma: no cover - permissions dependent
             logging.getLogger(__name__).warning("无法写入日志文件: %s", exc)
+
+    # Avoid the logging module's last-resort stderr handler in windowed builds.
+    if not root.handlers:
+        root.addHandler(logging.NullHandler())
 
     # Quiet noisy third-party loggers.
     logging.getLogger("httpx").setLevel(logging.WARNING)

@@ -55,8 +55,10 @@ async def regenerate_artifact(
     try:
         return await _service(runtime).regenerate_section(
             artifact_id,
+            section_id=payload.section_id,
             heading=payload.heading,
             instruction=payload.instruction,
+            expected_version=payload.expected_version,
         )
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
@@ -72,6 +74,7 @@ async def export_artifact(
             format=payload.format,
             output_dir=payload.output_dir,
             include_citations=payload.include_citations,
+            template_path=payload.template_path,
         )
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc

@@ -1,0 +1,807 @@
+{
+ "captured_at": "2026-11-28T18:07:03",
+ "task_id": "9cb5735203e1460d",
+ "instruction": "请对所选资料逐章生成一份复习总结，覆盖全部章节，标注重点与来源页码。验收批次 180417。",
+ "documents": [
+  "47891f9066a64937",
+  "2507273d35b047d7",
+  "f361b751bd6041bd",
+  "b57d295e27d04c03",
+  "4e2e2844ae6f45f6"
+ ],
+ "before_pause": {
+  "task": {
+   "id": "9cb5735203e1460d",
+   "kind": "agent",
+   "mode": "full",
+   "instruction": "请对所选资料逐章生成一份复习总结，覆盖全部章节，标注重点与来源页码。验收批次 180417。",
+   "scope_json": "{\"document_ids\": [\"47891f9066a64937\", \"2507273d35b047d7\", \"f361b751bd6041bd\", \"b57d295e27d04c03\", \"4e2e2844ae6f45f6\"], \"source_ids\": [], \"inputs\": [{\"document_id\": \"47891f9066a64937\", \"version_id\": \"29137de5ec334a7d\", \"title\": \"历史真题汇编（合成）\", \"path\": \"<REPO_ROOT>\\\\.samples\\\\历史真题汇编（合成）.pdf\", \"format\": \"pdf\", \"page_count\": 4}, {\"document_id\": \"2507273d35b047d7\", \"version_id\": \"101ba73668cf44ed\", \"title\": \"扫描历史试卷（合成 OCR 示例）\", \"path\": \"<REPO_ROOT>\\\\.samples\\\\扫描试卷示例.ocr.json\", \"format\": \"ocr_json\", \"page_count\": 2}, {\"document_id\": \"f361b751bd6041bd\", \"version_id\": \"1d89fb5f70594206\", \"title\": \"扫描页示例\", \"path\": \"<REPO_ROOT>\\\\.samples\\\\扫描页示例.png\", \"format\": \"image\", \"page_count\": 1}, {\"document_id\": \"b57d295e27d04c03\", \"version_id\": \"c8dc4ead037242cc\", \"title\": \"第一单元 中华文明的起源与早期国家\", \"path\": \"<REPO_ROOT>\\\\.samples\\\\中国历史示例教材.md\", \"format\": \"markdown\", \"page_count\": 1}, {\"document_id\": \"4e2e2844ae6f45f6\", \"version_id\": \"77eeca5874ae4c8c\", \"title\": \"自然地理复习提纲\", \"path\": \"<REPO_ROOT>\\\\.samples\\\\地理复习提纲.md\", \"format\": \"markdown\", \"page_count\": 1}], \"mode_reason\": \"\"}",
+   "status": "paused",
+   "progress": 45.0,
+   "stage": "paused",
+   "total_batches": 4,
+   "done_batches": 2,
+   "failed_batches": 0,
+   "error": null,
+   "result_path": null,
+   "checkpoint_path": "%LOCALAPPDATA%\\EduCore\\EduCore-Data\\tasks\\9cb5735203e1460d\\checkpoint.json",
+   "budget_usd": null,
+   "cost_estimate": null,
+   "created_at": "2026-11-28T10:04:17+00:00",
+   "started_at": "2026-11-28T10:04:17+00:00",
+   "finished_at": null,
+   "updated_at": "2026-11-28T10:04:59+00:00",
+   "scope": {
+    "document_ids": [
+     "47891f9066a64937",
+     "2507273d35b047d7",
+     "f361b751bd6041bd",
+     "b57d295e27d04c03",
+     "4e2e2844ae6f45f6"
+    ],
+    "source_ids": [],
+    "inputs": [
+     {
+      "document_id": "47891f9066a64937",
+      "version_id": "29137de5ec334a7d",
+      "title": "历史真题汇编（合成）",
+      "path": "<REPO_ROOT>\\.samples\\历史真题汇编（合成）.pdf",
+      "format": "pdf",
+      "page_count": 4
+     },
+     {
+      "document_id": "2507273d35b047d7",
+      "version_id": "101ba73668cf44ed",
+      "title": "扫描历史试卷（合成 OCR 示例）",
+      "path": "<REPO_ROOT>\\.samples\\扫描试卷示例.ocr.json",
+      "format": "ocr_json",
+      "page_count": 2
+     },
+     {
+      "document_id": "f361b751bd6041bd",
+      "version_id": "1d89fb5f70594206",
+      "title": "扫描页示例",
+      "path": "<REPO_ROOT>\\.samples\\扫描页示例.png",
+      "format": "image",
+      "page_count": 1
+     },
+     {
+      "document_id": "b57d295e27d04c03",
+      "version_id": "c8dc4ead037242cc",
+      "title": "第一单元 中华文明的起源与早期国家",
+      "path": "<REPO_ROOT>\\.samples\\中国历史示例教材.md",
+      "format": "markdown",
+      "page_count": 1
+     },
+     {
+      "document_id": "4e2e2844ae6f45f6",
+      "version_id": "77eeca5874ae4c8c",
+      "title": "自然地理复习提纲",
+      "path": "<REPO_ROOT>\\.samples\\地理复习提纲.md",
+      "format": "markdown",
+      "page_count": 1
+     }
+    ],
+    "mode_reason": ""
+   }
+  },
+  "batches": [
+   {
+    "id": "d2c21ebd6e514439",
+    "task_id": "9cb5735203e1460d",
+    "batch_index": 0,
+    "document_id": "47891f9066a64937",
+    "label": "历史真题汇编（合成） · 第一章 先秦时期",
+    "segments": [
+     {
+      "section_index": 0,
+      "block_start": 0,
+      "block_end": 4
+     },
+     {
+      "section_index": 1,
+      "block_start": 0,
+      "block_end": 4
+     },
+     {
+      "section_index": 2,
+      "block_start": 0,
+      "block_end": 4
+     },
+     {
+      "section_index": 3,
+      "block_start": 0,
+      "block_end": 4
+     }
+    ],
+    "page_start": 1,
+    "page_end": 4,
+    "status": "completed",
+    "input_tokens": 0,
+    "note_path": "%LOCALAPPDATA%\\EduCore\\EduCore-Data\\tasks\\9cb5735203e1460d\\notes\\batch_0000.json",
+    "error": null,
+    "updated_at": "2026-11-28T10:04:48+00:00"
+   },
+   {
+    "id": "15ed3047ae6346b1",
+    "task_id": "9cb5735203e1460d",
+    "batch_index": 1,
+    "document_id": "2507273d35b047d7",
+    "label": "扫描历史试卷（合成 OCR 示例） · 第 1 页",
+    "segments": [
+     {
+      "section_index": 0,
+      "block_start": 0,
+      "block_end": 3
+     },
+     {
+      "section_index": 1,
+      "block_start": 0,
+      "block_end": 2
+     }
+    ],
+    "page_start": 1,
+    "page_end": 2,
+    "status": "completed",
+    "input_tokens": 0,
+    "note_path": "%LOCALAPPDATA%\\EduCore\\EduCore-Data\\tasks\\9cb5735203e1460d\\notes\\batch_0001.json",
+    "error": null,
+    "updated_at": "2026-11-28T10:04:59+00:00"
+   },
+   {
+    "id": "07c87545a9bd4a18",
+    "task_id": "9cb5735203e1460d",
+    "batch_index": 2,
+    "document_id": "b57d295e27d04c03",
+    "label": "第一单元 中华文明的起源与早期国家 · 第一单元 中华文明的起源与早期国家",
+    "segments": [
+     {
+      "section_index": 0,
+      "block_start": 0,
+      "block_end": 2
+     },
+     {
+      "section_index": 1,
+      "block_start": 0,
+      "block_end": 4
+     },
+     {
+      "section_index": 2,
+      "block_start": 0,
+      "block_end": 2
+     },
+     {
+      "section_index": 3,
+      "block_start": 0,
+      "block_end": 4
+     }
+    ],
+    "page_start": null,
+    "page_end": null,
+    "status": "pending",
+    "input_tokens": 0,
+    "note_path": null,
+    "error": null,
+    "updated_at": "2026-11-28T10:04:17+00:00"
+   },
+   {
+    "id": "388f58c358034769",
+    "task_id": "9cb5735203e1460d",
+    "batch_index": 3,
+    "document_id": "4e2e2844ae6f45f6",
+    "label": "自然地理复习提纲 · 自然地理复习提纲",
+    "segments": [
+     {
+      "section_index": 0,
+      "block_start": 0,
+      "block_end": 2
+     },
+     {
+      "section_index": 2,
+      "block_start": 0,
+      "block_end": 1
+     },
+     {
+      "section_index": 3,
+      "block_start": 0,
+      "block_end": 1
+     },
+     {
+      "section_index": 4,
+      "block_start": 0,
+      "block_end": 4
+     },
+     {
+      "section_index": 5,
+      "block_start": 0,
+      "block_end": 1
+     }
+    ],
+    "page_start": null,
+    "page_end": null,
+    "status": "pending",
+    "input_tokens": 0,
+    "note_path": null,
+    "error": null,
+    "updated_at": "2026-11-28T10:04:17+00:00"
+   }
+  ],
+  "events": [
+   {
+    "id": 51,
+    "task_id": "9cb5735203e1460d",
+    "type": "status",
+    "payload": {
+     "status": "queued",
+     "mode": "full",
+     "reason": ""
+    },
+    "created_at": "2026-11-28T10:04:17+00:00"
+   },
+   {
+    "id": 52,
+    "task_id": "9cb5735203e1460d",
+    "type": "status",
+    "payload": {
+     "status": "running",
+     "stage": "preparing"
+    },
+    "created_at": "2026-11-28T10:04:17+00:00"
+   },
+   {
+    "id": 53,
+    "task_id": "9cb5735203e1460d",
+    "type": "stage",
+    "payload": {
+     "stage": "reading",
+     "total_batches": 4
+    },
+    "created_at": "2026-11-28T10:04:17+00:00"
+   },
+   {
+    "id": 54,
+    "task_id": "9cb5735203e1460d",
+    "type": "batch",
+    "payload": {
+     "batch_index": 0,
+     "total": 4,
+     "status": "running",
+     "label": "历史真题汇编（合成） · 第一章 先秦时期"
+    },
+    "created_at": "2026-11-28T10:04:17+00:00"
+   },
+   {
+    "id": 55,
+    "task_id": "9cb5735203e1460d",
+    "type": "progress",
+    "payload": {
+     "done_batches": 1,
+     "failed_batches": 0,
+     "total_batches": 4,
+     "progress": 25.0,
+     "last_batch_ms": 31086
+    },
+    "created_at": "2026-11-28T10:04:48+00:00"
+   },
+   {
+    "id": 56,
+    "task_id": "9cb5735203e1460d",
+    "type": "batch",
+    "payload": {
+     "batch_index": 1,
+     "total": 4,
+     "status": "running",
+     "label": "扫描历史试卷（合成 OCR 示例） · 第 1 页"
+    },
+    "created_at": "2026-11-28T10:04:48+00:00"
+   },
+   {
+    "id": 57,
+    "task_id": "9cb5735203e1460d",
+    "type": "progress",
+    "payload": {
+     "done_batches": 2,
+     "failed_batches": 0,
+     "total_batches": 4,
+     "progress": 45.0,
+     "last_batch_ms": 10725
+    },
+    "created_at": "2026-11-28T10:04:59+00:00"
+   },
+   {
+    "id": 58,
+    "task_id": "9cb5735203e1460d",
+    "type": "status",
+    "payload": {
+     "status": "paused",
+     "message": "任务已暂停，可从检查点继续"
+    },
+    "created_at": "2026-11-28T10:04:59+00:00"
+   }
+  ],
+  "usage": [
+   {
+    "endpoint_id": "sf-deepseek-v32",
+    "endpoint_kind": "llm",
+    "model": "deepseek-ai/DeepSeek-V3.2",
+    "calls": 2,
+    "input_tokens": 1403,
+    "output_tokens": 890,
+    "cost_estimate": null
+   }
+  ]
+ },
+ "usage_before_pause": {
+  "calls": 2,
+  "rows": [
+   {
+    "endpoint_id": "sf-deepseek-v32",
+    "endpoint_kind": "llm",
+    "model": "deepseek-ai/DeepSeek-V3.2",
+    "calls": 2,
+    "input_tokens": 1403,
+    "output_tokens": 890,
+    "cost_estimate": null
+   }
+  ]
+ },
+ "after_restart_status": "paused",
+ "final_task": {
+  "task": {
+   "id": "9cb5735203e1460d",
+   "kind": "agent",
+   "mode": "full",
+   "instruction": "请对所选资料逐章生成一份复习总结，覆盖全部章节，标注重点与来源页码。验收批次 180417。",
+   "scope_json": "{\"document_ids\": [\"47891f9066a64937\", \"2507273d35b047d7\", \"f361b751bd6041bd\", \"b57d295e27d04c03\", \"4e2e2844ae6f45f6\"], \"source_ids\": [], \"inputs\": [{\"document_id\": \"47891f9066a64937\", \"version_id\": \"29137de5ec334a7d\", \"title\": \"历史真题汇编（合成）\", \"path\": \"<REPO_ROOT>\\\\.samples\\\\历史真题汇编（合成）.pdf\", \"format\": \"pdf\", \"page_count\": 4}, {\"document_id\": \"2507273d35b047d7\", \"version_id\": \"101ba73668cf44ed\", \"title\": \"扫描历史试卷（合成 OCR 示例）\", \"path\": \"<REPO_ROOT>\\\\.samples\\\\扫描试卷示例.ocr.json\", \"format\": \"ocr_json\", \"page_count\": 2}, {\"document_id\": \"f361b751bd6041bd\", \"version_id\": \"1d89fb5f70594206\", \"title\": \"扫描页示例\", \"path\": \"<REPO_ROOT>\\\\.samples\\\\扫描页示例.png\", \"format\": \"image\", \"page_count\": 1}, {\"document_id\": \"b57d295e27d04c03\", \"version_id\": \"c8dc4ead037242cc\", \"title\": \"第一单元 中华文明的起源与早期国家\", \"path\": \"<REPO_ROOT>\\\\.samples\\\\中国历史示例教材.md\", \"format\": \"markdown\", \"page_count\": 1}, {\"document_id\": \"4e2e2844ae6f45f6\", \"version_id\": \"77eeca5874ae4c8c\", \"title\": \"自然地理复习提纲\", \"path\": \"<REPO_ROOT>\\\\.samples\\\\地理复习提纲.md\", \"format\": \"markdown\", \"page_count\": 1}], \"mode_reason\": \"\"}",
+   "status": "completed",
+   "progress": 100.0,
+   "stage": "completed",
+   "total_batches": 4,
+   "done_batches": 4,
+   "failed_batches": 0,
+   "error": null,
+   "result_path": "%LOCALAPPDATA%\\EduCore\\EduCore-Data\\tasks\\9cb5735203e1460d\\output\\draft.md",
+   "checkpoint_path": "%LOCALAPPDATA%\\EduCore\\EduCore-Data\\tasks\\9cb5735203e1460d\\checkpoint.json",
+   "budget_usd": null,
+   "cost_estimate": null,
+   "created_at": "2026-11-28T10:04:17+00:00",
+   "started_at": "2026-11-28T10:04:17+00:00",
+   "finished_at": "2026-11-28T10:07:02+00:00",
+   "updated_at": "2026-11-28T10:07:02+00:00",
+   "scope": {
+    "document_ids": [
+     "47891f9066a64937",
+     "2507273d35b047d7",
+     "f361b751bd6041bd",
+     "b57d295e27d04c03",
+     "4e2e2844ae6f45f6"
+    ],
+    "source_ids": [],
+    "inputs": [
+     {
+      "document_id": "47891f9066a64937",
+      "version_id": "29137de5ec334a7d",
+      "title": "历史真题汇编（合成）",
+      "path": "<REPO_ROOT>\\.samples\\历史真题汇编（合成）.pdf",
+      "format": "pdf",
+      "page_count": 4
+     },
+     {
+      "document_id": "2507273d35b047d7",
+      "version_id": "101ba73668cf44ed",
+      "title": "扫描历史试卷（合成 OCR 示例）",
+      "path": "<REPO_ROOT>\\.samples\\扫描试卷示例.ocr.json",
+      "format": "ocr_json",
+      "page_count": 2
+     },
+     {
+      "document_id": "f361b751bd6041bd",
+      "version_id": "1d89fb5f70594206",
+      "title": "扫描页示例",
+      "path": "<REPO_ROOT>\\.samples\\扫描页示例.png",
+      "format": "image",
+      "page_count": 1
+     },
+     {
+      "document_id": "b57d295e27d04c03",
+      "version_id": "c8dc4ead037242cc",
+      "title": "第一单元 中华文明的起源与早期国家",
+      "path": "<REPO_ROOT>\\.samples\\中国历史示例教材.md",
+      "format": "markdown",
+      "page_count": 1
+     },
+     {
+      "document_id": "4e2e2844ae6f45f6",
+      "version_id": "77eeca5874ae4c8c",
+      "title": "自然地理复习提纲",
+      "path": "<REPO_ROOT>\\.samples\\地理复习提纲.md",
+      "format": "markdown",
+      "page_count": 1
+     }
+    ],
+    "mode_reason": ""
+   }
+  },
+  "batches": [
+   {
+    "id": "d2c21ebd6e514439",
+    "task_id": "9cb5735203e1460d",
+    "batch_index": 0,
+    "document_id": "47891f9066a64937",
+    "label": "历史真题汇编（合成） · 第一章 先秦时期",
+    "segments": [
+     {
+      "section_index": 0,
+      "block_start": 0,
+      "block_end": 4
+     },
+     {
+      "section_index": 1,
+      "block_start": 0,
+      "block_end": 4
+     },
+     {
+      "section_index": 2,
+      "block_start": 0,
+      "block_end": 4
+     },
+     {
+      "section_index": 3,
+      "block_start": 0,
+      "block_end": 4
+     }
+    ],
+    "page_start": 1,
+    "page_end": 4,
+    "status": "completed",
+    "input_tokens": 0,
+    "note_path": "%LOCALAPPDATA%\\EduCore\\EduCore-Data\\tasks\\9cb5735203e1460d\\notes\\batch_0000.json",
+    "error": null,
+    "updated_at": "2026-11-28T10:04:48+00:00"
+   },
+   {
+    "id": "15ed3047ae6346b1",
+    "task_id": "9cb5735203e1460d",
+    "batch_index": 1,
+    "document_id": "2507273d35b047d7",
+    "label": "扫描历史试卷（合成 OCR 示例） · 第 1 页",
+    "segments": [
+     {
+      "section_index": 0,
+      "block_start": 0,
+      "block_end": 3
+     },
+     {
+      "section_index": 1,
+      "block_start": 0,
+      "block_end": 2
+     }
+    ],
+    "page_start": 1,
+    "page_end": 2,
+    "status": "completed",
+    "input_tokens": 0,
+    "note_path": "%LOCALAPPDATA%\\EduCore\\EduCore-Data\\tasks\\9cb5735203e1460d\\notes\\batch_0001.json",
+    "error": null,
+    "updated_at": "2026-11-28T10:04:59+00:00"
+   },
+   {
+    "id": "07c87545a9bd4a18",
+    "task_id": "9cb5735203e1460d",
+    "batch_index": 2,
+    "document_id": "b57d295e27d04c03",
+    "label": "第一单元 中华文明的起源与早期国家 · 第一单元 中华文明的起源与早期国家",
+    "segments": [
+     {
+      "section_index": 0,
+      "block_start": 0,
+      "block_end": 2
+     },
+     {
+      "section_index": 1,
+      "block_start": 0,
+      "block_end": 4
+     },
+     {
+      "section_index": 2,
+      "block_start": 0,
+      "block_end": 2
+     },
+     {
+      "section_index": 3,
+      "block_start": 0,
+      "block_end": 4
+     }
+    ],
+    "page_start": null,
+    "page_end": null,
+    "status": "completed",
+    "input_tokens": 0,
+    "note_path": "%LOCALAPPDATA%\\EduCore\\EduCore-Data\\tasks\\9cb5735203e1460d\\notes\\batch_0002.json",
+    "error": null,
+    "updated_at": "2026-11-28T10:05:50+00:00"
+   },
+   {
+    "id": "388f58c358034769",
+    "task_id": "9cb5735203e1460d",
+    "batch_index": 3,
+    "document_id": "4e2e2844ae6f45f6",
+    "label": "自然地理复习提纲 · 自然地理复习提纲",
+    "segments": [
+     {
+      "section_index": 0,
+      "block_start": 0,
+      "block_end": 2
+     },
+     {
+      "section_index": 2,
+      "block_start": 0,
+      "block_end": 1
+     },
+     {
+      "section_index": 3,
+      "block_start": 0,
+      "block_end": 1
+     },
+     {
+      "section_index": 4,
+      "block_start": 0,
+      "block_end": 4
+     },
+     {
+      "section_index": 5,
+      "block_start": 0,
+      "block_end": 1
+     }
+    ],
+    "page_start": null,
+    "page_end": null,
+    "status": "completed",
+    "input_tokens": 0,
+    "note_path": "%LOCALAPPDATA%\\EduCore\\EduCore-Data\\tasks\\9cb5735203e1460d\\notes\\batch_0003.json",
+    "error": null,
+    "updated_at": "2026-11-28T10:06:19+00:00"
+   }
+  ],
+  "events": [
+   {
+    "id": 51,
+    "task_id": "9cb5735203e1460d",
+    "type": "status",
+    "payload": {
+     "status": "queued",
+     "mode": "full",
+     "reason": ""
+    },
+    "created_at": "2026-11-28T10:04:17+00:00"
+   },
+   {
+    "id": 52,
+    "task_id": "9cb5735203e1460d",
+    "type": "status",
+    "payload": {
+     "status": "running",
+     "stage": "preparing"
+    },
+    "created_at": "2026-11-28T10:04:17+00:00"
+   },
+   {
+    "id": 53,
+    "task_id": "9cb5735203e1460d",
+    "type": "stage",
+    "payload": {
+     "stage": "reading",
+     "total_batches": 4
+    },
+    "created_at": "2026-11-28T10:04:17+00:00"
+   },
+   {
+    "id": 54,
+    "task_id": "9cb5735203e1460d",
+    "type": "batch",
+    "payload": {
+     "batch_index": 0,
+     "total": 4,
+     "status": "running",
+     "label": "历史真题汇编（合成） · 第一章 先秦时期"
+    },
+    "created_at": "2026-11-28T10:04:17+00:00"
+   },
+   {
+    "id": 55,
+    "task_id": "9cb5735203e1460d",
+    "type": "progress",
+    "payload": {
+     "done_batches": 1,
+     "failed_batches": 0,
+     "total_batches": 4,
+     "progress": 25.0,
+     "last_batch_ms": 31086
+    },
+    "created_at": "2026-11-28T10:04:48+00:00"
+   },
+   {
+    "id": 56,
+    "task_id": "9cb5735203e1460d",
+    "type": "batch",
+    "payload": {
+     "batch_index": 1,
+     "total": 4,
+     "status": "running",
+     "label": "扫描历史试卷（合成 OCR 示例） · 第 1 页"
+    },
+    "created_at": "2026-11-28T10:04:48+00:00"
+   },
+   {
+    "id": 57,
+    "task_id": "9cb5735203e1460d",
+    "type": "progress",
+    "payload": {
+     "done_batches": 2,
+     "failed_batches": 0,
+     "total_batches": 4,
+     "progress": 45.0,
+     "last_batch_ms": 10725
+    },
+    "created_at": "2026-11-28T10:04:59+00:00"
+   },
+   {
+    "id": 58,
+    "task_id": "9cb5735203e1460d",
+    "type": "status",
+    "payload": {
+     "status": "paused",
+     "message": "任务已暂停，可从检查点继续"
+    },
+    "created_at": "2026-11-28T10:04:59+00:00"
+   },
+   {
+    "id": 59,
+    "task_id": "9cb5735203e1460d",
+    "type": "status",
+    "payload": {
+     "status": "queued",
+     "message": "从检查点继续"
+    },
+    "created_at": "2026-11-28T10:05:08+00:00"
+   },
+   {
+    "id": 60,
+    "task_id": "9cb5735203e1460d",
+    "type": "status",
+    "payload": {
+     "status": "running",
+     "stage": "preparing"
+    },
+    "created_at": "2026-11-28T10:05:08+00:00"
+   },
+   {
+    "id": 61,
+    "task_id": "9cb5735203e1460d",
+    "type": "batch",
+    "payload": {
+     "batch_index": 2,
+     "total": 4,
+     "status": "running",
+     "label": "第一单元 中华文明的起源与早期国家 · 第一单元 中华文明的起源与早期国家"
+    },
+    "created_at": "2026-11-28T10:05:08+00:00"
+   },
+   {
+    "id": 62,
+    "task_id": "9cb5735203e1460d",
+    "type": "progress",
+    "payload": {
+     "done_batches": 3,
+     "failed_batches": 0,
+     "total_batches": 4,
+     "progress": 65.0,
+     "last_batch_ms": 41368
+    },
+    "created_at": "2026-11-28T10:05:50+00:00"
+   },
+   {
+    "id": 63,
+    "task_id": "9cb5735203e1460d",
+    "type": "batch",
+    "payload": {
+     "batch_index": 3,
+     "total": 4,
+     "status": "running",
+     "label": "自然地理复习提纲 · 自然地理复习提纲"
+    },
+    "created_at": "2026-11-28T10:05:50+00:00"
+   },
+   {
+    "id": 64,
+    "task_id": "9cb5735203e1460d",
+    "type": "progress",
+    "payload": {
+     "done_batches": 4,
+     "failed_batches": 0,
+     "total_batches": 4,
+     "progress": 85.0,
+     "last_batch_ms": 29589
+    },
+    "created_at": "2026-11-28T10:06:19+00:00"
+   },
+   {
+    "id": 65,
+    "task_id": "9cb5735203e1460d",
+    "type": "stage",
+    "payload": {
+     "stage": "synthesis"
+    },
+    "created_at": "2026-11-28T10:06:19+00:00"
+   },
+   {
+    "id": 66,
+    "task_id": "9cb5735203e1460d",
+    "type": "artifact",
+    "payload": {
+     "path": "%LOCALAPPDATA%\\EduCore\\EduCore-Data\\tasks\\9cb5735203e1460d\\output\\draft.md",
+     "chars": 1710
+    },
+    "created_at": "2026-11-28T10:07:02+00:00"
+   },
+   {
+    "id": 67,
+    "task_id": "9cb5735203e1460d",
+    "type": "artifact",
+    "payload": {
+     "artifact_id": "bec7830340fd449d",
+     "title": "历史与地理复习总结",
+     "path": null
+    },
+    "created_at": "2026-11-28T10:07:02+00:00"
+   },
+   {
+    "id": 68,
+    "task_id": "9cb5735203e1460d",
+    "type": "status",
+    "payload": {
+     "status": "completed",
+     "result_path": "%LOCALAPPDATA%\\EduCore\\EduCore-Data\\tasks\\9cb5735203e1460d\\output\\draft.md",
+     "message": null,
+     "failed_batches": 0,
+     "total_batches": 4,
+     "artifact_id": "bec7830340fd449d"
+    },
+    "created_at": "2026-11-28T10:07:02+00:00"
+   }
+  ],
+  "usage": [
+   {
+    "endpoint_id": "sf-deepseek-v32",
+    "endpoint_kind": "llm",
+    "model": "deepseek-ai/DeepSeek-V3.2",
+    "calls": 5,
+    "input_tokens": 5542,
+    "output_tokens": 3270,
+    "cost_estimate": null
+   }
+  ]
+ },
+ "usage_after_resume": {
+  "calls": 5,
+  "rows": [
+   {
+    "endpoint_id": "sf-deepseek-v32",
+    "endpoint_kind": "llm",
+    "model": "deepseek-ai/DeepSeek-V3.2",
+    "calls": 5,
+    "input_tokens": 5542,
+    "output_tokens": 3270,
+    "cost_estimate": null
+   }
+  ]
+ },
+ "assertions": {
+  "paused_after_first_batch": true,
+  "restart_required_resume": true,
+  "final_completed": true,
+  "completed_batches": 4,
+  "total_batches": 4,
+  "calls_after": 5
+ }
+}

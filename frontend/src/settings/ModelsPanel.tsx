@@ -250,7 +250,14 @@ export function ModelsPanel() {
   const runTest = async (endpoint: Editable) => {
     setTests((current) => ({ ...current, [endpoint.id]: { loading: true } }));
     try {
-      const result = await api.testModel({ endpoint: buildEndpointPayload(endpoint) });
+      const result = await api.testModel({
+        endpoint: buildEndpointPayload(endpoint),
+        // Reuse the stored key when the form has no new key; otherwise the
+        // probe would be sent unauthenticated and return 401.
+        ...(endpoint.has_api_key && !endpoint.api_key && !endpoint.clear_api_key
+          ? { key_endpoint_id: endpoint.id }
+          : {}),
+      });
       setTests((current) => ({ ...current, [endpoint.id]: { loading: false, result } }));
     } catch (err) {
       setTests((current) => ({

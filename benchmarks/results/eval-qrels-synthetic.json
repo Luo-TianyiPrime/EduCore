@@ -1,0 +1,70 @@
+{
+  "name": "合成脚本自测（不作为验收）",
+  "queries": [
+    {
+      "id": "q10",
+      "query": "PAGEMARK10",
+      "notes": "合成标记，仅用于脚本自测",
+      "relevant": [
+        {
+          "document": "synthetic-textbook",
+          "pages": [
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q50",
+      "query": "PAGEMARK50",
+      "notes": "合成标记，仅用于脚本自测",
+      "relevant": [
+        {
+          "document": "synthetic-textbook",
+          "pages": [
+            50
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q123",
+      "query": "PAGEMARK123",
+      "notes": "合成标记，仅用于脚本自测",
+      "relevant": [
+        {
+          "document": "synthetic-textbook",
+          "pages": [
+            123
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q250",
+      "query": "PAGEMARK250",
+      "notes": "合成标记，仅用于脚本自测",
+      "relevant": [
+        {
+          "document": "synthetic-textbook",
+          "pages": [
+            250
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q499",
+      "query": "PAGEMARK499",
+      "notes": "合成标记，仅用于脚本自测",
+      "relevant": [
+        {
+          "document": "synthetic-textbook",
+          "pages": [
+            499
+          ]
+        }
+      ]
+    }
+  ]
+}

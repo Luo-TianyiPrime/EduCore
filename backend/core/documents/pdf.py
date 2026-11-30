@@ -131,8 +131,15 @@ def parse_pdf(path: Path) -> ParsedDocument:
 
     _assign_blocks(sections, blocks_by_page)
 
-    if metadata_title and metadata_title.strip().lower() in {"untitled", "无标题"}:
-        metadata_title = None
+    if metadata_title:
+        cleaned_title = metadata_title.strip()
+        lowered = cleaned_title.lower()
+        if lowered in {"untitled", "无标题"} or lowered.endswith(
+            (".indd", ".pdf", ".doc", ".docx", ".qxd", ".ai", ".psd")
+        ):
+            metadata_title = None
+        else:
+            metadata_title = cleaned_title
     title = metadata_title or path.stem
     meta = {
         "page_labels": [page.label for page in pages],

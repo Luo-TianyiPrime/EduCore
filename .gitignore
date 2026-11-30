@@ -19,7 +19,9 @@ EduCore-Data/
 .devdata/
 .packdata/
 .packdata*/
+.p8data/
 .samples/
+test-data/
 benchmarks/results/pages-*/
 benchmarks/.data/
 *.sqlite
@@ -50,3 +52,4 @@ Thumbs.db
 # Agent harness state (tooling, not project source)
 .mimosa/
 .zcode/
+.v2c/

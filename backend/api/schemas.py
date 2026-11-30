@@ -103,6 +103,7 @@ class TestRequest(BaseModel):
 
     endpoint_id: str | None = None
     endpoint: EndpointIn | None = None
+    key_endpoint_id: str | None = None
     image_base64: str | None = None
 
 
@@ -164,6 +165,8 @@ class SearchRequest(BaseModel):
     source_ids: list[str] | None = None
     top_k: int | None = None
     use_reranker: bool = True
+    use_vector: bool = True
+    use_bm25: bool = True
 
 
 class VectorRebuildRequest(BaseModel):
@@ -200,10 +203,13 @@ class ArtifactExportRequest(BaseModel):
     format: Literal["md", "docx", "json", "pdf"]
     output_dir: str | None = None
     include_citations: bool = True
+    template_path: str | None = None
 
 
 class ArtifactRegenerateRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    heading: str
+    section_id: str | None = None
+    heading: str | None = None
     instruction: str
+    expected_version: int | None = None

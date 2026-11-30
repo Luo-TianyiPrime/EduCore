@@ -65,6 +65,7 @@ export function WorkbenchPage() {
   const navigate = useNavigate();
   const [documents, setDocuments] = useState<DocumentRow[]>([]);
   const [tasks, setTasks] = useState<TaskRow[]>([]);
+  const [hasModels, setHasModels] = useState(true);
   const [instruction, setInstruction] = useState("");
   const [mode, setMode] = useState("auto");
   const [selected, setSelected] = useState<Set<string>>(new Set());
@@ -77,13 +78,15 @@ export function WorkbenchPage() {
     let cancelled = false;
     (async () => {
       try {
-        const [docs, taskList] = await Promise.all([
+        const [docs, taskList, models] = await Promise.all([
           api.getDocuments({ limit: 300 }),
           api.getTasks(6),
+          api.getModels(),
         ]);
         if (!cancelled) {
           setDocuments(docs.items.filter((item) => item.is_present && item.current_version_id));
           setTasks(taskList.items);
+          setHasModels(models.endpoints.length > 0);
         }
       } catch (err) {
         if (!cancelled) setError(err instanceof ApiError ? err.message : "读取资料库失败");
@@ -201,6 +204,15 @@ export function WorkbenchPage() {
               </Button>
             </div>
 
+            {!hasModels ? (
+              <Banner tone="warn" title="先配置模型服务" className="mt-3">
+                还没有配置任何模型端点。Agent 任务需要 LLM；语义检索需要 Embedding 与 Reranker。
+                你可以先添加资料，但任务无法运行。{" "}
+                <Link to="/settings" className="font-medium underline underline-offset-2">
+                  前往系统设置
+                </Link>
+              </Banner>
+            ) : null}
             {documents.length === 0 ? (
               <Banner tone="neutral" className="mt-3">
                 当前资料库为空。先在「资料管理」中添加本地文件夹并完成索引，任务才会真正读取你的文件。

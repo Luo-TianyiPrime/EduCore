@@ -30,6 +30,7 @@ class OpenAICompatLLM(HttpAdapterBase):
         schema: dict[str, Any] | None = None,
         temperature: float | None = None,
         max_tokens: int | None = None,
+        timeout_s: float | None = None,
     ) -> LLMResponse:
         payload: dict[str, Any] = {
             "model": self.endpoint.model,
@@ -44,8 +45,15 @@ class OpenAICompatLLM(HttpAdapterBase):
             payload["tool_choice"] = "auto"
         if schema is not None and self.endpoint.extra.get("json_mode", True):
             payload["response_format"] = {"type": "json_object"}
+        # Hybrid reasoning models (Qwen3, DeepSeek-V3.x, GLM) expose a provider
+        # specific switch; pass it through only when explicitly configured.
+        enable_thinking = self.endpoint.extra.get("enable_thinking")
+        if isinstance(enable_thinking, bool):
+            payload["enable_thinking"] = enable_thinking
 
-        data = await self.post_json(self.resolve_url("chat/completions"), payload)
+        data = await self.post_json(
+            self.resolve_url("chat/completions"), payload, timeout=timeout_s
+        )
 
         choices = data.get("choices")
         if not isinstance(choices, list) or not choices:

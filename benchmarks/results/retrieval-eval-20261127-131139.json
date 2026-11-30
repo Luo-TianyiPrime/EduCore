@@ -1,0 +1,260 @@
+{
+  "dataset": "合成脚本自测（不作为验收）",
+  "generated_at": "2026-11-27T05:11:39+00:00",
+  "k_values": [
+    5,
+    10
+  ],
+  "effective_max_k": 10,
+  "query_count": 5,
+  "configs": {
+    "bm25": {
+      "status": "PASS",
+      "flags": {
+        "use_vector": false,
+        "use_bm25": true,
+        "use_reranker": false
+      },
+      "reasons": [],
+      "degraded": [
+        "评测模式：已关闭向量召回"
+      ],
+      "macro": {
+        "recall@5": 1.0,
+        "hit_rate@5": 1.0,
+        "ndcg@5": 1.0,
+        "recall@10": 1.0,
+        "hit_rate@10": 1.0,
+        "ndcg@10": 1.0,
+        "mrr": 1.0,
+        "latency_p50_ms": 5.7,
+        "latency_p95_ms": 559.6
+      },
+      "queries": [
+        {
+          "total_relevant": 1,
+          "recall@5": 1.0,
+          "hit_rate@5": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "hit_rate@10": 1.0,
+          "ndcg@10": 1.0,
+          "mrr": 1.0,
+          "matched": 1,
+          "id": "q10",
+          "query": "PAGEMARK10",
+          "latency_ms": 559.6,
+          "returned": 1,
+          "top_pages": [
+            {
+              "document": "synthetic-textbook",
+              "page": 10,
+              "chunk_id": "3666a063b70d44b1",
+              "score": 0.01639344262295082
+            }
+          ]
+        },
+        {
+          "total_relevant": 1,
+          "recall@5": 1.0,
+          "hit_rate@5": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "hit_rate@10": 1.0,
+          "ndcg@10": 1.0,
+          "mrr": 1.0,
+          "matched": 1,
+          "id": "q50",
+          "query": "PAGEMARK50",
+          "latency_ms": 5.7,
+          "returned": 1,
+          "top_pages": [
+            {
+              "document": "synthetic-textbook",
+              "page": 50,
+              "chunk_id": "bc0521b7e7fd47ac",
+              "score": 0.01639344262295082
+            }
+          ]
+        },
+        {
+          "total_relevant": 1,
+          "recall@5": 1.0,
+          "hit_rate@5": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "hit_rate@10": 1.0,
+          "ndcg@10": 1.0,
+          "mrr": 1.0,
+          "matched": 1,
+          "id": "q123",
+          "query": "PAGEMARK123",
+          "latency_ms": 3.1,
+          "returned": 1,
+          "top_pages": [
+            {
+              "document": "synthetic-textbook",
+              "page": 123,
+              "chunk_id": "1227555cd07749a5",
+              "score": 0.01639344262295082
+            }
+          ]
+        },
+        {
+          "total_relevant": 1,
+          "recall@5": 1.0,
+          "hit_rate@5": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "hit_rate@10": 1.0,
+          "ndcg@10": 1.0,
+          "mrr": 1.0,
+          "matched": 1,
+          "id": "q250",
+          "query": "PAGEMARK250",
+          "latency_ms": 6.2,
+          "returned": 1,
+          "top_pages": [
+            {
+              "document": "synthetic-textbook",
+              "page": 250,
+              "chunk_id": "ee77fb5af35f4390",
+              "score": 0.01639344262295082
+            }
+          ]
+        },
+        {
+          "total_relevant": 1,
+          "recall@5": 1.0,
+          "hit_rate@5": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "hit_rate@10": 1.0,
+          "ndcg@10": 1.0,
+          "mrr": 1.0,
+          "matched": 1,
+          "id": "q499",
+          "query": "PAGEMARK499",
+          "latency_ms": 5.6,
+          "returned": 1,
+          "top_pages": [
+            {
+              "document": "synthetic-textbook",
+              "page": 499,
+              "chunk_id": "28c1769a638f4bbb",
+              "score": 0.01639344262295082
+            }
+          ]
+        }
+      ]
+    },
+    "vector": {
+      "status": "BLOCKED",
+      "flags": {
+        "use_vector": true,
+        "use_bm25": false,
+        "use_reranker": false
+      },
+      "reasons": [
+        "所有查询均无向量候选：Embedding 或向量索引不可用"
+      ],
+      "degraded": [
+        "范围内没有可用的向量索引，本次仅使用关键词检索",
+        "评测模式：已关闭关键词召回"
+      ],
+      "macro": {
+        "recall@5": 0.0,
+        "hit_rate@5": 0.0,
+        "ndcg@5": 0.0,
+        "recall@10": 0.0,
+        "hit_rate@10": 0.0,
+        "ndcg@10": 0.0,
+        "mrr": 0.0,
+        "latency_p50_ms": 0.2,
+        "latency_p95_ms": 0.4
+      },
+      "queries": [
+        {
+          "total_relevant": 1,
+          "recall@5": 0.0,
+          "hit_rate@5": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "hit_rate@10": 0.0,
+          "ndcg@10": 0.0,
+          "mrr": 0.0,
+          "matched": 0,
+          "id": "q10",
+          "query": "PAGEMARK10",
+          "latency_ms": 0.3,
+          "returned": 0,
+          "top_pages": []
+        },
+        {
+          "total_relevant": 1,
+          "recall@5": 0.0,
+          "hit_rate@5": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "hit_rate@10": 0.0,
+          "ndcg@10": 0.0,
+          "mrr": 0.0,
+          "matched": 0,
+          "id": "q50",
+          "query": "PAGEMARK50",
+          "latency_ms": 0.4,
+          "returned": 0,
+          "top_pages": []
+        },
+        {
+          "total_relevant": 1,
+          "recall@5": 0.0,
+          "hit_rate@5": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "hit_rate@10": 0.0,
+          "ndcg@10": 0.0,
+          "mrr": 0.0,
+          "matched": 0,
+          "id": "q123",
+          "query": "PAGEMARK123",
+          "latency_ms": 0.2,
+          "returned": 0,
+          "top_pages": []
+        },
+        {
+          "total_relevant": 1,
+          "recall@5": 0.0,
+          "hit_rate@5": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "hit_rate@10": 0.0,
+          "ndcg@10": 0.0,
+          "mrr": 0.0,
+          "matched": 0,
+          "id": "q250",
+          "query": "PAGEMARK250",
+          "latency_ms": 0.2,
+          "returned": 0,
+          "top_pages": []
+        },
+        {
+          "total_relevant": 1,
+          "recall@5": 0.0,
+          "hit_rate@5": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "hit_rate@10": 0.0,
+          "ndcg@10": 0.0,
+          "mrr": 0.0,
+          "matched": 0,
+          "id": "q499",
+          "query": "PAGEMARK499",
+          "latency_ms": 0.1,
+          "returned": 0,
+          "top_pages": []
+        }
+      ]
+    }
+  }
+}

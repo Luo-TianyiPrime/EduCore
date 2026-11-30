@@ -81,7 +81,10 @@ class AgentRunner:
             instruction,
             deps=deps,
             usage_limits=UsageLimits(request_limit=self.max_steps),
-            model_settings={"temperature": 0.3, "max_tokens": 8000},
+            model_settings={
+                "temperature": 0.3,
+                "max_tokens": endpoint.output_budget(8000),
+            },
         )
         self._record_usage(endpoint, result, deps.task_id)
         return {

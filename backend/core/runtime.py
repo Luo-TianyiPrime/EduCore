@@ -42,6 +42,7 @@ class AppRuntime:
     retrieval: RetrievalService | None = None
     tasks_repo: TaskRepo | None = None
     events: EventBus | None = None
+    reading: FullReadEngine | None = None
     task_runner: TaskRunner | None = None
     artifacts: ArtifactService | None = None
 
@@ -103,6 +104,7 @@ class AppRuntime:
         )
         runtime.tasks_repo = tasks_repo
         runtime.events = events
+        runtime.reading = reading
         runtime.artifacts = ArtifactService(
             db=db,
             paths=paths,

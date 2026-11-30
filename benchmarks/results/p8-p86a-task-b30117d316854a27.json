@@ -1,0 +1,2533 @@
+{
+ "task": {
+  "id": "b30117d316854a27",
+  "kind": "agent",
+  "mode": "full",
+  "instruction": "请仅基于所提供的 3 本人教版教材（地理必修第一册、地理必修第二册、选择性必修1 自然地理基础）和 2 套天津高考地理真题（2022、2024 备用），生成“教学成果包（上）”：\n一、教学大纲：共 6 课时，每课时必须包含教学目标、重点、难点、内容顺序、教学活动、考核建议；开头明确写“总课时：6课时”；\n二、复习提纲：按自然地理、人文地理、区域发展组织，列出知识结构、易错点、典型题训练建议；\n三、资料限制：说明哪些内容无法从资料确认。\n要求：不编造资料之外的内容；没有官方依据处标注“AI 编制建议稿”；引用格式统一为“（《文档标题》第 N 页）”。",
+  "scope_json": "{\"document_ids\": [\"555b664b82f6440c\", \"3f7444329f9e4a28\", \"7bd712f1ec21403c\", \"ddf82a106e6a40ed\", \"88dff5c994d249c8\"], \"source_ids\": [], \"inputs\": [{\"document_id\": \"555b664b82f6440c\", \"version_id\": \"10debb4f40c940c1\", \"title\": \"地理必修第一册\", \"path\": \"<REPO_ROOT>\\\\test-data\\\\天津高考地理\\\\01_人教版教材\\\\地理必修第一册.pdf\", \"format\": \"pdf\", \"page_count\": 134}, {\"document_id\": \"3f7444329f9e4a28\", \"version_id\": \"293114c9f1944953\", \"title\": \"地理必修第二册\", \"path\": \"<REPO_ROOT>\\\\test-data\\\\天津高考地理\\\\01_人教版教材\\\\地理必修第二册.pdf\", \"format\": \"pdf\", \"page_count\": 134}, {\"document_id\": \"7bd712f1ec21403c\", \"version_id\": \"9f0138323e4c4bab\", \"title\": \"选择性必修1_自然地理基础\", \"path\": \"<REPO_ROOT>\\\\test-data\\\\天津高考地理\\\\01_人教版教材\\\\选择性必修1_自然地理基础.pdf\", \"format\": \"pdf\", \"page_count\": 106}, {\"document_id\": \"ddf82a106e6a40ed\", \"version_id\": \"e93f5915287548f1\", \"title\": \"2022天津地理\", \"path\": \"<REPO_ROOT>\\\\test-data\\\\天津高考地理\\\\03_历年真题\\\\2022天津地理.pdf\", \"format\": \"pdf\", \"page_count\": 9}, {\"document_id\": \"88dff5c994d249c8\", \"version_id\": \"ae73ad1d39a14a08\", \"title\": \"2024天津地理_试题及答案_备用\", \"path\": \"<REPO_ROOT>\\\\test-data\\\\天津高考地理\\\\03_历年真题\\\\2024天津地理_试题及答案_备用.pdf\", \"format\": \"pdf\", \"page_count\": 14}], \"mode_reason\": \"\"}",
+  "status": "completed",
+  "progress": 100.0,
+  "stage": "completed",
+  "total_batches": 11,
+  "done_batches": 11,
+  "failed_batches": 0,
+  "error": null,
+  "result_path": "<REPO_ROOT>\\.p8data\\tasks\\b30117d316854a27\\output\\draft.md",
+  "checkpoint_path": "<REPO_ROOT>\\.p8data\\tasks\\b30117d316854a27\\checkpoint.json",
+  "budget_usd": 10.0,
+  "cost_estimate": null,
+  "created_at": "2026-11-28T10:26:18+00:00",
+  "started_at": "2026-11-28T10:26:18+00:00",
+  "finished_at": "2026-11-28T10:47:38+00:00",
+  "updated_at": "2026-11-28T10:47:38+00:00",
+  "scope": {
+   "document_ids": [
+    "555b664b82f6440c",
+    "3f7444329f9e4a28",
+    "7bd712f1ec21403c",
+    "ddf82a106e6a40ed",
+    "88dff5c994d249c8"
+   ],
+   "source_ids": [],
+   "inputs": [
+    {
+     "document_id": "555b664b82f6440c",
+     "version_id": "10debb4f40c940c1",
+     "title": "地理必修第一册",
+     "path": "<REPO_ROOT>\\test-data\\天津高考地理\\01_人教版教材\\地理必修第一册.pdf",
+     "format": "pdf",
+     "page_count": 134
+    },
+    {
+     "document_id": "3f7444329f9e4a28",
+     "version_id": "293114c9f1944953",
+     "title": "地理必修第二册",
+     "path": "<REPO_ROOT>\\test-data\\天津高考地理\\01_人教版教材\\地理必修第二册.pdf",
+     "format": "pdf",
+     "page_count": 134
+    },
+    {
+     "document_id": "7bd712f1ec21403c",
+     "version_id": "9f0138323e4c4bab",
+     "title": "选择性必修1_自然地理基础",
+     "path": "<REPO_ROOT>\\test-data\\天津高考地理\\01_人教版教材\\选择性必修1_自然地理基础.pdf",
+     "format": "pdf",
+     "page_count": 106
+    },
+    {
+     "document_id": "ddf82a106e6a40ed",
+     "version_id": "e93f5915287548f1",
+     "title": "2022天津地理",
+     "path": "<REPO_ROOT>\\test-data\\天津高考地理\\03_历年真题\\2022天津地理.pdf",
+     "format": "pdf",
+     "page_count": 9
+    },
+    {
+     "document_id": "88dff5c994d249c8",
+     "version_id": "ae73ad1d39a14a08",
+     "title": "2024天津地理_试题及答案_备用",
+     "path": "<REPO_ROOT>\\test-data\\天津高考地理\\03_历年真题\\2024天津地理_试题及答案_备用.pdf",
+     "format": "pdf",
+     "page_count": 14
+    }
+   ],
+   "mode_reason": ""
+  }
+ },
+ "batches": [
+  {
+   "id": "66891c95945741bd",
+   "task_id": "b30117d316854a27",
+   "batch_index": 0,
+   "document_id": "555b664b82f6440c",
+   "label": "地理必修第一册 · 第 1 页",
+   "segments": [
+    {
+     "section_index": 0,
+     "block_start": 0,
+     "block_end": 8
+    },
+    {
+     "section_index": 1,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 2,
+     "block_start": 0,
+     "block_end": 7
+    },
+    {
+     "section_index": 3,
+     "block_start": 0,
+     "block_end": 8
+    },
+    {
+     "section_index": 4,
+     "block_start": 0,
+     "block_end": 8
+    },
+    {
+     "section_index": 5,
+     "block_start": 0,
+     "block_end": 4
+    },
+    {
+     "section_index": 6,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 7,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 8,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 9,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 10,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 11,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 12,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 13,
+     "block_start": 0,
+     "block_end": 7
+    },
+    {
+     "section_index": 14,
+     "block_start": 0,
+     "block_end": 8
+    },
+    {
+     "section_index": 15,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 16,
+     "block_start": 0,
+     "block_end": 11
+    },
+    {
+     "section_index": 17,
+     "block_start": 0,
+     "block_end": 8
+    },
+    {
+     "section_index": 18,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 19,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 20,
+     "block_start": 0,
+     "block_end": 7
+    },
+    {
+     "section_index": 21,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 22,
+     "block_start": 0,
+     "block_end": 7
+    },
+    {
+     "section_index": 23,
+     "block_start": 0,
+     "block_end": 9
+    },
+    {
+     "section_index": 24,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 25,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 26,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 27,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 28,
+     "block_start": 0,
+     "block_end": 7
+    },
+    {
+     "section_index": 29,
+     "block_start": 0,
+     "block_end": 9
+    },
+    {
+     "section_index": 30,
+     "block_start": 0,
+     "block_end": 7
+    },
+    {
+     "section_index": 31,
+     "block_start": 0,
+     "block_end": 4
+    },
+    {
+     "section_index": 32,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 33,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 34,
+     "block_start": 0,
+     "block_end": 12
+    },
+    {
+     "section_index": 35,
+     "block_start": 0,
+     "block_end": 10
+    },
+    {
+     "section_index": 36,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 37,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 38,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 39,
+     "block_start": 0,
+     "block_end": 11
+    },
+    {
+     "section_index": 40,
+     "block_start": 0,
+     "block_end": 3
+    },
+    {
+     "section_index": 41,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 42,
+     "block_start": 0,
+     "block_end": 10
+    },
+    {
+     "section_index": 43,
+     "block_start": 0,
+     "block_end": 6
+    }
+   ],
+   "page_start": 1,
+   "page_end": 44,
+   "status": "completed",
+   "input_tokens": 0,
+   "note_path": "<REPO_ROOT>\\.p8data\\tasks\\b30117d316854a27\\notes\\batch_0000.json",
+   "error": null,
+   "updated_at": "2026-11-28T10:27:24+00:00"
+  },
+  {
+   "id": "89a9d14fb2e24f0f",
+   "task_id": "b30117d316854a27",
+   "batch_index": 1,
+   "document_id": "555b664b82f6440c",
+   "label": "地理必修第一册 · 第 45 页",
+   "segments": [
+    {
+     "section_index": 44,
+     "block_start": 0,
+     "block_end": 10
+    },
+    {
+     "section_index": 45,
+     "block_start": 0,
+     "block_end": 4
+    },
+    {
+     "section_index": 46,
+     "block_start": 0,
+     "block_end": 8
+    },
+    {
+     "section_index": 47,
+     "block_start": 0,
+     "block_end": 14
+    },
+    {
+     "section_index": 48,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 49,
+     "block_start": 0,
+     "block_end": 4
+    },
+    {
+     "section_index": 50,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 51,
+     "block_start": 0,
+     "block_end": 10
+    },
+    {
+     "section_index": 52,
+     "block_start": 0,
+     "block_end": 8
+    },
+    {
+     "section_index": 53,
+     "block_start": 0,
+     "block_end": 7
+    },
+    {
+     "section_index": 54,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 55,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 56,
+     "block_start": 0,
+     "block_end": 7
+    },
+    {
+     "section_index": 57,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 58,
+     "block_start": 0,
+     "block_end": 9
+    },
+    {
+     "section_index": 59,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 60,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 61,
+     "block_start": 0,
+     "block_end": 8
+    },
+    {
+     "section_index": 62,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 63,
+     "block_start": 0,
+     "block_end": 7
+    },
+    {
+     "section_index": 64,
+     "block_start": 0,
+     "block_end": 8
+    },
+    {
+     "section_index": 65,
+     "block_start": 0,
+     "block_end": 4
+    },
+    {
+     "section_index": 66,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 67,
+     "block_start": 0,
+     "block_end": 8
+    },
+    {
+     "section_index": 68,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 69,
+     "block_start": 0,
+     "block_end": 4
+    },
+    {
+     "section_index": 70,
+     "block_start": 0,
+     "block_end": 7
+    },
+    {
+     "section_index": 71,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 72,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 73,
+     "block_start": 0,
+     "block_end": 7
+    },
+    {
+     "section_index": 74,
+     "block_start": 0,
+     "block_end": 4
+    },
+    {
+     "section_index": 75,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 76,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 77,
+     "block_start": 0,
+     "block_end": 7
+    },
+    {
+     "section_index": 78,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 79,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 80,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 81,
+     "block_start": 0,
+     "block_end": 4
+    },
+    {
+     "section_index": 82,
+     "block_start": 0,
+     "block_end": 9
+    },
+    {
+     "section_index": 83,
+     "block_start": 0,
+     "block_end": 9
+    },
+    {
+     "section_index": 84,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 85,
+     "block_start": 0,
+     "block_end": 4
+    },
+    {
+     "section_index": 86,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 87,
+     "block_start": 0,
+     "block_end": 10
+    },
+    {
+     "section_index": 88,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 89,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 90,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 91,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 92,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 93,
+     "block_start": 0,
+     "block_end": 4
+    },
+    {
+     "section_index": 94,
+     "block_start": 0,
+     "block_end": 9
+    }
+   ],
+   "page_start": 45,
+   "page_end": 95,
+   "status": "completed",
+   "input_tokens": 0,
+   "note_path": "<REPO_ROOT>\\.p8data\\tasks\\b30117d316854a27\\notes\\batch_0001.json",
+   "error": null,
+   "updated_at": "2026-11-28T10:28:39+00:00"
+  },
+  {
+   "id": "df0a904e918e4d3b",
+   "task_id": "b30117d316854a27",
+   "batch_index": 2,
+   "document_id": "555b664b82f6440c",
+   "label": "地理必修第一册 · 第 96 页",
+   "segments": [
+    {
+     "section_index": 95,
+     "block_start": 0,
+     "block_end": 4
+    },
+    {
+     "section_index": 96,
+     "block_start": 0,
+     "block_end": 8
+    },
+    {
+     "section_index": 97,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 98,
+     "block_start": 0,
+     "block_end": 11
+    },
+    {
+     "section_index": 99,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 100,
+     "block_start": 0,
+     "block_end": 9
+    },
+    {
+     "section_index": 101,
+     "block_start": 0,
+     "block_end": 9
+    },
+    {
+     "section_index": 102,
+     "block_start": 0,
+     "block_end": 10
+    },
+    {
+     "section_index": 103,
+     "block_start": 0,
+     "block_end": 4
+    },
+    {
+     "section_index": 104,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 105,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 106,
+     "block_start": 0,
+     "block_end": 7
+    },
+    {
+     "section_index": 107,
+     "block_start": 0,
+     "block_end": 8
+    },
+    {
+     "section_index": 108,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 109,
+     "block_start": 0,
+     "block_end": 7
+    },
+    {
+     "section_index": 110,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 111,
+     "block_start": 0,
+     "block_end": 8
+    },
+    {
+     "section_index": 112,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 113,
+     "block_start": 0,
+     "block_end": 9
+    },
+    {
+     "section_index": 114,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 115,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 116,
+     "block_start": 0,
+     "block_end": 17
+    },
+    {
+     "section_index": 117,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 118,
+     "block_start": 0,
+     "block_end": 8
+    },
+    {
+     "section_index": 119,
+     "block_start": 0,
+     "block_end": 9
+    },
+    {
+     "section_index": 120,
+     "block_start": 0,
+     "block_end": 4
+    },
+    {
+     "section_index": 121,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 122,
+     "block_start": 0,
+     "block_end": 7
+    },
+    {
+     "section_index": 123,
+     "block_start": 0,
+     "block_end": 8
+    },
+    {
+     "section_index": 124,
+     "block_start": 0,
+     "block_end": 14
+    },
+    {
+     "section_index": 125,
+     "block_start": 0,
+     "block_end": 10
+    },
+    {
+     "section_index": 126,
+     "block_start": 0,
+     "block_end": 3
+    },
+    {
+     "section_index": 127,
+     "block_start": 0,
+     "block_end": 2
+    },
+    {
+     "section_index": 128,
+     "block_start": 0,
+     "block_end": 2
+    },
+    {
+     "section_index": 129,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 130,
+     "block_start": 0,
+     "block_end": 3
+    },
+    {
+     "section_index": 131,
+     "block_start": 0,
+     "block_end": 1
+    },
+    {
+     "section_index": 132,
+     "block_start": 0,
+     "block_end": 1
+    },
+    {
+     "section_index": 133,
+     "block_start": 0,
+     "block_end": 7
+    }
+   ],
+   "page_start": 96,
+   "page_end": 134,
+   "status": "completed",
+   "input_tokens": 0,
+   "note_path": "<REPO_ROOT>\\.p8data\\tasks\\b30117d316854a27\\notes\\batch_0002.json",
+   "error": null,
+   "updated_at": "2026-11-28T10:29:55+00:00"
+  },
+  {
+   "id": "30a84aa90cd94f0b",
+   "task_id": "b30117d316854a27",
+   "batch_index": 3,
+   "document_id": "3f7444329f9e4a28",
+   "label": "地理必修第二册 · 第 1 页",
+   "segments": [
+    {
+     "section_index": 0,
+     "block_start": 0,
+     "block_end": 7
+    },
+    {
+     "section_index": 1,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 2,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 3,
+     "block_start": 0,
+     "block_end": 8
+    },
+    {
+     "section_index": 4,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 5,
+     "block_start": 0,
+     "block_end": 4
+    },
+    {
+     "section_index": 6,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 7,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 8,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 9,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 10,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 11,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 12,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 13,
+     "block_start": 0,
+     "block_end": 10
+    },
+    {
+     "section_index": 14,
+     "block_start": 0,
+     "block_end": 9
+    },
+    {
+     "section_index": 15,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 16,
+     "block_start": 0,
+     "block_end": 7
+    },
+    {
+     "section_index": 17,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 18,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 19,
+     "block_start": 0,
+     "block_end": 7
+    },
+    {
+     "section_index": 20,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 21,
+     "block_start": 0,
+     "block_end": 4
+    },
+    {
+     "section_index": 22,
+     "block_start": 0,
+     "block_end": 4
+    },
+    {
+     "section_index": 23,
+     "block_start": 0,
+     "block_end": 3
+    },
+    {
+     "section_index": 24,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 25,
+     "block_start": 0,
+     "block_end": 8
+    },
+    {
+     "section_index": 26,
+     "block_start": 0,
+     "block_end": 7
+    },
+    {
+     "section_index": 27,
+     "block_start": 0,
+     "block_end": 4
+    },
+    {
+     "section_index": 28,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 29,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 30,
+     "block_start": 0,
+     "block_end": 8
+    },
+    {
+     "section_index": 31,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 32,
+     "block_start": 0,
+     "block_end": 2
+    },
+    {
+     "section_index": 33,
+     "block_start": 0,
+     "block_end": 4
+    },
+    {
+     "section_index": 34,
+     "block_start": 0,
+     "block_end": 7
+    },
+    {
+     "section_index": 35,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 36,
+     "block_start": 0,
+     "block_end": 3
+    },
+    {
+     "section_index": 37,
+     "block_start": 0,
+     "block_end": 4
+    },
+    {
+     "section_index": 38,
+     "block_start": 0,
+     "block_end": 10
+    },
+    {
+     "section_index": 39,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 40,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 41,
+     "block_start": 0,
+     "block_end": 9
+    },
+    {
+     "section_index": 42,
+     "block_start": 0,
+     "block_end": 4
+    },
+    {
+     "section_index": 43,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 44,
+     "block_start": 0,
+     "block_end": 13
+    },
+    {
+     "section_index": 45,
+     "block_start": 0,
+     "block_end": 7
+    },
+    {
+     "section_index": 46,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 47,
+     "block_start": 0,
+     "block_end": 7
+    },
+    {
+     "section_index": 48,
+     "block_start": 0,
+     "block_end": 4
+    },
+    {
+     "section_index": 49,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 50,
+     "block_start": 0,
+     "block_end": 7
+    },
+    {
+     "section_index": 51,
+     "block_start": 0,
+     "block_end": 6
+    }
+   ],
+   "page_start": 1,
+   "page_end": 52,
+   "status": "completed",
+   "input_tokens": 0,
+   "note_path": "<REPO_ROOT>\\.p8data\\tasks\\b30117d316854a27\\notes\\batch_0003.json",
+   "error": null,
+   "updated_at": "2026-11-28T10:35:26+00:00"
+  },
+  {
+   "id": "fa01eea107414674",
+   "task_id": "b30117d316854a27",
+   "batch_index": 4,
+   "document_id": "3f7444329f9e4a28",
+   "label": "地理必修第二册 · 第 53 页",
+   "segments": [
+    {
+     "section_index": 52,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 53,
+     "block_start": 0,
+     "block_end": 7
+    },
+    {
+     "section_index": 54,
+     "block_start": 0,
+     "block_end": 3
+    },
+    {
+     "section_index": 55,
+     "block_start": 0,
+     "block_end": 9
+    },
+    {
+     "section_index": 56,
+     "block_start": 0,
+     "block_end": 10
+    },
+    {
+     "section_index": 57,
+     "block_start": 0,
+     "block_end": 4
+    },
+    {
+     "section_index": 58,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 59,
+     "block_start": 0,
+     "block_end": 8
+    },
+    {
+     "section_index": 60,
+     "block_start": 0,
+     "block_end": 3
+    },
+    {
+     "section_index": 61,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 62,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 63,
+     "block_start": 0,
+     "block_end": 4
+    },
+    {
+     "section_index": 64,
+     "block_start": 0,
+     "block_end": 4
+    },
+    {
+     "section_index": 65,
+     "block_start": 0,
+     "block_end": 7
+    },
+    {
+     "section_index": 66,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 67,
+     "block_start": 0,
+     "block_end": 11
+    },
+    {
+     "section_index": 68,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 69,
+     "block_start": 0,
+     "block_end": 2
+    },
+    {
+     "section_index": 70,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 71,
+     "block_start": 0,
+     "block_end": 12
+    },
+    {
+     "section_index": 72,
+     "block_start": 0,
+     "block_end": 3
+    },
+    {
+     "section_index": 73,
+     "block_start": 0,
+     "block_end": 9
+    },
+    {
+     "section_index": 74,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 75,
+     "block_start": 0,
+     "block_end": 7
+    },
+    {
+     "section_index": 76,
+     "block_start": 0,
+     "block_end": 4
+    },
+    {
+     "section_index": 77,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 78,
+     "block_start": 0,
+     "block_end": 10
+    },
+    {
+     "section_index": 79,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 80,
+     "block_start": 0,
+     "block_end": 9
+    },
+    {
+     "section_index": 81,
+     "block_start": 0,
+     "block_end": 9
+    },
+    {
+     "section_index": 82,
+     "block_start": 0,
+     "block_end": 9
+    },
+    {
+     "section_index": 83,
+     "block_start": 0,
+     "block_end": 4
+    },
+    {
+     "section_index": 84,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 85,
+     "block_start": 0,
+     "block_end": 8
+    },
+    {
+     "section_index": 86,
+     "block_start": 0,
+     "block_end": 4
+    },
+    {
+     "section_index": 87,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 88,
+     "block_start": 0,
+     "block_end": 3
+    },
+    {
+     "section_index": 89,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 90,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 91,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 92,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 93,
+     "block_start": 0,
+     "block_end": 4
+    },
+    {
+     "section_index": 94,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 95,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 96,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 97,
+     "block_start": 0,
+     "block_end": 9
+    },
+    {
+     "section_index": 98,
+     "block_start": 0,
+     "block_end": 9
+    },
+    {
+     "section_index": 99,
+     "block_start": 0,
+     "block_end": 3
+    }
+   ],
+   "page_start": 53,
+   "page_end": 100,
+   "status": "completed",
+   "input_tokens": 0,
+   "note_path": "<REPO_ROOT>\\.p8data\\tasks\\b30117d316854a27\\notes\\batch_0004.json",
+   "error": null,
+   "updated_at": "2026-11-28T10:36:14+00:00"
+  },
+  {
+   "id": "c4fc1bdefbdf44f3",
+   "task_id": "b30117d316854a27",
+   "batch_index": 5,
+   "document_id": "3f7444329f9e4a28",
+   "label": "地理必修第二册 · 第 101 页",
+   "segments": [
+    {
+     "section_index": 100,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 101,
+     "block_start": 0,
+     "block_end": 3
+    },
+    {
+     "section_index": 102,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 103,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 104,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 105,
+     "block_start": 0,
+     "block_end": 8
+    },
+    {
+     "section_index": 106,
+     "block_start": 0,
+     "block_end": 9
+    },
+    {
+     "section_index": 107,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 108,
+     "block_start": 0,
+     "block_end": 8
+    },
+    {
+     "section_index": 109,
+     "block_start": 0,
+     "block_end": 7
+    },
+    {
+     "section_index": 110,
+     "block_start": 0,
+     "block_end": 12
+    },
+    {
+     "section_index": 111,
+     "block_start": 0,
+     "block_end": 9
+    },
+    {
+     "section_index": 112,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 113,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 114,
+     "block_start": 0,
+     "block_end": 4
+    },
+    {
+     "section_index": 115,
+     "block_start": 0,
+     "block_end": 9
+    },
+    {
+     "section_index": 116,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 117,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 118,
+     "block_start": 0,
+     "block_end": 3
+    },
+    {
+     "section_index": 119,
+     "block_start": 0,
+     "block_end": 4
+    },
+    {
+     "section_index": 120,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 121,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 122,
+     "block_start": 0,
+     "block_end": 4
+    },
+    {
+     "section_index": 123,
+     "block_start": 0,
+     "block_end": 4
+    },
+    {
+     "section_index": 124,
+     "block_start": 0,
+     "block_end": 8
+    },
+    {
+     "section_index": 125,
+     "block_start": 0,
+     "block_end": 10
+    },
+    {
+     "section_index": 126,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 127,
+     "block_start": 0,
+     "block_end": 3
+    },
+    {
+     "section_index": 128,
+     "block_start": 0,
+     "block_end": 3
+    },
+    {
+     "section_index": 129,
+     "block_start": 0,
+     "block_end": 4
+    },
+    {
+     "section_index": 130,
+     "block_start": 0,
+     "block_end": 2
+    },
+    {
+     "section_index": 133,
+     "block_start": 0,
+     "block_end": 7
+    }
+   ],
+   "page_start": 101,
+   "page_end": 134,
+   "status": "completed",
+   "input_tokens": 0,
+   "note_path": "<REPO_ROOT>\\.p8data\\tasks\\b30117d316854a27\\notes\\batch_0005.json",
+   "error": null,
+   "updated_at": "2026-11-28T10:36:58+00:00"
+  },
+  {
+   "id": "1dea4e1efec64067",
+   "task_id": "b30117d316854a27",
+   "batch_index": 6,
+   "document_id": "7bd712f1ec21403c",
+   "label": "选择性必修1_自然地理基础 · 第 1 页",
+   "segments": [
+    {
+     "section_index": 0,
+     "block_start": 0,
+     "block_end": 8
+    },
+    {
+     "section_index": 1,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 2,
+     "block_start": 0,
+     "block_end": 7
+    },
+    {
+     "section_index": 3,
+     "block_start": 0,
+     "block_end": 8
+    },
+    {
+     "section_index": 4,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 5,
+     "block_start": 0,
+     "block_end": 4
+    },
+    {
+     "section_index": 6,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 7,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 8,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 9,
+     "block_start": 0,
+     "block_end": 8
+    },
+    {
+     "section_index": 10,
+     "block_start": 0,
+     "block_end": 8
+    },
+    {
+     "section_index": 11,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 12,
+     "block_start": 0,
+     "block_end": 4
+    },
+    {
+     "section_index": 13,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 14,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 15,
+     "block_start": 0,
+     "block_end": 3
+    },
+    {
+     "section_index": 16,
+     "block_start": 0,
+     "block_end": 8
+    },
+    {
+     "section_index": 17,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 18,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 19,
+     "block_start": 0,
+     "block_end": 8
+    },
+    {
+     "section_index": 20,
+     "block_start": 0,
+     "block_end": 9
+    },
+    {
+     "section_index": 21,
+     "block_start": 0,
+     "block_end": 4
+    },
+    {
+     "section_index": 22,
+     "block_start": 0,
+     "block_end": 8
+    },
+    {
+     "section_index": 23,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 24,
+     "block_start": 0,
+     "block_end": 7
+    },
+    {
+     "section_index": 25,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 26,
+     "block_start": 0,
+     "block_end": 7
+    },
+    {
+     "section_index": 27,
+     "block_start": 0,
+     "block_end": 7
+    },
+    {
+     "section_index": 28,
+     "block_start": 0,
+     "block_end": 4
+    },
+    {
+     "section_index": 29,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 30,
+     "block_start": 0,
+     "block_end": 7
+    },
+    {
+     "section_index": 31,
+     "block_start": 0,
+     "block_end": 8
+    },
+    {
+     "section_index": 32,
+     "block_start": 0,
+     "block_end": 7
+    },
+    {
+     "section_index": 33,
+     "block_start": 0,
+     "block_end": 4
+    },
+    {
+     "section_index": 34,
+     "block_start": 0,
+     "block_end": 10
+    },
+    {
+     "section_index": 35,
+     "block_start": 0,
+     "block_end": 3
+    },
+    {
+     "section_index": 36,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 37,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 38,
+     "block_start": 0,
+     "block_end": 8
+    },
+    {
+     "section_index": 39,
+     "block_start": 0,
+     "block_end": 4
+    },
+    {
+     "section_index": 40,
+     "block_start": 0,
+     "block_end": 8
+    },
+    {
+     "section_index": 41,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 42,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 43,
+     "block_start": 0,
+     "block_end": 8
+    }
+   ],
+   "page_start": 1,
+   "page_end": 44,
+   "status": "completed",
+   "input_tokens": 0,
+   "note_path": "<REPO_ROOT>\\.p8data\\tasks\\b30117d316854a27\\notes\\batch_0006.json",
+   "error": null,
+   "updated_at": "2026-11-28T10:39:00+00:00"
+  },
+  {
+   "id": "e0c934c8c36043e3",
+   "task_id": "b30117d316854a27",
+   "batch_index": 7,
+   "document_id": "7bd712f1ec21403c",
+   "label": "选择性必修1_自然地理基础 · 第 45 页",
+   "segments": [
+    {
+     "section_index": 44,
+     "block_start": 0,
+     "block_end": 9
+    },
+    {
+     "section_index": 45,
+     "block_start": 0,
+     "block_end": 4
+    },
+    {
+     "section_index": 46,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 47,
+     "block_start": 0,
+     "block_end": 8
+    },
+    {
+     "section_index": 48,
+     "block_start": 0,
+     "block_end": 7
+    },
+    {
+     "section_index": 49,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 50,
+     "block_start": 0,
+     "block_end": 7
+    },
+    {
+     "section_index": 51,
+     "block_start": 0,
+     "block_end": 10
+    },
+    {
+     "section_index": 52,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 53,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 54,
+     "block_start": 0,
+     "block_end": 8
+    },
+    {
+     "section_index": 55,
+     "block_start": 0,
+     "block_end": 12
+    },
+    {
+     "section_index": 56,
+     "block_start": 0,
+     "block_end": 10
+    },
+    {
+     "section_index": 57,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 58,
+     "block_start": 0,
+     "block_end": 9
+    },
+    {
+     "section_index": 59,
+     "block_start": 0,
+     "block_end": 9
+    },
+    {
+     "section_index": 60,
+     "block_start": 0,
+     "block_end": 10
+    },
+    {
+     "section_index": 61,
+     "block_start": 0,
+     "block_end": 8
+    },
+    {
+     "section_index": 62,
+     "block_start": 0,
+     "block_end": 4
+    },
+    {
+     "section_index": 63,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 64,
+     "block_start": 0,
+     "block_end": 3
+    },
+    {
+     "section_index": 65,
+     "block_start": 0,
+     "block_end": 8
+    },
+    {
+     "section_index": 66,
+     "block_start": 0,
+     "block_end": 10
+    },
+    {
+     "section_index": 67,
+     "block_start": 0,
+     "block_end": 4
+    },
+    {
+     "section_index": 68,
+     "block_start": 0,
+     "block_end": 8
+    },
+    {
+     "section_index": 69,
+     "block_start": 0,
+     "block_end": 7
+    },
+    {
+     "section_index": 70,
+     "block_start": 0,
+     "block_end": 7
+    },
+    {
+     "section_index": 71,
+     "block_start": 0,
+     "block_end": 10
+    },
+    {
+     "section_index": 72,
+     "block_start": 0,
+     "block_end": 10
+    },
+    {
+     "section_index": 73,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 74,
+     "block_start": 0,
+     "block_end": 7
+    },
+    {
+     "section_index": 75,
+     "block_start": 0,
+     "block_end": 10
+    },
+    {
+     "section_index": 76,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 77,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 78,
+     "block_start": 0,
+     "block_end": 4
+    },
+    {
+     "section_index": 79,
+     "block_start": 0,
+     "block_end": 12
+    }
+   ],
+   "page_start": 45,
+   "page_end": 80,
+   "status": "completed",
+   "input_tokens": 0,
+   "note_path": "<REPO_ROOT>\\.p8data\\tasks\\b30117d316854a27\\notes\\batch_0007.json",
+   "error": null,
+   "updated_at": "2026-11-28T10:40:15+00:00"
+  },
+  {
+   "id": "c207b94398d44456",
+   "task_id": "b30117d316854a27",
+   "batch_index": 8,
+   "document_id": "7bd712f1ec21403c",
+   "label": "选择性必修1_自然地理基础 · 第 81 页",
+   "segments": [
+    {
+     "section_index": 80,
+     "block_start": 0,
+     "block_end": 4
+    },
+    {
+     "section_index": 81,
+     "block_start": 0,
+     "block_end": 9
+    },
+    {
+     "section_index": 82,
+     "block_start": 0,
+     "block_end": 9
+    },
+    {
+     "section_index": 83,
+     "block_start": 0,
+     "block_end": 4
+    },
+    {
+     "section_index": 84,
+     "block_start": 0,
+     "block_end": 8
+    },
+    {
+     "section_index": 85,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 86,
+     "block_start": 0,
+     "block_end": 10
+    },
+    {
+     "section_index": 87,
+     "block_start": 0,
+     "block_end": 11
+    },
+    {
+     "section_index": 88,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 89,
+     "block_start": 0,
+     "block_end": 9
+    },
+    {
+     "section_index": 90,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 91,
+     "block_start": 0,
+     "block_end": 10
+    },
+    {
+     "section_index": 92,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 93,
+     "block_start": 0,
+     "block_end": 8
+    },
+    {
+     "section_index": 94,
+     "block_start": 0,
+     "block_end": 7
+    },
+    {
+     "section_index": 95,
+     "block_start": 0,
+     "block_end": 3
+    },
+    {
+     "section_index": 96,
+     "block_start": 0,
+     "block_end": 8
+    },
+    {
+     "section_index": 97,
+     "block_start": 0,
+     "block_end": 7
+    },
+    {
+     "section_index": 98,
+     "block_start": 0,
+     "block_end": 3
+    },
+    {
+     "section_index": 99,
+     "block_start": 0,
+     "block_end": 2
+    },
+    {
+     "section_index": 100,
+     "block_start": 0,
+     "block_end": 2
+    },
+    {
+     "section_index": 101,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 102,
+     "block_start": 0,
+     "block_end": 2
+    },
+    {
+     "section_index": 103,
+     "block_start": 0,
+     "block_end": 1
+    },
+    {
+     "section_index": 104,
+     "block_start": 0,
+     "block_end": 1
+    },
+    {
+     "section_index": 105,
+     "block_start": 0,
+     "block_end": 7
+    }
+   ],
+   "page_start": 81,
+   "page_end": 106,
+   "status": "completed",
+   "input_tokens": 0,
+   "note_path": "<REPO_ROOT>\\.p8data\\tasks\\b30117d316854a27\\notes\\batch_0008.json",
+   "error": null,
+   "updated_at": "2026-11-28T10:41:39+00:00"
+  },
+  {
+   "id": "fb6b64292e234f72",
+   "task_id": "b30117d316854a27",
+   "batch_index": 9,
+   "document_id": "ddf82a106e6a40ed",
+   "label": "2022天津地理 · 第 1 页",
+   "segments": [
+    {
+     "section_index": 0,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 1,
+     "block_start": 0,
+     "block_end": 4
+    },
+    {
+     "section_index": 2,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 3,
+     "block_start": 0,
+     "block_end": 4
+    },
+    {
+     "section_index": 4,
+     "block_start": 0,
+     "block_end": 6
+    },
+    {
+     "section_index": 5,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 6,
+     "block_start": 0,
+     "block_end": 5
+    },
+    {
+     "section_index": 7,
+     "block_start": 0,
+     "block_end": 2
+    },
+    {
+     "section_index": 8,
+     "block_start": 0,
+     "block_end": 1
+    }
+   ],
+   "page_start": 1,
+   "page_end": 9,
+   "status": "completed",
+   "input_tokens": 0,
+   "note_path": "<REPO_ROOT>\\.p8data\\tasks\\b30117d316854a27\\notes\\batch_0009.json",
+   "error": null,
+   "updated_at": "2026-11-28T10:43:03+00:00"
+  },
+  {
+   "id": "d7eb51a4528f4514",
+   "task_id": "b30117d316854a27",
+   "batch_index": 10,
+   "document_id": "88dff5c994d249c8",
+   "label": "2024天津地理_试题及答案_备用 · 京考",
+   "segments": [
+    {
+     "section_index": 0,
+     "block_start": 0,
+     "block_end": 51
+    },
+    {
+     "section_index": 1,
+     "block_start": 0,
+     "block_end": 19
+    }
+   ],
+   "page_start": 1,
+   "page_end": 14,
+   "status": "completed",
+   "input_tokens": 0,
+   "note_path": "<REPO_ROOT>\\.p8data\\tasks\\b30117d316854a27\\notes\\batch_0010.json",
+   "error": null,
+   "updated_at": "2026-11-28T10:44:52+00:00"
+  }
+ ],
+ "events": [
+  {
+   "id": 25,
+   "task_id": "b30117d316854a27",
+   "type": "status",
+   "payload": {
+    "status": "queued",
+    "mode": "full",
+    "reason": ""
+   },
+   "created_at": "2026-11-28T10:26:18+00:00"
+  },
+  {
+   "id": 26,
+   "task_id": "b30117d316854a27",
+   "type": "status",
+   "payload": {
+    "status": "running",
+    "stage": "preparing"
+   },
+   "created_at": "2026-11-28T10:26:18+00:00"
+  },
+  {
+   "id": 27,
+   "task_id": "b30117d316854a27",
+   "type": "stage",
+   "payload": {
+    "stage": "reading",
+    "total_batches": 11
+   },
+   "created_at": "2026-11-28T10:26:18+00:00"
+  },
+  {
+   "id": 28,
+   "task_id": "b30117d316854a27",
+   "type": "batch",
+   "payload": {
+    "batch_index": 0,
+    "total": 11,
+    "status": "running",
+    "label": "地理必修第一册 · 第 1 页"
+   },
+   "created_at": "2026-11-28T10:26:18+00:00"
+  },
+  {
+   "id": 29,
+   "task_id": "b30117d316854a27",
+   "type": "progress",
+   "payload": {
+    "done_batches": 1,
+    "failed_batches": 0,
+    "total_batches": 11,
+    "progress": 12.3,
+    "last_batch_ms": 66103
+   },
+   "created_at": "2026-11-28T10:27:24+00:00"
+  },
+  {
+   "id": 30,
+   "task_id": "b30117d316854a27",
+   "type": "batch",
+   "payload": {
+    "batch_index": 1,
+    "total": 11,
+    "status": "running",
+    "label": "地理必修第一册 · 第 45 页"
+   },
+   "created_at": "2026-11-28T10:27:24+00:00"
+  },
+  {
+   "id": 31,
+   "task_id": "b30117d316854a27",
+   "type": "progress",
+   "payload": {
+    "done_batches": 2,
+    "failed_batches": 0,
+    "total_batches": 11,
+    "progress": 19.5,
+    "last_batch_ms": 74892
+   },
+   "created_at": "2026-11-28T10:28:39+00:00"
+  },
+  {
+   "id": 32,
+   "task_id": "b30117d316854a27",
+   "type": "batch",
+   "payload": {
+    "batch_index": 2,
+    "total": 11,
+    "status": "running",
+    "label": "地理必修第一册 · 第 96 页"
+   },
+   "created_at": "2026-11-28T10:28:39+00:00"
+  },
+  {
+   "id": 33,
+   "task_id": "b30117d316854a27",
+   "type": "progress",
+   "payload": {
+    "done_batches": 3,
+    "failed_batches": 0,
+    "total_batches": 11,
+    "progress": 26.8,
+    "last_batch_ms": 75996
+   },
+   "created_at": "2026-11-28T10:29:55+00:00"
+  },
+  {
+   "id": 34,
+   "task_id": "b30117d316854a27",
+   "type": "batch",
+   "payload": {
+    "batch_index": 3,
+    "total": 11,
+    "status": "running",
+    "label": "地理必修第二册 · 第 1 页"
+   },
+   "created_at": "2026-11-28T10:29:55+00:00"
+  },
+  {
+   "id": 35,
+   "task_id": "b30117d316854a27",
+   "type": "progress",
+   "payload": {
+    "done_batches": 4,
+    "failed_batches": 0,
+    "total_batches": 11,
+    "progress": 34.1,
+    "last_batch_ms": 331759
+   },
+   "created_at": "2026-11-28T10:35:26+00:00"
+  },
+  {
+   "id": 36,
+   "task_id": "b30117d316854a27",
+   "type": "batch",
+   "payload": {
+    "batch_index": 4,
+    "total": 11,
+    "status": "running",
+    "label": "地理必修第二册 · 第 53 页"
+   },
+   "created_at": "2026-11-28T10:35:26+00:00"
+  },
+  {
+   "id": 37,
+   "task_id": "b30117d316854a27",
+   "type": "progress",
+   "payload": {
+    "done_batches": 5,
+    "failed_batches": 0,
+    "total_batches": 11,
+    "progress": 41.4,
+    "last_batch_ms": 47969
+   },
+   "created_at": "2026-11-28T10:36:14+00:00"
+  },
+  {
+   "id": 38,
+   "task_id": "b30117d316854a27",
+   "type": "batch",
+   "payload": {
+    "batch_index": 5,
+    "total": 11,
+    "status": "running",
+    "label": "地理必修第二册 · 第 101 页"
+   },
+   "created_at": "2026-11-28T10:36:14+00:00"
+  },
+  {
+   "id": 39,
+   "task_id": "b30117d316854a27",
+   "type": "progress",
+   "payload": {
+    "done_batches": 6,
+    "failed_batches": 0,
+    "total_batches": 11,
+    "progress": 48.6,
+    "last_batch_ms": 43142
+   },
+   "created_at": "2026-11-28T10:36:58+00:00"
+  },
+  {
+   "id": 40,
+   "task_id": "b30117d316854a27",
+   "type": "batch",
+   "payload": {
+    "batch_index": 6,
+    "total": 11,
+    "status": "running",
+    "label": "选择性必修1_自然地理基础 · 第 1 页"
+   },
+   "created_at": "2026-11-28T10:36:58+00:00"
+  },
+  {
+   "id": 41,
+   "task_id": "b30117d316854a27",
+   "type": "progress",
+   "payload": {
+    "done_batches": 7,
+    "failed_batches": 0,
+    "total_batches": 11,
+    "progress": 55.9,
+    "last_batch_ms": 122137
+   },
+   "created_at": "2026-11-28T10:39:00+00:00"
+  },
+  {
+   "id": 42,
+   "task_id": "b30117d316854a27",
+   "type": "batch",
+   "payload": {
+    "batch_index": 7,
+    "total": 11,
+    "status": "running",
+    "label": "选择性必修1_自然地理基础 · 第 45 页"
+   },
+   "created_at": "2026-11-28T10:39:00+00:00"
+  },
+  {
+   "id": 43,
+   "task_id": "b30117d316854a27",
+   "type": "progress",
+   "payload": {
+    "done_batches": 8,
+    "failed_batches": 0,
+    "total_batches": 11,
+    "progress": 63.2,
+    "last_batch_ms": 75604
+   },
+   "created_at": "2026-11-28T10:40:15+00:00"
+  },
+  {
+   "id": 44,
+   "task_id": "b30117d316854a27",
+   "type": "batch",
+   "payload": {
+    "batch_index": 8,
+    "total": 11,
+    "status": "running",
+    "label": "选择性必修1_自然地理基础 · 第 81 页"
+   },
+   "created_at": "2026-11-28T10:40:15+00:00"
+  },
+  {
+   "id": 45,
+   "task_id": "b30117d316854a27",
+   "type": "progress",
+   "payload": {
+    "done_batches": 9,
+    "failed_batches": 0,
+    "total_batches": 11,
+    "progress": 70.5,
+    "last_batch_ms": 83635
+   },
+   "created_at": "2026-11-28T10:41:39+00:00"
+  },
+  {
+   "id": 46,
+   "task_id": "b30117d316854a27",
+   "type": "batch",
+   "payload": {
+    "batch_index": 9,
+    "total": 11,
+    "status": "running",
+    "label": "2022天津地理 · 第 1 页"
+   },
+   "created_at": "2026-11-28T10:41:39+00:00"
+  },
+  {
+   "id": 47,
+   "task_id": "b30117d316854a27",
+   "type": "progress",
+   "payload": {
+    "done_batches": 10,
+    "failed_batches": 0,
+    "total_batches": 11,
+    "progress": 77.7,
+    "last_batch_ms": 84360
+   },
+   "created_at": "2026-11-28T10:43:03+00:00"
+  },
+  {
+   "id": 48,
+   "task_id": "b30117d316854a27",
+   "type": "batch",
+   "payload": {
+    "batch_index": 10,
+    "total": 11,
+    "status": "running",
+    "label": "2024天津地理_试题及答案_备用 · 京考"
+   },
+   "created_at": "2026-11-28T10:43:03+00:00"
+  },
+  {
+   "id": 49,
+   "task_id": "b30117d316854a27",
+   "type": "progress",
+   "payload": {
+    "done_batches": 11,
+    "failed_batches": 0,
+    "total_batches": 11,
+    "progress": 85.0,
+    "last_batch_ms": 109204
+   },
+   "created_at": "2026-11-28T10:44:52+00:00"
+  },
+  {
+   "id": 50,
+   "task_id": "b30117d316854a27",
+   "type": "stage",
+   "payload": {
+    "stage": "synthesis"
+   },
+   "created_at": "2026-11-28T10:44:52+00:00"
+  },
+  {
+   "id": 51,
+   "task_id": "b30117d316854a27",
+   "type": "artifact",
+   "payload": {
+    "path": "<REPO_ROOT>\\.p8data\\tasks\\b30117d316854a27\\output\\draft.md",
+    "chars": 5568
+   },
+   "created_at": "2026-11-28T10:47:38+00:00"
+  },
+  {
+   "id": 52,
+   "task_id": "b30117d316854a27",
+   "type": "artifact",
+   "payload": {
+    "artifact_id": "117d6df8c4e34df7",
+    "title": "教学成果包（上）",
+    "path": null
+   },
+   "created_at": "2026-11-28T10:47:38+00:00"
+  },
+  {
+   "id": 53,
+   "task_id": "b30117d316854a27",
+   "type": "status",
+   "payload": {
+    "status": "completed",
+    "result_path": "<REPO_ROOT>\\.p8data\\tasks\\b30117d316854a27\\output\\draft.md",
+    "message": null,
+    "failed_batches": 0,
+    "total_batches": 11,
+    "artifact_id": "117d6df8c4e34df7"
+   },
+   "created_at": "2026-11-28T10:47:38+00:00"
+  }
+ ],
+ "usage": [
+  {
+   "endpoint_id": "sf-deepseek-v32",
+   "endpoint_kind": "llm",
+   "model": "deepseek-ai/DeepSeek-V3.2",
+   "calls": 12,
+   "input_tokens": 188458,
+   "output_tokens": 20536,
+   "cost_estimate": null
+  }
+ ]
+}
